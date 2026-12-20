@@ -10,6 +10,6 @@ router.post("/verify-email",recoveryLimit,c.verifyEmail);
 router.post("/resend-verification",recoveryLimit,c.resendVerification);
 router.post("/forgot-password",recoveryLimit,c.forgotPassword);
 router.post("/reset-password",recoveryLimit,c.resetPassword);
-router.post("/logout",c.logout);
+router.post("/logout",requireAuth,c.logout);
 router.get("/me",requireAuth,c.me);\nrouter.patch("/profile",requireAuth,c.updateProfile);\nrouter.get("/sessions",requireAuth,c.listSessions);\nrouter.delete("/sessions/others",requireAuth,c.revokeOtherSessions);\nrouter.delete("/sessions/:id",requireAuth,c.revokeSession);\nrouter.put("/password",requireAuth,c.changePassword);\nrouter.delete("/account",requireAuth,c.deleteAccount);
 module.exports=router;
