@@ -85,3 +85,8 @@
 .memory-toggle{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;font-size:11px;color:var(--muted);cursor:pointer}
 .memory-toggle input{accent-color:var(--primary);width:14px;height:14px}
 @media(max-width:520px){.memory-toggle span{font-size:10px}}
+
+/* Chat history search */
+.chat-search-input{display:block;width:100%;box-sizing:border-box;margin:8px 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:9px;background:var(--surface);color:var(--text);outline:none}
+.chat-search-input:focus{border-color:var(--primary)}
+.search-match{display:block;margin-top:4px;color:var(--muted);font-size:11px;font-weight:400;white-space:normal;overflow-wrap:anywhere;line-height:1.4}
