@@ -1,0 +1,8 @@
+const {createUser,authenticate,signToken,getPublicUser}=require("../services/auth.service");
+const cookieOptions={httpOnly:true,sameSite:"strict",secure:process.env.NODE_ENV==="production",path:"/",maxAge:7*24*60*60*1000};
+function validEmail(email){return /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)&&email.length<=190;}
+async function register(req,res){const name=String(req.body?.name||"").trim();const email=String(req.body?.email||"").trim().toLowerCase();const password=String(req.body?.password||"");if(name.length<2||name.length>100||!validEmail(email)||password.length<12||password.length>128)return res.status(400).json({error:"Enter a valid name and email. Password must be 12–128 characters."});try{const user=await createUser({name,email,password});res.cookie("infinity_session",signToken(user),cookieOptions);res.status(201).json({user});}catch(error){if(error.code==="ER_DUP_ENTRY")return res.status(409).json({error:"An account with this email already exists."});throw error;}}
+async function login(req,res){const email=String(req.body?.email||"").trim().toLowerCase();const password=String(req.body?.password||"");if(!validEmail(email)||!password)return res.status(400).json({error:"Enter your email and password."});const user=await authenticate(email,password);if(!user)return res.status(401).json({error:"Email or password is incorrect."});res.cookie("infinity_session",signToken(user),cookieOptions);res.json({user});}
+async function me(req,res){res.json({user:req.user});}
+function logout(_req,res){res.clearCookie("infinity_session",{httpOnly:true,sameSite:"strict",secure:process.env.NODE_ENV==="production",path:"/"});res.json({ok:true});}
+module.exports={register,login,me,logout};
