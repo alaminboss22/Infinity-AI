@@ -1,0 +1,1 @@
+for(const id of ["loginForm","registerForm"]){document.querySelector("#"+id)?.addEventListener("submit",e=>{e.preventDefault();alert("Authentication is not enabled in this starter yet. Configure the backend auth module before use.")})}
