@@ -90,3 +90,6 @@
 .chat-search-input{display:block;width:100%;box-sizing:border-box;margin:8px 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:9px;background:var(--surface);color:var(--text);outline:none}
 .chat-search-input:focus{border-color:var(--primary)}
 .search-match{display:block;margin-top:4px;color:var(--muted);font-size:11px;font-weight:400;white-space:normal;overflow-wrap:anywhere;line-height:1.4}
+
+/* Chat folders and organization */
+.folder-controls{display:flex;gap:6px;margin:0 0 10px}.folder-controls button,.folder-controls select{min-width:0;flex:1;padding:8px 7px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);font-size:11px}.history-actions{display:flex;align-items:center;gap:2px}.history-actions button{border:0;background:transparent;color:var(--muted);padding:5px;cursor:pointer;border-radius:6px}.history-actions button:hover{background:var(--surface2);color:var(--text)}.history-row .history-item{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.history-row{margin:3px 0}
