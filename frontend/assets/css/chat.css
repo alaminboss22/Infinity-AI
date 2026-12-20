@@ -173,3 +173,31 @@
 .template-prompt-preview{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 .template-card button{margin-top:auto;align-self:flex-start;padding:9px 12px;border:1px solid var(--primary);border-radius:8px;background:var(--primary);color:#fff;font-size:12px;cursor:pointer}
 @media(max-width:520px){.template-toolbar{flex-direction:column}.template-toolbar select{width:100%}}
+
+
+/* Personal AI persona manager */
+.persona-page{min-height:100vh;background:var(--bg);color:var(--text)}
+.persona-shell{width:min(900px,94%);margin:0 auto;padding:20px 0 48px}
+.persona-header{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--border);font-size:13px}
+.persona-header>a{color:var(--muted)}.persona-header>span{font-weight:800;letter-spacing:.08em}
+.persona-shell>h1{margin:26px 0 5px;font-size:clamp(25px,5vw,34px)}
+.persona-intro{margin:0 0 20px;color:var(--muted);font-size:13px;line-height:1.6}
+.persona-editor,.persona-card{padding:16px;border:1px solid var(--border);border-radius:14px;background:var(--surface)}
+.persona-editor h2,.persona-list-section h2{margin:0 0 14px;font-size:17px}
+.persona-editor form{display:grid;gap:8px}
+.persona-editor label{font-size:12px;color:var(--muted)}
+.persona-editor input,.persona-editor textarea{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--text);outline:none}
+.persona-editor input:focus,.persona-editor textarea:focus{border-color:var(--primary)}
+.persona-editor textarea{resize:vertical;line-height:1.55}
+.persona-actions,.persona-card-actions{display:flex;flex-wrap:wrap;gap:7px}
+.persona-actions button,.persona-card-actions button{padding:8px 11px;border:1px solid var(--border);border-radius:8px;background:var(--surface2);color:var(--text);cursor:pointer;font-size:12px}
+.persona-actions button[type=submit],.persona-card-actions button:first-child{background:var(--primary);border-color:var(--primary);color:#fff}
+#personaStatus{min-height:17px;margin:2px 0 0;color:var(--muted);font-size:12px}
+.persona-list-section{margin-top:24px}
+.persona-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px}
+.persona-card{min-width:0}.persona-card h3{margin:0 0 6px;font-size:16px;overflow-wrap:anywhere}
+.persona-card>p{margin:5px 0;color:var(--muted);font-size:12px;line-height:1.55}
+.persona-instructions-preview{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere}
+.persona-card-actions{margin-top:12px}
+#personaSelect{max-width:min(38vw,190px)}
+@media(max-width:520px){.persona-editor{padding:12px}#personaSelect{max-width:34vw;font-size:11px}}
