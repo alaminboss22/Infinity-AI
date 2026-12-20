@@ -1,0 +1,1 @@
+export function setLanguage(language){if(!["bn","en"].includes(language))return;localStorage.setItem("infinity-language",language);document.documentElement.lang=language}
