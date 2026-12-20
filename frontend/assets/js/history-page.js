@@ -1,5 +1,5 @@
-import { initChatBackup } from "./backup.js";
 import { API_BASE_URL } from "./config.js";
+import { initChatBackup } from "./backup.js";
 const root=document.querySelector("#savedConversations");
 const status=document.querySelector("#historySearchStatus");
 const search=document.querySelector("#historySearchInput");
@@ -26,8 +26,8 @@ async function searchHistory(term){
 }
 search?.addEventListener("input",()=>{
  clearTimeout(timer);const term=search.value.trim();
- timer=setTimeout(()=>{if(term.length>=2)searchHistory(term);else initChatBackup();
-document.addEventListener("infinity:history-imported",loadHistory);
-loadHistory();},250);
+ timer=setTimeout(()=>{if(term.length>=2)searchHistory(term);else loadHistory();},250);
 });
+initChatBackup();
+document.addEventListener("infinity:history-imported",loadHistory);
 loadHistory();
