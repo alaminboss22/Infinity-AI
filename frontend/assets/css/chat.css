@@ -80,3 +80,8 @@
 .message.pending .message-body:empty:after{content:"Thinking…";color:var(--muted);animation:stream-pulse 1.2s ease-in-out infinite}
 .stream-status{margin:8px 0 0;color:var(--muted);font-size:11px}
 @keyframes stream-pulse{50%{opacity:.45}}
+
+/* Same-conversation memory preference */
+.memory-toggle{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;font-size:11px;color:var(--muted);cursor:pointer}
+.memory-toggle input{accent-color:var(--primary);width:14px;height:14px}
+@media(max-width:520px){.memory-toggle span{font-size:10px}}
