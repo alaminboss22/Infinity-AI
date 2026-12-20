@@ -1,0 +1,1 @@
+export async function listMcpTools(){const r=await fetch("/api/mcp/tools",{credentials:"same-origin"});if(!r.ok)throw new Error("MCP tools endpoint is not configured");return r.json()}
