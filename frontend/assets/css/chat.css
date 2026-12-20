@@ -30,3 +30,10 @@
 .attachment-chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:125px}
 .attachment-chip button{border:0;background:transparent;color:var(--muted);font-size:18px;cursor:pointer}
 @media(max-width:520px){.composer-actions .hint{font-size:10px;flex:1}.attachment-chip{max-width:100%}}
+
+/* Voice input and speech playback */
+.voice-button{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border:1px solid var(--border);border-radius:9px;background:transparent;color:var(--text);cursor:pointer;flex:0 0 auto}
+.voice-button:hover{background:var(--surface2)}
+.voice-button.recording{background:#7f1d1d;border-color:#ef4444;color:#fff;animation:voice-pulse 1.2s infinite}
+@keyframes voice-pulse{50%{box-shadow:0 0 0 5px rgba(239,68,68,.18)}}
+@media(prefers-reduced-motion:reduce){.voice-button.recording{animation:none}}
