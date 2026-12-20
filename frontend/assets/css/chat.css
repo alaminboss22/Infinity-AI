@@ -100,3 +100,20 @@
 
 /* Read-only shared conversation page */
 .share-page{min-height:100vh;background:var(--bg);color:var(--text)}.share-shell{width:min(850px,94%);margin:0 auto;padding:22px 0 48px}.share-header{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--border);padding-bottom:14px;color:var(--muted);font-size:12px}.share-header .brand{color:var(--text);font-weight:800;text-decoration:none}.share-content{padding-top:24px}.share-content h1{font-size:clamp(20px,4vw,30px);overflow-wrap:anywhere}.share-notice{padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--muted);font-size:12px;line-height:1.5}.shared-messages{margin-top:22px}.shared-messages .message{max-width:100%;white-space:normal}.shared-messages .message.user{background:#1c3152}.shared-messages .message.assistant{background:var(--surface)}#shareStatus{color:var(--muted);font-size:12px}
+
+/* Activity center and notification inbox */
+.notification-center{position:relative;margin:8px 0}
+.notification-toggle{width:100%;display:flex;align-items:center;gap:8px;padding:9px 10px;border:1px solid var(--border);border-radius:9px;background:var(--surface);color:var(--text);text-align:left;cursor:pointer;font-size:12px}
+.notification-toggle span{margin-left:auto;min-width:18px;padding:2px 5px;border-radius:20px;background:#dc2626;color:#fff;text-align:center;font-size:10px}
+.notification-toggle span[hidden],.notification-panel[hidden]{display:none}
+.notification-panel{position:relative;z-index:5;margin-top:7px;padding:10px;border:1px solid var(--border);border-radius:11px;background:var(--surface);box-shadow:0 12px 30px rgba(0,0,0,.18);max-height:330px;overflow:auto}
+.notification-panel-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px}
+.notification-panel-head button,.notification-item button{border:1px solid var(--border);border-radius:7px;background:var(--surface2);color:var(--text);padding:5px 7px;font-size:10px;cursor:pointer}
+.notification-item{padding:9px 2px;border-bottom:1px solid var(--border);overflow-wrap:anywhere}
+.notification-item:last-child{border-bottom:0}
+.notification-item strong{font-size:12px}
+.notification-item p{margin:4px 0;color:var(--muted);font-size:11px;line-height:1.45}
+.notification-item small{display:block;color:var(--muted);font-size:10px}
+.notification-item.unread{border-left:3px solid var(--primary);padding-left:8px}
+.notification-item button{margin-top:6px}
+#notificationStatus{color:var(--muted);font-size:10px}
