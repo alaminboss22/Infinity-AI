@@ -1,0 +1,14 @@
+const express=require("express");
+const helmet=require("helmet");
+const rateLimit=require("express-rate-limit");
+const path=require("path");
+const chatRoutes=require("./routes/chat.routes");
+const app=express();
+app.use(helmet({contentSecurityPolicy:false}));
+app.use(express.json({limit:"32kb"}));
+app.use(rateLimit({windowMs:60_000,limit:30,standardHeaders:true,legacyHeaders:false}));
+app.use("/api/chat",chatRoutes);
+app.use(express.static(path.join(__dirname,"../frontend")));
+app.get("/api/health",(_req,res)=>res.json({ok:true,service:"infinity-ai"}));
+app.use((err,_req,res,_next)=>{console.error(err);res.status(500).json({error:"Internal server error"});});
+module.exports=app;
