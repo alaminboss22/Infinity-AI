@@ -35,6 +35,8 @@ Database tables are created automatically on first startup. The first admin acco
 - Image studio with square/portrait/landscape sizes, quality selection, in-session gallery preview and PNG download
 - Authenticated PDF text extraction for up to 5 MB and 40 pages per file, with browser PDF preview and extracted text added to chat context
 - PDF extraction is rate-limited to 5 requests per 10 minutes per Node process; extracted text is capped at 60,000 characters per PDF
+- Authenticated DOCX Word and XLSX Excel extraction with text preview; per-file upload limit 5 MB, up to 10 sheets / 300 rows per sheet for XLSX, and bounded extracted text
+- Existing CSV, TXT, MD and JSON text attachments continue to work
 - Image generation endpoint limited to 3 requests per 10 minutes per Node process
 - Admin provider settings and automatic provider fallback
 - User-owned chat history endpoint
@@ -62,6 +64,7 @@ Database tables are created automatically on first startup. The first admin acco
 
 ## Not yet implemented
 - OCR for scanned/image-only PDFs (PDF extraction currently reads selectable text only)
+- Legacy XLS Excel files and legacy DOC Word files are not supported; use XLSX and DOCX
 - Persistent generated-image gallery and external object storage (generated images currently remain in the browser session only)
 - MCP OAuth / server credentials
 - Rich JSON Schema validation for MCP tool arguments
