@@ -74,7 +74,7 @@ async function chat(req,res){
   res.json({reply:result.reply,provider:result.provider,model:result.model||model,usage:result.usage||null,sources,conversationId:saved.conversationId,userMessageId:saved.userMessageId,assistantMessageId:saved.assistantMessageId});
  }catch(error){
   await query("INSERT INTO usage_logs(user_id,provider,model,status,input_chars,duration_ms,error_code) VALUES(?,?,?,'failed',?,?,?)",[req.user.id,null,model,message.length,Date.now()-started,"provider_error"]).catch(()=>{});
-  if(res.headersSent){if(!res.writableEnded){res.write("data: "+JSON.stringify({type:"error",error:"AI provider streaming failed. Check provider configuration."})+"\n\n");res.end();}}else res.status(502).json({error:"AI provider request failed. Check your provider key, model settings, or provider availability."});
+  if(res.headersSent){if(!res.writableEnded&&!res.destroyed){res.write("data: "+JSON.stringify({type:"error",error:"AI provider streaming failed. Check provider configuration."})+"\n\n");res.end();}}else res.status(502).json({error:"AI provider request failed. Check your provider key, model settings, or provider availability."});
  }
 }
 module.exports={chat};
