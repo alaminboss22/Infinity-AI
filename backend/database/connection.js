@@ -1,6 +1,6 @@
 const mysql=require("mysql2/promise");
 let pool;
-function getPool(){if(!pool){if(!process.env.DATABASE_URL)throw new Error("DATABASE_URL is required. Configure a MySQL connection string in .env.");pool=mysql.createPool({ uri: process.env.DATABASE_URL, ssl: {} });}return pool;}
+function getPool(){if(!pool){if(!process.env.DATABASE_URL)throw new Error("DATABASE_URL is required. Configure a MySQL connection string in .env.");const url=new URL(process.env.DATABASE_URL);url.searchParams.delete("ssl-mode");pool=mysql.createPool({host:url.hostname,port:Number(url.port||3306),user:decodeURIComponent(url.username),password:decodeURIComponent(url.password),database:decodeURIComponent(url.pathname.replace(/^\\//,"")),ssl:{}});}return pool;}
 async function query(sql,params=[]){const [rows]=await getPool().execute(sql,params);return rows;}
 async function initializeDatabase(){
  const db=getPool();
