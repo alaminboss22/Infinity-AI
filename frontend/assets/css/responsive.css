@@ -1,0 +1,1 @@
+.mobile-menu{display:none}@media(max-width:760px){.app-shell{grid-template-columns:1fr}.sidebar{display:none;position:fixed;z-index:10;width:270px}.sidebar.open{display:flex}.mobile-menu{display:block}.topbar{padding:0 14px}.chat-content{width:92%}.message{max-width:95%}}@media(max-width:480px){.composer{width:94%;margin-bottom:12px}.welcome h1{font-size:26px}}
