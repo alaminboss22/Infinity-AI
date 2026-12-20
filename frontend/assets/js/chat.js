@@ -6,6 +6,36 @@ export async function openConversation(id){const response=await fetch(API_BASE_U
 export async function loadConversationList(){const root=document.querySelector("#historyList");if(!root)return;try{const response=await fetch(API_BASE_URL+"/api/history",{credentials:"include"});if(!response.ok)return;const data=await response.json();root.replaceChildren();for(const item of data.conversations||[]){const wrap=document.createElement("div");wrap.className="history-row";const link=document.createElement("button");link.type="button";link.className="history-item";link.textContent=item.title;link.title=item.title;link.addEventListener("click",()=>openConversation(item.id).catch(e=>alert(e.message)));const del=document.createElement("button");del.type="button";del.className="history-delete";del.textContent="×";del.title="Delete conversation";del.addEventListener("click",async()=>{if(!confirm("Delete this conversation?"))return;const res=await fetch(API_BASE_URL+"/api/history/"+item.id,{method:"DELETE",credentials:"include"});if(res.ok){if(currentConversationId===Number(item.id))resetChat();loadConversationList();}});wrap.append(link,del);root.append(wrap);}}catch(_){root.textContent="Could not load history.";}}
 export function initChat(){const form=document.querySelector("#chatForm"),input=document.querySelector("#messageInput"),messages=document.querySelector("#messages"),model=document.querySelector("#modelSelect"),fileInput=document.querySelector("#attachmentInput"),preview=document.querySelector("#attachmentPreview");
  const selectedFiles=[];
+ const imageStudio=document.querySelector("#imageStudio");
+ const openImageStudio=document.querySelector("#openImageStudio");
+ const closeImageStudio=document.querySelector("#closeImageStudio");
+ const generateImageButton=document.querySelector("#generateImageButton");
+ const imagePrompt=document.querySelector("#imagePrompt");
+ const imageGallery=document.querySelector("#imageGallery");
+ const imageStudioStatus=document.querySelector("#imageStudioStatus");
+ const imageSize=document.querySelector("#imageSize");
+ const imageQuality=document.querySelector("#imageQuality");
+ openImageStudio?.addEventListener("click",()=>{imageStudio.hidden=false;imagePrompt?.focus();});
+ closeImageStudio?.addEventListener("click",()=>{imageStudio.hidden=true;});
+ generateImageButton?.addEventListener("click",async()=>{
+  const prompt=imagePrompt?.value.trim()||"";
+  if(!prompt){imageStudioStatus.textContent="Write a prompt first.";imagePrompt?.focus();return;}
+  if(prompt.length>1800){imageStudioStatus.textContent="Prompt is too long.";return;}
+  generateImageButton.disabled=true;generateImageButton.textContent="Creating…";imageStudioStatus.textContent="Generating your image. This may take a little while.";
+  try{
+   const response=await fetch(API_BASE_URL+"/api/images/generate",{method:"POST",credentials:"include",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt,size:imageSize?.value||"1024x1024",quality:imageQuality?.value||"medium"})});
+   const data=await response.json();
+   if(response.status===401){location.href=window.location.origin+"/login.html";return;}
+   if(!response.ok)throw new Error(data.error||"Image generation failed.");
+   if(typeof data.image!=="string"||!data.image.startsWith("data:image/png;base64,"))throw new Error("The server returned an invalid image.");
+   const card=document.createElement("article");card.className="generated-image-card";
+   const image=document.createElement("img");image.src=data.image;image.alt=prompt;image.loading="lazy";
+   const caption=document.createElement("p");caption.textContent=prompt;
+   const download=document.createElement("a");download.href=data.image;download.download="infinity-ai-image-"+Date.now()+".png";download.textContent="Download PNG";
+   card.append(image,caption,download);imageGallery?.prepend(card);imageStudioStatus.textContent="Image created successfully.";
+  }catch(error){imageStudioStatus.textContent=error.message;}
+  finally{generateImageButton.disabled=false;generateImageButton.textContent="Generate image";}
+ });
  const micButton=document.querySelector("#voiceInput");
  const speechSupported=!!(window.SpeechRecognition||window.webkitSpeechRecognition);
  let recognition=null,recording=false;
