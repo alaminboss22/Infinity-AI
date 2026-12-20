@@ -1,7 +1,7 @@
 const {routeChat}=require("../router/auto-router");
 const {saveExchange}=require("../services/history.service");
 const {query}=require("../database/connection");
-function tokenCount(usage,names){for(const name of names){const value=Number(usage?.[name]);if(Number.isSafeInteger(value)&&value>=0)return value;}return null;}
+function tokenCount(usage,names){for(const name of names){const raw=usage?.[name];if(raw===null||raw===undefined)continue;const value=Number(raw);if(Number.isSafeInteger(value)&&value>=0)return value;}return null;}
 async function chat(req,res){
  const message=typeof req.body?.message==="string"?req.body.message.trim():"";
  const model=typeof req.body?.model==="string"?req.body.model:"auto";
