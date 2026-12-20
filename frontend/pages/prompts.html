@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prompt Library · Infinity AI</title>
+<link rel="stylesheet" href="../assets/css/variables.css"><link rel="stylesheet" href="../assets/css/user.css"><link rel="stylesheet" href="../assets/css/chat.css">
+</head>
+<body class="prompt-library-page">
+<main class="prompt-library-shell">
+<header class="prompt-library-header"><a href="../index.html">← Back to chat</a><span>✦ INFINITY AI</span></header>
+<h1>Prompt Library</h1><p class="prompt-intro">Save reusable prompts, organize them by category, and send them to your chat when needed.</p>
+<section class="prompt-editor">
+<h2 id="promptFormHeading">Create a prompt</h2>
+<form id="promptForm">
+<label for="promptTitle">Title</label><input id="promptTitle" name="title" maxlength="100" required placeholder="e.g. Blog post outline">
+<label for="promptCategory">Category</label><input id="promptCategory" name="category" maxlength="50" placeholder="General">
+<label for="promptText">Prompt</label><textarea id="promptText" name="promptText" maxlength="12000" rows="7" required placeholder="Write your reusable prompt here..."></textarea>
+<div class="prompt-editor-actions"><button type="submit" id="savePromptButton">Save prompt</button><button type="button" id="cancelPromptEdit" hidden>Cancel edit</button></div>
+<p id="promptStatus" role="status" aria-live="polite"></p>
+</form></section>
+<section class="prompt-list-section"><div class="prompt-list-heading"><h2>Saved prompts</h2><input id="promptSearch" type="search" maxlength="100" placeholder="Search prompts..." aria-label="Search prompts"></div><div id="promptList" class="prompt-list" aria-live="polite"></div></section>
+</main>
+<script type="module" src="../assets/js/prompts.js"></script>
+</body></html>
