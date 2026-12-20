@@ -37,11 +37,12 @@ async function retrieveKnowledge(userId,question,collectionIds=[],documentIds=[]
  let sql="SELECT DISTINCT d.id,d.user_id,d.title,d.category,c.name AS collection_name,d.content FROM knowledge_documents d LEFT JOIN knowledge_collections c ON c.id=d.collection_id AND c.user_id=d.user_id LEFT JOIN knowledge_document_access a ON a.document_id=d.id AND a.shared_user_id=? WHERE (d.user_id=? OR a.shared_user_id IS NOT NULL)";
  const params=[userId,userId];
  if(selected.length){sql+=" AND d.id IN ("+selected.map(()=>"?").join(",")+")";params.push(...selected);}
- if(ids.length){sql+=" AND d.user_id=? AND d.collection_id IN ("+ids.map(()=>"?").join(",")+")";params.push(userId,...ids);}
+ if(ids.length){if(selected.length){sql+=" AND ((d.user_id=? AND d.collection_id IN ("+ids.map(()=>"?").join(",")+")) OR d.id IN ("+selected.map(()=>"?").join(",")+"))";params.push(userId,...ids,...selected);}else{sql+=" AND d.user_id=? AND d.collection_id IN ("+ids.map(()=>"?").join(",")+")";params.push(userId,...ids);}}
  sql+=" ORDER BY d.updated_at DESC LIMIT 40";
  const docs=await query(sql,params),matches=[];
  for(const doc of docs){for(const [index,chunk] of chunkText(doc.content).entries()){const score=scoreChunk(chunk,doc,terms,question);matches.push({id:doc.id,title:doc.title,category:doc.category,collection:doc.collection_name,chunk,score,index});}}
  const semantic=await addSemanticScores(userId,docs,matches,question);
+ if(!semantic){for(let i=matches.length-1;i>=0;i--){if(matches[i].score<=0)matches.splice(i,1);}}
  for(const item of matches){const lexical=item.score/(item.score+10);item.rankScore=semantic?(Math.max(-1,item.semanticScore)*0.8+lexical*0.2):item.score;}
  matches.sort((a,b)=>b.rankScore-a.rankScore);const chosen=matches.slice(0,8);if(!chosen.length)return {context:"",sources:[],mode:semantic?"semantic":"keyword"};
  const sources=chosen.map((item,index)=>({type:"knowledge",title:item.title,category:item.category,collection:item.collection||"Unfiled",documentId:item.id,excerpt:item.chunk,reference:"KB-"+String(index+1),relevance:Math.round(item.rankScore*1000)/1000,retrieval:semantic?"semantic":"keyword"}));
