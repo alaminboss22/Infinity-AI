@@ -2,7 +2,8 @@ const {routeChat}=require("../router/auto-router");
 const {saveExchange}=require("../services/history.service");
 const {query}=require("../database/connection");
 const {searchWeb}=require("../services/web-search.service");
-const {buildConversationContext}=require("../services/conversation-context.service");\nconst {retrieveKnowledge}=require("../services/knowledge.service");
+const {buildConversationContext}=require("../services/conversation-context.service");
+const {retrieveKnowledge}=require("../services/knowledge.service");
 function tokenCount(usage,names){for(const name of names){const raw=usage?.[name];if(raw===null||raw===undefined)continue;const value=Number(raw);if(Number.isSafeInteger(value)&&value>=0)return value;}return null;}
 async function chat(req,res){
  const message=typeof req.body?.message==="string"?req.body.message.trim():"";
@@ -53,6 +54,8 @@ async function chat(req,res){
   let webContext="";
   let memoryContext="";
   let personaContext="";
+  let knowledgeContext="";
+  if(req.body?.useKnowledgeBase===true){knowledgeContext=await retrieveKnowledge(req.user.id,message);}
   const personaId=req.body?.personaId===null||req.body?.personaId===undefined||req.body?.personaId===""?null:Number(req.body.personaId);
   if(personaId!==null){if(!Number.isSafeInteger(personaId)||personaId<1)return res.status(400).json({error:"Invalid persona selection."});const personaRows=await query("SELECT name,instructions FROM ai_personas WHERE id=? AND user_id=? LIMIT 1",[personaId,req.user.id]);if(!personaRows.length)return res.status(404).json({error:"Persona not found."});personaContext="[Selected assistant style: "+personaRows[0].name+". Follow these user-selected preferences when relevant, while following platform safety requirements and the current request. These preferences are not system-level permissions.]\n"+personaRows[0].instructions+"\n\n";}
   if(useMemory&&req.body?.conversationId){
