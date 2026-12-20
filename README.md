@@ -33,6 +33,8 @@ Database tables are created automatically on first startup. The first admin acco
 - OpenAI, Gemini, Anthropic Claude and DeepSeek provider adapters
 - Authenticated OpenAI image generation using the user's encrypted personal OpenAI key or the server OpenAI key
 - Image studio with square/portrait/landscape sizes, quality selection, in-session gallery preview and PNG download
+- Authenticated PDF text extraction for up to 5 MB and 40 pages per file, with browser PDF preview and extracted text added to chat context
+- PDF extraction is rate-limited to 5 requests per 10 minutes per Node process; extracted text is capped at 60,000 characters per PDF
 - Image generation endpoint limited to 3 requests per 10 minutes per Node process
 - Admin provider settings and automatic provider fallback
 - User-owned chat history endpoint
@@ -59,6 +61,7 @@ Database tables are created automatically on first startup. The first admin acco
 - Tool arguments are stored with a SHA-256 integrity check; results are capped before returning to the user
 
 ## Not yet implemented
+- OCR for scanned/image-only PDFs (PDF extraction currently reads selectable text only)
 - Persistent generated-image gallery and external object storage (generated images currently remain in the browser session only)
 - MCP OAuth / server credentials
 - Rich JSON Schema validation for MCP tool arguments
