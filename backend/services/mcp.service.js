@@ -1,17 +1,66 @@
 const dns=require("node:dns/promises");
 const net=require("node:net");
+const https=require("node:https");
 const crypto=require("node:crypto");
 const {query,getPool}=require("../database/connection");
-function isPrivateIPv4(ip){const p=ip.split(".").map(Number);return p[0]===10||p[0]===127||p[0]===0||(p[0]===169&&p[1]===254)||(p[0]===172&&p[1]>=16&&p[1]<=31)||(p[0]===192&&p[1]===168)||(p[0]===100&&p[1]>=64&&p[1]<=127)||p[0]>=224;}
-function isPrivateIPv6(ip){const x=ip.toLowerCase();return x==="::1"||x==="::"||x.startsWith("fc")||x.startsWith("fd")||/^fe[89ab]/.test(x)||x.startsWith("::ffff:127.")||x.startsWith("::ffff:10.");}
+function isPrivateIPv4(ip){
+ const p=ip.split(".").map(Number);
+ return p[0]===0||p[0]===10||p[0]===127||p[0]>=224||
+  (p[0]===100&&p[1]>=64&&p[1]<=127)||(p[0]===169&&p[1]===254)||
+  (p[0]===172&&p[1]>=16&&p[1]<=31)||(p[0]===192&&p[1]===168)||
+  (p[0]===192&&p[1]===0&&p[2]===0)||(p[0]===192&&p[1]===0&&p[2]===2)||
+  (p[0]===198&&(p[1]===18||p[1]===19||p[1]===51&&p[2]===100))||
+  (p[0]===203&&p[1]===0&&p[2]===113)||(p[0]>=240);
+}
+function isPrivateIPv6(ip){
+ const x=ip.toLowerCase().split("%")[0];
+ if(x.startsWith("::ffff:")){
+  const mapped=x.slice(7);
+  if(net.isIP(mapped)===4)return isPrivateIPv4(mapped);
+  const hex=mapped.split(":");
+  if(hex.length===2){const a=parseInt(hex[0],16),b=parseInt(hex[1],16);return isPrivateIPv4([a>>8,a&255,b>>8,b&255].join("."));}
+ }
+ return x==="::"||x==="::1"||/^f[cd]/.test(x)||/^fe[89ab]/.test(x)||x.startsWith("ff")||x.startsWith("2001:db8:");
+}
+async function resolvePublicAddresses(host){
+ const clean=host.startsWith("[")&&host.endsWith("]")?host.slice(1,-1):host;
+ const records=net.isIP(clean)?[{address:clean,family:net.isIP(clean)}]:await dns.lookup(clean,{all:true,verbatim:true}).catch(()=>[]);
+ if(!records.length)throw new Error("The MCP hostname could not be resolved.");
+ for(const item of records){
+  if(item.family===4&&isPrivateIPv4(item.address)||item.family===6&&isPrivateIPv6(item.address))
+   throw new Error("Private or local network addresses are not allowed.");
+ }
+ return records;
+}
 async function validateServerUrl(value){
  let u;try{u=new URL(value)}catch{throw new Error("Enter a valid HTTPS MCP endpoint URL.");}
  if(u.protocol!=="https:"||u.username||u.password||u.hash)throw new Error("MCP endpoints must use HTTPS and cannot contain embedded credentials or fragments.");
- const host=u.hostname.toLowerCase();if(host==="localhost"||host.endsWith(".localhost")||host.endsWith(".local")||host.endsWith(".internal"))throw new Error("Local and internal network endpoints are not allowed.");
- const records=net.isIP(host)?[{address:host,family:net.isIP(host)}]:await dns.lookup(host,{all:true,verbatim:true}).catch(()=>[]);
- if(!records.length)throw new Error("The MCP hostname could not be resolved.");
- for(const item of records){if(item.family===4&&isPrivateIPv4(item.address)||item.family===6&&isPrivateIPv6(item.address))throw new Error("Private or local network addresses are not allowed.");}
+ const host=u.hostname.toLowerCase();
+ if(host==="localhost"||host.endsWith(".localhost")||host.endsWith(".local")||host.endsWith(".internal"))throw new Error("Local and internal network endpoints are not allowed.");
+ await resolvePublicAddresses(host);
  return u.toString();
+}
+async function secureRequest(url,options){
+ const target=new URL(url);
+ const addresses=await resolvePublicAddresses(target.hostname);
+ return new Promise((resolve,reject)=>{
+  const headers=options.headers||{};
+  const req=https.request(target,{method:options.method||"GET",headers,servername:net.isIP(target.hostname.replace(/^\[|\]$/g,""))?undefined:target.hostname,lookup(_hostname,lookupOptions,callback){
+   if(lookupOptions?.all)callback(null,addresses);
+   else callback(null,addresses[0].address,addresses[0].family);
+  }},response=>{
+   const chunks=[];let size=0;
+   response.on("data",chunk=>{size+=chunk.length;if(size>1_000_000){req.destroy(new Error("MCP response is too large."));return;}chunks.push(chunk);});
+   response.on("end",()=>{
+    const rawHeaders=response.headers;
+    resolve({ok:response.statusCode>=200&&response.statusCode<300,status:response.statusCode,headers:{get(name){return rawHeaders[String(name).toLowerCase()]||null;}},async text(){return Buffer.concat(chunks).toString("utf8");}});
+   });
+  });
+  req.setTimeout(12000,()=>req.destroy(new Error("MCP request timed out.")));
+  req.on("error",reject);
+  if(options.body)req.write(options.body);
+  req.end();
+ });
 }
 async function readRpcResponse(response){
  const text=await response.text();if(text.length>1_000_000)throw new Error("MCP response is too large.");
@@ -25,7 +74,7 @@ async function readRpcResponse(response){
 }
 async function rpc(url,method,params,id,sessionId){
  const headers={"content-type":"application/json","accept":"application/json, text/event-stream"};if(sessionId)headers["mcp-session-id"]=sessionId;
- const response=await fetch(url,{method:"POST",headers,body:JSON.stringify({jsonrpc:"2.0",id,method,params}),signal:AbortSignal.timeout(12000),redirect:"error"});
+ const response=await secureRequest(url,{method:"POST",headers,body:JSON.stringify({jsonrpc:"2.0",id,method,params})});
  return{body:await readRpcResponse(response),sessionId:response.headers.get("mcp-session-id")||sessionId};
 }
 async function openSession(endpoint){
@@ -33,7 +82,7 @@ async function openSession(endpoint){
  const init=await rpc(url,"initialize",{protocolVersion:"2025-03-26",capabilities:{},clientInfo:{name:"Infinity-AI",version:"0.2.0"}},1);
  if(init.body.error)throw new Error(init.body.error.message||"MCP initialization failed.");
  const headers={"content-type":"application/json","accept":"application/json, text/event-stream"};if(init.sessionId)headers["mcp-session-id"]=init.sessionId;
- await fetch(url,{method:"POST",headers,body:JSON.stringify({jsonrpc:"2.0",method:"notifications/initialized"}),signal:AbortSignal.timeout(12000),redirect:"error"}).catch(()=>{});
+ await secureRequest(url,{method:"POST",headers,body:JSON.stringify({jsonrpc:"2.0",method:"notifications/initialized"})}).catch(()=>{});
  return{url,sessionId:init.sessionId};
 }
 async function discoverTools(server){
