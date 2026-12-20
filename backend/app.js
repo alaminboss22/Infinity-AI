@@ -1,9 +1,8 @@
 const express=require("express");
 const helmet=require("helmet");
+const cors=require("cors");
 const rateLimit=require("express-rate-limit");
 const path=require("path");
-const {initializeDatabase}=require("./database/connection");
-const {seedAdmin}=require("./services/auth.service");
 const {requireAuth}=require("./middleware/auth.middleware");
 const {protectAdminPage}=require("./middleware/admin-page.middleware");
 const authRoutes=require("./routes/auth.routes");
@@ -11,6 +10,8 @@ const chatRoutes=require("./routes/chat.routes");
 const adminRoutes=require("./routes/admin.routes");
 const historyRoutes=require("./routes/history.routes");
 const app=express();
+const allowedOrigin=process.env.FRONTEND_ORIGIN;
+app.use(cors({origin:allowedOrigin?allowedOrigin.split(",").map(x=>x.trim()):false,credentials:true}));
 app.use(helmet({contentSecurityPolicy:false}));
 app.use(express.json({limit:"32kb"}));
 app.use(rateLimit({windowMs:60_000,limit:30,standardHeaders:true,legacyHeaders:false}));
@@ -22,6 +23,4 @@ app.get("/api/health",(_req,res)=>res.json({ok:true,service:"infinity-ai"}));
 app.use("/admin",protectAdminPage,express.static(path.join(__dirname,"../frontend/admin")));
 app.use(express.static(path.join(__dirname,"../frontend")));
 app.use((err,_req,res,_next)=>{console.error(err);res.status(500).json({error:"Internal server error"});});
-async function start(){await initializeDatabase();await seedAdmin();const port=Number(process.env.PORT||3000);app.listen(port,()=>console.log("Infinity-AI backend listening on port "+port));}
 module.exports=app;
-if(require.main===module)start().catch(error=>{console.error("Startup failed:",error.message);process.exit(1);});
