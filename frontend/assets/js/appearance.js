@@ -1,0 +1,1 @@
+export function setTheme(theme){if(!["dark","light"].includes(theme))return;document.documentElement.dataset.theme=theme;localStorage.setItem("infinity-theme",theme)}export function initAppearance(){const saved=localStorage.getItem("infinity-theme");if(saved)setTheme(saved)}
