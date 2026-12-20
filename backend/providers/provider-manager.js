@@ -15,5 +15,5 @@ async function generate(name,message,userId,attachments=[]){
  const {row,adapter,apiKey}=await resolveProvider(name,userId);
  return adapter.generate(message,row.model,apiKey,attachments);
 }
-async function generateStream(name,message,userId,attachments=[],onToken=()=>{}){const {row,adapter,apiKey}=await resolveProvider(name,userId);if(typeof adapter.generateStream!=="function")throw new Error("Streaming is not supported by this provider.");return adapter.generateStream(message,row.model,apiKey,attachments,onToken);}
+async function generateStream(name,message,userId,attachments=[],onToken=()=>{},signal=null){const {row,adapter,apiKey}=await resolveProvider(name,userId);if(typeof adapter.generateStream!=="function")throw new Error("Streaming is not supported by this provider.");return adapter.generateStream(message,row.model,apiKey,attachments,onToken,signal);}
 module.exports={generate,generateStream,listProviders};
