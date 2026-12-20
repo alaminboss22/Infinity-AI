@@ -5,6 +5,24 @@ function tokenCount(usage,names){for(const name of names){const raw=usage?.[name
 async function chat(req,res){
  const message=typeof req.body?.message==="string"?req.body.message.trim():"";
  const model=typeof req.body?.model==="string"?req.body.model:"auto";
+ const attachments=Array.isArray(req.body?.attachments)?req.body.attachments:[];
+ if(attachments.length>5)return res.status(400).json({error:"Attach up to 5 files per message."});
+ let totalBytes=0;
+ for(const file of attachments){
+  if(!file||typeof file.name!=="string"||typeof file.type!=="string"||typeof file.data!=="string")return res.status(400).json({error:"Invalid attachment data."});
+  const match=file.data.match(/^data:(image\/(?:png|jpeg|webp|gif)|text\/(?:plain|markdown|csv)|application\/(?:json))?;base64,([A-Za-z0-9+/=]+)$/);
+  if(!match||!match[1]||match[1]!==file.type)return res.status(400).json({error:"Unsupported attachment type. Use images, TXT, MD, CSV or JSON."});
+  const bytes=Buffer.from(match[2],"base64");totalBytes+=bytes.length;
+  if(bytes.length>5*1024*1024||totalBytes>7*1024*1024)return res.status(413).json({error:"Attachments are too large. Maximum 5 MB per file and 7 MB total."});
+  if(file.type.startsWith("image/")){
+   const valid=(file.type==="image/png"&&bytes.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])))||(file.type==="image/jpeg"&&bytes[0]===255&&bytes[1]===216&&bytes[2]===255)||(file.type==="image/gif"&&bytes.subarray(0,3).toString()==="GIF")||(file.type==="image/webp"&&bytes.subarray(8,12).toString()==="WEBP");
+   if(!valid)return res.status(400).json({error:"An image file has an invalid format."});
+  }
+ }
+ const imageAttachments=attachments.filter(x=>x.type.startsWith("image/"));
+ const textAttachments=attachments.filter(x=>!x.type.startsWith("image/"));
+ const contextText=textAttachments.map(x=>"\n\n[Attached file: "+x.name+"]\n"+Buffer.from(x.data.split(",")[1],"base64").toString("utf8").slice(0,100000)).join("");
+ const userText=message+(attachments.length?"\n\n[Attachments: "+attachments.map(x=>x.name).join(", ")+"]":"");
  if(!message||message.length>12000)return res.status(400).json({error:"Message must be between 1 and 12000 characters."});
  const planRows=await query("SELECT u.plan_code,p.monthly_request_limit,p.max_message_chars,p.enabled FROM users u LEFT JOIN subscription_plans p ON p.code=u.plan_code WHERE u.id=? LIMIT 1",[req.user.id]);
  const plan=planRows[0];
@@ -17,8 +35,8 @@ async function chat(req,res){
  }
  const started=Date.now();
  try{
-  const result=await routeChat({message,model,userId:req.user.id});
-  const saved=await saveExchange(req.user.id,message,result.reply,result.provider,{conversationId:req.body?.conversationId,regenerate:req.body?.regenerate===true,editMessageId:req.body?.editMessageId});
+  const result=await routeChat({message:message+contextText,model,userId:req.user.id,attachments:imageAttachments});
+  const saved=await saveExchange(req.user.id,userText,result.reply,result.provider,{conversationId:req.body?.conversationId,regenerate:req.body?.regenerate===true,editMessageId:req.body?.editMessageId});
   const usage=result.usage||{};
   const inputTokens=tokenCount(usage,["prompt_tokens","input_tokens","promptTokenCount"]);
   const outputTokens=tokenCount(usage,["completion_tokens","output_tokens","candidatesTokenCount"]);
