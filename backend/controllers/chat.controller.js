@@ -79,7 +79,7 @@ async function chat(req,res){
    await query("INSERT INTO usage_logs(user_id,provider,model,status,input_chars,output_chars,input_tokens,output_tokens,duration_ms) VALUES(?,?,?,'success',?,?,?,?,?)",[req.user.id,result.provider||null,result.model||model,message.length,String(result.reply||"").length,inputTokens,outputTokens,Date.now()-started]);
    res.write("data: "+JSON.stringify({type:"done",provider:result.provider,model:result.model||model,usage:result.usage||null,sources,conversationId:saved.conversationId,userMessageId:saved.userMessageId,assistantMessageId:saved.assistantMessageId})+"\n\n");return res.end();
   }
-  const result=await routeChat({message:personaContext+message+memoryContext+safeContext+webContext,model,modelId,userId:req.user.id,attachments:imageAttachments});
+  const result=await routeChat({message:personaContext+message+memoryContext+knowledgeContext+safeContext+webContext,model,modelId,userId:req.user.id,attachments:imageAttachments});
   const saved=await saveExchange(req.user.id,userText,result.reply,result.provider,{conversationId:req.body?.conversationId,regenerate:req.body?.regenerate===true,editMessageId:req.body?.editMessageId});
   const usage=result.usage||{};
   const inputTokens=tokenCount(usage,["prompt_tokens","input_tokens","promptTokenCount"]);
