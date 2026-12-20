@@ -13,7 +13,7 @@ Modular multi-provider AI chat starter with separate User and Admin interfaces.
 3. Set `DATABASE_URL` to your MySQL connection string.
 4. Set a random `SESSION_SECRET` with at least 32 characters.
 5. Set `ADMIN_EMAIL` and a unique `ADMIN_PASSWORD` (12+ characters).
-6. Add provider API keys to `.env`.
+6. Add provider API keys to the backend `.env` file only.
 7. Run `npm install`, then `npm start`.
 8. Open `http://localhost:3000`.
 
@@ -22,18 +22,21 @@ The database tables are created automatically on first startup. The first admin 
 ## Implemented
 - Modular user and admin frontends
 - Email/password registration and login with bcrypt password hashing
-- Signed, HttpOnly, SameSite=Strict session cookie
+- Signed, HttpOnly session cookie
 - Role-protected admin pages and admin API
-- MySQL users, conversations and messages tables
-- Chat API with provider adapters and basic automatic fallback
+- MySQL users, conversations, messages and provider configuration tables
+- OpenAI, Gemini, Anthropic Claude and DeepSeek provider adapters
+- Admin provider settings: enable/disable, model and priority
+- Auto mode attempts enabled providers with configured API keys in priority order and falls back after provider errors
 - User-owned chat history endpoint
 
 ## Not yet implemented
 - Email verification and password reset
 - Admin user suspension/role editing
-- Provider health checks and full routing rules UI
+- Provider health checks and per-provider timeout/retry tuning
 - Personal API-key vault
 - MCP server execution and per-tool approvals
 - Complete usage analytics and subscription plans
 
-This is an early development build, not a production-ready hosted service. Use HTTPS in production, keep .env private, configure database backups, and add email verification, CSRF protections and monitoring before public launch. InfinityFree should host static frontend files only if its current terms prohibit API/chat scripts; host Node.js and MySQL separately.
+## Hosting and security
+This is an early development build, not a production-ready hosted service. Use HTTPS in production, keep `.env` private and out of Git, configure database backups, and add CSRF protections and monitoring before public launch. If InfinityFree terms prohibit API/chat scripts, host only the static frontend there and run the Node.js API and MySQL on a separate supported host. The protected admin pages must be served by the backend, not copied to an unprotected static host.
