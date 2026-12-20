@@ -101,7 +101,7 @@ async function send(text,{regenerate=false,editMessageId=null,target=null,userNo
  const stopButton=document.querySelector("#stopGeneration");if(stopButton)stopButton.hidden=false;
  let accumulated="",meta=null,buffer="";
  try{
-  const body={message:text,model:document.querySelector("#modelSelect")?.value||"auto",personaId:document.querySelector("#personaSelect")?.value||null,webSearch:!!document.querySelector("#webSearchToggle")?.checked,useMemory:document.querySelector("#memoryToggle")?.checked!==false,stream:true};
+  const body={message:text,model:document.querySelector("#modelSelect")?.value||"auto",personaId:document.querySelector("#personaSelect")?.value||null,webSearch:!!document.querySelector("#webSearchToggle")?.checked,useMemory:document.querySelector("#memoryToggle")?.checked!==false,useKnowledgeBase:!!document.querySelector("#knowledgeToggle")?.checked,stream:true};
   if(currentConversationId)body.conversationId=currentConversationId;if(regenerate)body.regenerate=true;if(editMessageId)body.editMessageId=editMessageId;if(attachments.length)body.attachments=attachments;
   const response=await fetch(API_BASE_URL+"/api/chat",{method:"POST",credentials:"include",headers:{"Content-Type":"application/json"},body:JSON.stringify(body),signal:activeRequestController.signal});
   if(!response.ok){const errorData=await response.json().catch(()=>({}));if(response.status===401){location.href=window.location.origin+"/login.html";return;}throw new Error(errorData.error||"Request failed");}
