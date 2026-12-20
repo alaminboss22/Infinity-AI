@@ -1,0 +1,10 @@
+const router=require("express").Router();
+const {requireAuth,requireAdmin}=require("../middleware/auth.middleware");
+const mcp=require("../services/mcp.service");
+router.use(requireAuth,requireAdmin);
+router.get("/",async(_req,res)=>res.json({servers:await mcp.listServers()}));
+router.post("/",async(req,res)=>{try{const id=await mcp.addServer(req.body?.name,req.body?.endpoint);res.status(201).json({ok:true,id,servers:await mcp.listServers()});}catch(error){res.status(400).json({error:error.message||"Unable to add MCP server."});}});
+router.patch("/:id",async(req,res)=>{const id=Number(req.params.id);if(!Number.isSafeInteger(id)||id<1||typeof req.body?.enabled!=="boolean")return res.status(400).json({error:"Invalid server update."});await mcp.setEnabled(id,req.body.enabled);res.json({ok:true,servers:await mcp.listServers()});});
+router.delete("/:id",async(req,res)=>{const id=Number(req.params.id);if(!Number.isSafeInteger(id)||id<1)return res.status(400).json({error:"Invalid server id."});await mcp.removeServer(id);res.json({ok:true,servers:await mcp.listServers()});});
+router.post("/:id/discover",async(req,res)=>{const id=Number(req.params.id);if(!Number.isSafeInteger(id)||id<1)return res.status(400).json({error:"Invalid server id."});try{const rows=await require("../database/connection").query("SELECT id,name,endpoint FROM mcp_servers WHERE id=?",[id]);if(!rows[0])return res.status(404).json({error:"MCP server not found."});const tools=await mcp.discoverTools(rows[0]);res.json({ok:true,tools,servers:await mcp.listServers()});}catch(error){res.status(502).json({error:error.message||"MCP discovery failed."});}});
+module.exports=router;
