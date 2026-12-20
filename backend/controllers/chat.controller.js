@@ -23,7 +23,7 @@ async function chat(req,res){
  const textAttachments=attachments.filter(x=>!x.type.startsWith("image/"));
  const contextText=textAttachments.map(x=>"\n\n[Attached file: "+x.name+"]\n"+Buffer.from(x.data.split(",")[1],"base64").toString("utf8").slice(0,100000)).join("");
  const userText=message+(attachments.length?"\n\n[Attachments: "+attachments.map(x=>x.name).join(", ")+"]":"");
- if(!message||message.length>12000)return res.status(400).json({error:"Message must be between 1 and 12000 characters."});
+ if((!message&&!attachments.length)||message.length>12000)return res.status(400).json({error:"Enter a message or attach a file. Messages may be up to 12000 characters."});
  const planRows=await query("SELECT u.plan_code,p.monthly_request_limit,p.max_message_chars,p.enabled FROM users u LEFT JOIN subscription_plans p ON p.code=u.plan_code WHERE u.id=? LIMIT 1",[req.user.id]);
  const plan=planRows[0];
  if(req.user.role!=="admin"&&(!plan||!plan.enabled))return res.status(403).json({error:"Your subscription plan is unavailable. Contact an administrator."});
