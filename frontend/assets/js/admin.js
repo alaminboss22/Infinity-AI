@@ -37,3 +37,18 @@ async function loadModelCatalog(){const root=document.querySelector("#modelCatal
 const modelCatalogForm=document.querySelector("#modelCatalogForm");
 modelCatalogForm?.addEventListener("submit",async event=>{event.preventDefault();const form=new FormData(modelCatalogForm),payload={provider:String(form.get("provider")),modelId:String(form.get("modelId")||"").trim(),displayName:String(form.get("displayName")||"").trim(),description:String(form.get("description")||"").trim()};const status=document.querySelector("#modelCatalogStatus"),button=modelCatalogForm.querySelector('button[type="submit"]');button.disabled=true;try{await adminFetch("models",{method:"POST",body:JSON.stringify(payload)});status.textContent="Model added.";modelCatalogForm.reset();await loadModelCatalog();}catch(error){status.textContent=error.message;}finally{button.disabled=false;}});
 loadModelCatalog();
+
+async function loadUsageLogs(){
+ const body=document.querySelector("[data-usage-logs]");if(!body)return;
+ try{
+  const data=await adminFetch("usage-logs");body.replaceChildren();
+  for(const log of data.logs||[]){
+   const row=document.createElement("tr");
+   const values=[log.id,log.email,log.provider||"—",log.model||"—",log.status,log.input_tokens??"—",log.output_tokens??"—",log.duration_ms,log.created_at?new Date(log.created_at).toLocaleString():"—"];
+   for(const value of values){const cell=document.createElement("td");cell.textContent=String(value??"");row.append(cell);}
+   body.append(row);
+  }
+  const status=document.querySelector("[data-usage-log-status]");if(status)status.textContent=(data.logs||[]).length+" recent requests loaded.";
+ }catch(error){const status=document.querySelector("[data-usage-log-status]");if(status)status.textContent=error.message;}
+}
+loadUsageLogs();
