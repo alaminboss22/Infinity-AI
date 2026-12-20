@@ -2,12 +2,14 @@ const {routeChat}=require("../router/auto-router");
 const {saveExchange}=require("../services/history.service");
 const {query}=require("../database/connection");
 const {searchWeb}=require("../services/web-search.service");
+const {buildConversationContext}=require("../services/conversation-context.service");
 function tokenCount(usage,names){for(const name of names){const raw=usage?.[name];if(raw===null||raw===undefined)continue;const value=Number(raw);if(Number.isSafeInteger(value)&&value>=0)return value;}return null;}
 async function chat(req,res){
  const message=typeof req.body?.message==="string"?req.body.message.trim():"";
  const model=typeof req.body?.model==="string"?req.body.model:"auto";
  const attachments=Array.isArray(req.body?.attachments)?req.body.attachments:[];
  const webSearch=req.body?.webSearch===true;
+ const useMemory=req.body?.useMemory!==false;
  if(attachments.length>5)return res.status(400).json({error:"Attach up to 5 files per message."});
  let totalBytes=0;
  for(const file of attachments){
@@ -47,6 +49,10 @@ async function chat(req,res){
  try{
   let sources=[];
   let webContext="";
+  let memoryContext="";
+  if(useMemory&&req.body?.conversationId){
+   memoryContext=await buildConversationContext(req.user.id,req.body.conversationId,{excludeLatestExchange:req.body?.regenerate===true||Boolean(req.body?.editMessageId)});
+  }
   if(webSearch){
    if(!message)return res.status(400).json({error:"Write a question before enabling Web Search."});
    try{sources=await searchWeb(message,req.user.id);}
@@ -58,7 +64,7 @@ async function chat(req,res){
    res.status(200);res.set({"Content-Type":"text/event-stream; charset=utf-8","Cache-Control":"no-cache, no-transform","Connection":"keep-alive","X-Accel-Buffering":"no"});res.flushHeaders?.();
    const abortController=new AbortController();let clientClosed=false;
    res.on("close",()=>{if(!res.writableEnded){clientClosed=true;abortController.abort();}});
-   const result=await routeChat({message:message+safeContext+webContext,model,userId:req.user.id,attachments:imageAttachments,signal:abortController.signal,onToken:(token)=>{if(!clientClosed&&!abortController.signal.aborted)res.write("data: "+JSON.stringify({type:"token",token})+"\n\n");}});
+   const result=await routeChat({message:message+memoryContext+safeContext+webContext,model,userId:req.user.id,attachments:imageAttachments,signal:abortController.signal,onToken:(token)=>{if(!clientClosed&&!abortController.signal.aborted)res.write("data: "+JSON.stringify({type:"token",token})+"\n\n");}});
    if(clientClosed||abortController.signal.aborted)return;
    const saved=await saveExchange(req.user.id,userText,result.reply,result.provider,{conversationId:req.body?.conversationId,regenerate:req.body?.regenerate===true,editMessageId:req.body?.editMessageId});
    const usage=result.usage||{};const inputTokens=tokenCount(usage,["prompt_tokens","input_tokens","promptTokenCount"]);const outputTokens=tokenCount(usage,["completion_tokens","output_tokens","candidatesTokenCount"]);
