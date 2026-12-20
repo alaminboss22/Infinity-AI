@@ -16,8 +16,9 @@ Modular multi-provider AI chat starter with separate User and Admin interfaces.
 6. Set `ADMIN_EMAIL` and a unique `ADMIN_PASSWORD` (12+ characters).
 7. Add provider API keys to the backend `.env` file only.
 8. Configure SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS and MAIL_FROM for verification and password-reset emails. Set FRONTEND_URL to the public frontend URL used in email links.
-9. Run `npm install`, then `npm start`.
-10. Open `http://localhost:3000`.
+9. Run `npm install`, then `npm run check` to validate JavaScript syntax.
+10. Run `npm start`.
+11. Open `http://localhost:3000`.
 
 Database tables are created automatically on first startup. The first admin account is seeded only if the configured admin email does not already exist.
 
