@@ -62,3 +62,14 @@
 /* PDF attachment preview */
 .attachment-type{display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:30px;border-radius:6px;background:#7f1d1d;color:#fff;font-size:10px;font-weight:700}
 .attachment-chip button{border:1px solid var(--border);border-radius:6px;padding:4px 7px;font-size:11px}
+
+/* Web search toggle and source citations */
+.web-search-toggle{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;font-size:11px;color:var(--muted);cursor:pointer}
+.web-search-toggle input{accent-color:var(--primary);width:14px;height:14px}
+.web-sources{margin-top:14px;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--surface2)}
+.web-sources>strong{display:block;margin-bottom:8px;font-size:12px}
+.web-sources article{padding:8px 0;border-top:1px solid var(--border)}
+.web-sources article:first-of-type{border-top:0}
+.web-sources a{color:#60a5fa;font-size:12px;font-weight:600;overflow-wrap:anywhere}
+.web-sources p{margin:5px 0 0;color:var(--muted);font-size:11px;line-height:1.5}
+@media(max-width:520px){.web-search-toggle span{font-size:10px}.composer-actions{gap:6px}}
