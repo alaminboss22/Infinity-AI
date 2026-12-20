@@ -1,0 +1,5 @@
+const router=require("express").Router();const vault=require("../services/key-vault.service");const {requireAuth}=require("../middleware/auth.middleware");router.use(requireAuth);
+router.get("/",async(req,res)=>{try{res.json({keys:await vault.listKeys(req.user.id)});}catch(error){res.status(500).json({error:error.message||"Unable to load API keys."});}});
+router.put("/:provider",async(req,res)=>{try{const saved=await vault.saveKey(req.user.id,String(req.params.provider),req.body?.apiKey);res.json({ok:true,key:saved});}catch(error){res.status(400).json({error:error.message||"Unable to save API key."});}});
+router.delete("/:provider",async(req,res)=>{try{const removed=await vault.deleteKey(req.user.id,String(req.params.provider));res.json({ok:true,removed});}catch(error){res.status(400).json({error:error.message||"Unable to delete API key."});}});
+module.exports=router;
