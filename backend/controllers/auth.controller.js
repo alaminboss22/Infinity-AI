@@ -1,4 +1,5 @@
-const bcrypt=require("bcryptjs");\nconst crypto=require("crypto");
+const bcrypt=require("bcryptjs");
+const crypto=require("crypto");
 const {createUser,authenticate,signToken}=require("../services/auth.service");
 const {query}=require("../database/connection");
 const {createAndSend,consumeToken}=require("../services/account-security.service");
