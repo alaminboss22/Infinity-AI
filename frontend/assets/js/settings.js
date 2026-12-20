@@ -1,0 +1,1 @@
+export function readSetting(key,fallback=null){try{return JSON.parse(localStorage.getItem("infinity-setting-"+key))??fallback}catch{return fallback}}export function saveSetting(key,value){localStorage.setItem("infinity-setting-"+key,JSON.stringify(value))}
