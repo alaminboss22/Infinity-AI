@@ -37,3 +37,24 @@
 .voice-button.recording{background:#7f1d1d;border-color:#ef4444;color:#fff;animation:voice-pulse 1.2s infinite}
 @keyframes voice-pulse{50%{box-shadow:0 0 0 5px rgba(239,68,68,.18)}}
 @media(prefers-reduced-motion:reduce){.voice-button.recording{animation:none}}
+
+/* AI image studio */
+.image-tool-button{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border:1px solid var(--border);border-radius:9px;background:transparent;color:var(--text);font-size:20px;cursor:pointer;flex:0 0 auto}
+.image-tool-button:hover{background:var(--surface2)}
+.image-studio{width:min(850px,92%);margin:14px auto;padding:16px;background:var(--surface);border:1px solid var(--border);border-radius:16px}
+.image-studio[hidden]{display:none}
+.image-studio-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.image-studio-head strong{font-size:16px}.image-studio-head p,.image-studio-note{margin:5px 0 12px;color:var(--muted);font-size:12px}
+.image-studio-head button{border:0;background:transparent;color:var(--muted);font-size:24px;cursor:pointer}
+.image-studio textarea{width:100%;resize:vertical;min-height:78px;padding:11px;border:1px solid var(--border);border-radius:10px;background:var(--bg);color:var(--text)}
+.image-studio-controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.image-studio-controls select,.image-studio-controls button{min-height:38px;padding:7px 10px;border:1px solid var(--border);border-radius:8px;background:var(--surface2);color:var(--text)}
+.image-studio-controls button{background:var(--primary);border-color:var(--primary);cursor:pointer}
+.image-studio-controls button:disabled{opacity:.6;cursor:wait}
+.image-studio-status{min-height:18px;color:var(--muted);font-size:12px}
+.image-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.generated-image-card{min-width:0;padding:8px;border:1px solid var(--border);border-radius:10px;background:var(--bg)}
+.generated-image-card img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:contain;border-radius:7px;background:#080d18}
+.generated-image-card p{font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+.generated-image-card a{display:inline-block;color:#93c5fd;font-size:12px;text-decoration:underline}
+@media(max-width:520px){.image-studio-controls select,.image-studio-controls button{flex:1}.image-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
