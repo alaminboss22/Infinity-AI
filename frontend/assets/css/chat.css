@@ -245,3 +245,9 @@
 .knowledge-card button{justify-self:start}
 .web-sources article strong{display:block;font-size:12px;overflow-wrap:anywhere}
 @media(max-width:520px){.knowledge-collection-create,.knowledge-toolbar{align-items:stretch;flex-direction:column}.knowledge-toolbar input{max-width:none}.knowledge-collection-chip{flex-wrap:wrap}}
+
+/* Chat Knowledge Base collection selector */
+.knowledge-collection-filter{max-width:145px;min-width:90px;padding:5px 7px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);font-size:10px}
+.knowledge-collection-filter:focus{outline:2px solid var(--primary);outline-offset:2px}
+.knowledge-toggle input:checked+.knowledge-collection-filter{border-color:var(--primary)}
+@media(max-width:520px){.knowledge-collection-filter{max-width:112px;font-size:9px}}
