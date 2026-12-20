@@ -8,13 +8,13 @@ async function listProviders(userId){
  const personalSet=new Set(personal.map(row=>row.provider));
  return rows.map(row=>({...row,enabled:Boolean(row.enabled),configured:personalSet.has(row.provider)||Boolean(process.env[keys[row.provider]]),keySource:personalSet.has(row.provider)?"personal":(process.env[keys[row.provider]]?"server":null)}));
 }
-async function generate(name,message,userId){
+async function generate(name,message,userId,attachments=[]){
  const rows=await query("SELECT enabled,model FROM provider_configs WHERE provider=?",[name]);
  const row=rows[0];if(!row||!row.enabled)throw new Error("Provider is disabled in admin settings.");
  const adapter=adapters[name];if(!adapter)throw new Error("Unsupported provider.");
  const personalKey=userId?await keyVault.getDecryptedKey(userId,name):null;
  const apiKey=personalKey||process.env[keys[name]];
  if(!apiKey)throw new Error(name+" API key is not configured.");
- return adapter.generate(message,row.model,apiKey);
+ return adapter.generate(message,row.model,apiKey,attachments);
 }
 module.exports={generate,listProviders};
