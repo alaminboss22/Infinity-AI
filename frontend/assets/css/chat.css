@@ -96,3 +96,7 @@
 
 /* Chat backup and restore */
 .backup-controls,.backup-toolbar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.backup-controls button,.backup-toolbar button{border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);padding:7px 9px;font-size:11px;cursor:pointer}.backup-controls button:hover,.backup-toolbar button:hover{background:var(--surface2)}.backup-status{min-height:16px;margin:4px 0 8px;color:var(--muted);font-size:11px}
+
+
+/* Read-only shared conversation page */
+.share-page{min-height:100vh;background:var(--bg);color:var(--text)}.share-shell{width:min(850px,94%);margin:0 auto;padding:22px 0 48px}.share-header{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--border);padding-bottom:14px;color:var(--muted);font-size:12px}.share-header .brand{color:var(--text);font-weight:800;text-decoration:none}.share-content{padding-top:24px}.share-content h1{font-size:clamp(20px,4vw,30px);overflow-wrap:anywhere}.share-notice{padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--muted);font-size:12px;line-height:1.5}.shared-messages{margin-top:22px}.shared-messages .message{max-width:100%;white-space:normal}.shared-messages .message.user{background:#1c3152}.shared-messages .message.assistant{background:var(--surface)}#shareStatus{color:var(--muted);font-size:12px}
