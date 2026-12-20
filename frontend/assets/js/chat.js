@@ -3,8 +3,26 @@ import { API_BASE_URL } from "./config.js";
 let currentConversationId=null,busy=false,lastUserText="",activeRequestController=null;
 export function resetChat(){currentConversationId=null;lastUserText="";const root=document.querySelector("#messages");if(root)root.innerHTML='<div class="welcome"><div class="welcome-mark">✦</div><h1>What can I help with?</h1><p>Your intelligent AI workspace</p></div>';}
 export async function openConversation(id){const response=await fetch(API_BASE_URL+"/api/history/"+id+"/messages",{credentials:"include"});const data=await response.json();if(!response.ok)throw new Error(data.error||"Could not open conversation.");currentConversationId=Number(id);lastUserText="";const root=document.querySelector("#messages");root.replaceChildren();const items=data.messages||[];const lastUserId=[...items].reverse().find(x=>x.role==="user")?.id;const lastAssistantId=[...items].reverse().find(x=>x.role==="assistant")?.id;let previousPrompt="";for(const item of items){if(item.role==="user"){previousPrompt=item.content;append("user",item.content,{id:item.id,canEdit:item.id===lastUserId});}else{const node=append("assistant",item.content);addAssistantActions(node,previousPrompt,{canRegenerate:item.id===lastAssistantId});}}root.scrollTop=root.scrollHeight;document.querySelector("#sidebar")?.classList.remove("open");}
+export async function searchConversationList(term){
+ const root=document.querySelector("#historyList");if(!root)return;
+ const q=String(term||"").trim();if(q.length<2){await loadConversationList();return;}
+ try{
+  const response=await fetch(API_BASE_URL+"/api/history/search?q="+encodeURIComponent(q),{credentials:"include"});
+  if(response.status===401){location.href=window.location.origin+"/login.html";return;}
+  const data=await response.json();if(!response.ok)throw new Error(data.error||"Search failed.");
+  root.replaceChildren();
+  for(const item of data.results||[]){
+   const wrap=document.createElement("div");wrap.className="history-row";
+   const link=document.createElement("button");link.type="button";link.className="history-item";link.textContent=item.title;link.title=item.match_text||item.title;
+   const detail=document.createElement("small");detail.className="search-match";detail.textContent=item.match_text||"Title match";
+   link.append(detail);link.addEventListener("click",()=>openConversation(item.id).catch(e=>alert(e.message)));
+   wrap.append(link);root.append(wrap);
+  }
+  if(!data.results?.length)root.textContent="No matching chats found.";
+ }catch(error){root.textContent=error.message||"Search failed.";}
+}
 export async function loadConversationList(){const root=document.querySelector("#historyList");if(!root)return;try{const response=await fetch(API_BASE_URL+"/api/history",{credentials:"include"});if(!response.ok)return;const data=await response.json();root.replaceChildren();for(const item of data.conversations||[]){const wrap=document.createElement("div");wrap.className="history-row";const link=document.createElement("button");link.type="button";link.className="history-item";link.textContent=item.title;link.title=item.title;link.addEventListener("click",()=>openConversation(item.id).catch(e=>alert(e.message)));const del=document.createElement("button");del.type="button";del.className="history-delete";del.textContent="×";del.title="Delete conversation";del.addEventListener("click",async()=>{if(!confirm("Delete this conversation?"))return;const res=await fetch(API_BASE_URL+"/api/history/"+item.id,{method:"DELETE",credentials:"include"});if(res.ok){if(currentConversationId===Number(item.id))resetChat();loadConversationList();}});wrap.append(link,del);root.append(wrap);}}catch(_){root.textContent="Could not load history.";}}
-export function initChat(){const form=document.querySelector("#chatForm"),input=document.querySelector("#messageInput"),messages=document.querySelector("#messages"),model=document.querySelector("#modelSelect"),fileInput=document.querySelector("#attachmentInput"),preview=document.querySelector("#attachmentPreview");
+export function initChat(){const searchInput=document.querySelector("#chatSearchInput");let searchTimer=null;searchInput?.addEventListener("input",()=>{clearTimeout(searchTimer);const term=searchInput.value.trim();searchTimer=setTimeout(()=>searchConversationList(term),250);});const form=document.querySelector("#chatForm"),input=document.querySelector("#messageInput"),messages=document.querySelector("#messages"),model=document.querySelector("#modelSelect"),fileInput=document.querySelector("#attachmentInput"),preview=document.querySelector("#attachmentPreview");
  const selectedFiles=[];
  const stopGeneration=document.querySelector("#stopGeneration");stopGeneration?.addEventListener("click",()=>activeRequestController?.abort());
  const imageStudio=document.querySelector("#imageStudio");
