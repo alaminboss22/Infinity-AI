@@ -25,6 +25,8 @@ app.use(express.json({limit:"12mb"}));
 app.use(rateLimit({windowMs:60_000,limit:30,standardHeaders:true,legacyHeaders:false}));
 app.use("/api/auth",authRoutes);
 const modelRoutes=require("./routes/model.routes");
+const promptRoutes=require("./routes/prompt.routes");
+app.use("/api/prompts",requireAuth,promptRoutes);
 app.use("/api/models",requireAuth,modelRoutes);
 app.use("/api/chat",requireAuth,chatRoutes);
 app.use("/api/admin",adminRoutes);
