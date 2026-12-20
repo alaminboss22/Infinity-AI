@@ -58,3 +58,7 @@
 .generated-image-card p{font-size:12px;line-height:1.5;overflow-wrap:anywhere}
 .generated-image-card a{display:inline-block;color:#93c5fd;font-size:12px;text-decoration:underline}
 @media(max-width:520px){.image-studio-controls select,.image-studio-controls button{flex:1}.image-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* PDF attachment preview */
+.attachment-type{display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:30px;border-radius:6px;background:#7f1d1d;color:#fff;font-size:10px;font-weight:700}
+.attachment-chip button{border:1px solid var(--border);border-radius:6px;padding:4px 7px;font-size:11px}
