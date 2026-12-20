@@ -6,7 +6,9 @@ const {buildConversationContext}=require("../services/conversation-context.servi
 function tokenCount(usage,names){for(const name of names){const raw=usage?.[name];if(raw===null||raw===undefined)continue;const value=Number(raw);if(Number.isSafeInteger(value)&&value>=0)return value;}return null;}
 async function chat(req,res){
  const message=typeof req.body?.message==="string"?req.body.message.trim():"";
- const model=typeof req.body?.model==="string"?req.body.model:"auto";
+ const requestedModel=typeof req.body?.model==="string"?req.body.model:"auto";
+ let model=requestedModel,modelId=null;
+ if(requestedModel.startsWith("catalog:")){const id=Number(requestedModel.slice(8));if(!Number.isSafeInteger(id)||id<1)return res.status(400).json({error:"Invalid model selection."});const rows=await query("SELECT m.provider,m.model_id,p.enabled AS provider_enabled FROM model_catalog m JOIN provider_configs p ON p.provider=m.provider WHERE m.id=? AND m.enabled=1 LIMIT 1",[id]);if(!rows.length||!rows[0].provider_enabled)return res.status(400).json({error:"This model is unavailable. Choose another model."});model=rows[0].provider;modelId=rows[0].model_id;}
  const attachments=Array.isArray(req.body?.attachments)?req.body.attachments:[];
  const webSearch=req.body?.webSearch===true;
  const useMemory=req.body?.useMemory!==false;
@@ -64,14 +66,14 @@ async function chat(req,res){
    res.status(200);res.set({"Content-Type":"text/event-stream; charset=utf-8","Cache-Control":"no-cache, no-transform","Connection":"keep-alive","X-Accel-Buffering":"no"});res.flushHeaders?.();
    const abortController=new AbortController();let clientClosed=false;
    res.on("close",()=>{if(!res.writableEnded){clientClosed=true;abortController.abort();}});
-   const result=await routeChat({message:message+memoryContext+safeContext+webContext,model,userId:req.user.id,attachments:imageAttachments,signal:abortController.signal,onToken:(token)=>{if(!clientClosed&&!abortController.signal.aborted)res.write("data: "+JSON.stringify({type:"token",token})+"\n\n");}});
+   const result=await routeChat({message:message+memoryContext+safeContext+webContext,model,modelId,userId:req.user.id,attachments:imageAttachments,signal:abortController.signal,onToken:(token)=>{if(!clientClosed&&!abortController.signal.aborted)res.write("data: "+JSON.stringify({type:"token",token})+"\n\n");}});
    if(clientClosed||abortController.signal.aborted)return;
    const saved=await saveExchange(req.user.id,userText,result.reply,result.provider,{conversationId:req.body?.conversationId,regenerate:req.body?.regenerate===true,editMessageId:req.body?.editMessageId});
    const usage=result.usage||{};const inputTokens=tokenCount(usage,["prompt_tokens","input_tokens","promptTokenCount"]);const outputTokens=tokenCount(usage,["completion_tokens","output_tokens","candidatesTokenCount"]);
    await query("INSERT INTO usage_logs(user_id,provider,model,status,input_chars,output_chars,input_tokens,output_tokens,duration_ms) VALUES(?,?,?,'success',?,?,?,?,?)",[req.user.id,result.provider||null,result.model||model,message.length,String(result.reply||"").length,inputTokens,outputTokens,Date.now()-started]);
    res.write("data: "+JSON.stringify({type:"done",provider:result.provider,model:result.model||model,usage:result.usage||null,sources,conversationId:saved.conversationId,userMessageId:saved.userMessageId,assistantMessageId:saved.assistantMessageId})+"\n\n");return res.end();
   }
-  const result=await routeChat({message:message+safeContext+webContext,model,userId:req.user.id,attachments:imageAttachments});
+  const result=await routeChat({message:message+safeContext+webContext,model,modelId,userId:req.user.id,attachments:imageAttachments});
   const saved=await saveExchange(req.user.id,userText,result.reply,result.provider,{conversationId:req.body?.conversationId,regenerate:req.body?.regenerate===true,editMessageId:req.body?.editMessageId});
   const usage=result.usage||{};
   const inputTokens=tokenCount(usage,["prompt_tokens","input_tokens","promptTokenCount"]);
