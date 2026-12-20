@@ -1,1 +1,3 @@
-export function setLanguage(language){if(!["bn","en"].includes(language))return;localStorage.setItem("infinity-language",language);document.documentElement.lang=language}
+export function setLanguage(language){if(!["bn","en"].includes(language))return;try{localStorage.setItem("infinity-language",language)}catch{}document.documentElement.lang=language;const status=document.getElementById("languageStatus");if(status)status.textContent=language==="bn"?"ভাষার পছন্দ সংরক্ষিত হয়েছে।":"Language preference saved."}
+export function initLanguage(){let saved="bn";try{saved=localStorage.getItem("infinity-language")||"bn"}catch{}const select=document.getElementById("languageSelect");if(select){select.value=saved;select.addEventListener("change",()=>setLanguage(select.value));}else document.documentElement.lang=saved;}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",initLanguage,{once:true});else initLanguage();
