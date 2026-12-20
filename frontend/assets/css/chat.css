@@ -73,3 +73,10 @@
 .web-sources a{color:#60a5fa;font-size:12px;font-weight:600;overflow-wrap:anywhere}
 .web-sources p{margin:5px 0 0;color:var(--muted);font-size:11px;line-height:1.5}
 @media(max-width:520px){.web-search-toggle span{font-size:10px}.composer-actions{gap:6px}}
+
+/* Live response and stop generation */
+.stop-generation-button{min-height:34px;padding:0 11px;border:1px solid var(--border);border-radius:9px;background:var(--surface2);color:var(--text);font-size:12px;cursor:pointer;flex:0 0 auto}
+.stop-generation-button[hidden]{display:none}
+.message.pending .message-body:empty:after{content:"Thinking…";color:var(--muted);animation:stream-pulse 1.2s ease-in-out infinite}
+.stream-status{margin:8px 0 0;color:var(--muted);font-size:11px}
+@keyframes stream-pulse{50%{opacity:.45}}
