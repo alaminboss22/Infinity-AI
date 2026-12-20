@@ -22,6 +22,7 @@ Modular multi-provider AI chat starter with separate User and Admin interfaces.
 Database tables are created automatically on first startup. The first admin account is seeded only if the configured admin email does not already exist.
 
 ## Implemented
+- Private AI Personas: each account can save up to 50 named assistant styles, edit/delete them, and select one in the chat header; persona instructions are owner-checked on the server and applied as user-level preferences, not elevated system permissions.
 - Ready-made Chat Templates for Study, Writing, Coding, Business, Research and Planning; users can search/filter the catalog and load a selected template into the chat composer for editing.
 - Personal Prompt Library: users can create, search, edit, delete and reuse up to 200 private prompts; records are scoped to the signed-in account and inserted into the chat composer when selected.
 - AI Model Marketplace with a database-backed model catalog, admin add/enable/disable controls and a user-side model selector; selected model IDs are checked server-side against enabled catalog entries and provider status.
