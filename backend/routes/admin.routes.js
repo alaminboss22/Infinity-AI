@@ -4,7 +4,7 @@ const {query,getPool}=require("../database/connection");
 const {listProviders}=require("../providers/provider-manager");
 router.use(requireAuth,requireAdmin);
 router.get("/overview",async(_req,res)=>{const [users,usage]=await Promise.all([query("SELECT COUNT(*) AS totalUsers FROM users"),query("SELECT COUNT(*) AS totalRequests FROM usage_logs")]);res.json({totalUsers:Number(users[0].totalUsers),totalRequests:Number(usage[0].totalRequests)});});
-router.get("/users",async(req,res)=>{const page=Math.max(1,Number.parseInt(req.query.page,10)||1);const limit=20;const rows=await query("SELECT id,name,email,role,status,created_at FROM users ORDER BY id DESC LIMIT ? OFFSET ?",[limit,(page-1)*limit]);res.json({users:rows,page,limit});});
+router.get("/users",async(req,res)=>{const page=Math.max(1,Number.parseInt(req.query.page,10)||1);const limit=20;const rows=await query("SELECT id,name,email,role,status,plan_code,created_at FROM users ORDER BY id DESC LIMIT ? OFFSET ?",[limit,(page-1)*limit]);res.json({users:rows,page,limit});});
 router.patch("/users/:id/status",async(req,res)=>{const id=Number(req.params.id);const status=req.body?.status;if(!Number.isSafeInteger(id)||id<1||!["active","suspended"].includes(status))return res.status(400).json({error:"Invalid user or status."});if(id===Number(req.user.id))return res.status(400).json({error:"You cannot change your own account status."});const target=await query("SELECT id,role FROM users WHERE id=? LIMIT 1",[id]);if(!target.length)return res.status(404).json({error:"User not found."});if(target[0].role==="admin")return res.status(403).json({error:"Admin accounts cannot be suspended from this screen."});await query("UPDATE users SET status=? WHERE id=?",[status,id]);await query("INSERT INTO admin_audit_logs(admin_user_id,target_user_id,action,details_json) VALUES(?,?,?,?)",[req.user.id,id,"user_status_changed",JSON.stringify({status})]);res.json({ok:true,status});});
 router.get("/audit-logs",async(_req,res)=>{const rows=await query("SELECT a.id,a.action,a.details_json,a.created_at,u.email AS admin_email,t.email AS target_email FROM admin_audit_logs a JOIN users u ON u.id=a.admin_user_id LEFT JOIN users t ON t.id=a.target_user_id ORDER BY a.id DESC LIMIT 100");res.json({logs:rows});});
 router.get("/providers",async(_req,res)=>{res.json({providers:await listProviders()});});
@@ -32,5 +32,23 @@ router.get("/analytics",async(_req,res)=>{
 router.get("/provider-health",async(_req,res)=>{
  const providers=await listProviders();
  res.json({checkedAt:new Date().toISOString(),note:"Configuration readiness only; this endpoint does not send billable test prompts to providers.",providers:providers.map(p=>({provider:p.provider,enabled:p.enabled,configured:p.configured,keySource:p.keySource,status:!p.enabled?"disabled":p.configured?"configured":"missing_key"}))});
+});
+
+router.get("/plans",async(_req,res)=>{const plans=await query("SELECT code,name,monthly_request_limit,max_message_chars,enabled FROM subscription_plans ORDER BY FIELD(code,'free','plus','pro'),name");res.json({plans});});
+router.put("/plans/:code",async(req,res)=>{
+ const code=String(req.params.code||"").toLowerCase(),name=String(req.body?.name||"").trim(),monthly=Number(req.body?.monthlyRequestLimit),maxChars=Number(req.body?.maxMessageChars),enabled=req.body?.enabled;
+ if(!["free","plus","pro"].includes(code)||!name||name.length>60||!Number.isInteger(monthly)||monthly<0||monthly>10000000||!Number.isInteger(maxChars)||maxChars<100||maxChars>12000||typeof enabled!=="boolean")return res.status(400).json({error:"Invalid plan settings."});
+ await query("UPDATE subscription_plans SET name=?,monthly_request_limit=?,max_message_chars=?,enabled=? WHERE code=?",[name,monthly,maxChars,enabled?1:0,code]);
+ await query("INSERT INTO admin_audit_logs(admin_user_id,action,details_json) VALUES(?,?,?)",[req.user.id,"subscription_plan_updated",JSON.stringify({code,name,monthlyRequestLimit:monthly,maxMessageChars:maxChars,enabled})]);
+ const rows=await query("SELECT code,name,monthly_request_limit,max_message_chars,enabled FROM subscription_plans WHERE code=?",[code]);res.json({plan:rows[0]});
+});
+router.patch("/users/:id/plan",async(req,res)=>{
+ const id=Number(req.params.id),code=String(req.body?.planCode||"").toLowerCase();
+ if(!Number.isSafeInteger(id)||id<1||!["free","plus","pro"].includes(code))return res.status(400).json({error:"Invalid user or plan."});
+ const users=await query("SELECT id FROM users WHERE id=?",[id]);if(!users.length)return res.status(404).json({error:"User not found."});
+ const plans=await query("SELECT code FROM subscription_plans WHERE code=? AND enabled=1",[code]);if(!plans.length)return res.status(400).json({error:"Plan is disabled or unavailable."});
+ await query("UPDATE users SET plan_code=? WHERE id=?",[code,id]);
+ await query("INSERT INTO admin_audit_logs(admin_user_id,target_user_id,action,details_json) VALUES(?,?,?,?)",[req.user.id,id,"user_plan_changed",JSON.stringify({planCode:code})]);
+ res.json({ok:true,planCode:code});
 });
 module.exports=router;
