@@ -8,6 +8,7 @@ const {protectAdminPage}=require("./middleware/admin-page.middleware");
 const authRoutes=require("./routes/auth.routes");
 const chatRoutes=require("./routes/chat.routes");
 const adminRoutes=require("./routes/admin.routes");
+const mcpRoutes=require("./routes/mcp.routes");
 const historyRoutes=require("./routes/history.routes");
 const app=express();
 const allowedOrigin=process.env.FRONTEND_ORIGIN;
@@ -18,6 +19,7 @@ app.use(rateLimit({windowMs:60_000,limit:30,standardHeaders:true,legacyHeaders:f
 app.use("/api/auth",authRoutes);
 app.use("/api/chat",requireAuth,chatRoutes);
 app.use("/api/admin",adminRoutes);
+app.use("/api/admin/mcp",mcpRoutes);
 app.use("/api/history",historyRoutes);
 app.get("/api/health",(_req,res)=>res.json({ok:true,service:"infinity-ai"}));
 app.use("/admin",protectAdminPage,express.static(path.join(__dirname,"../frontend/admin")));
