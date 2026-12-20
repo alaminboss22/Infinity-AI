@@ -31,7 +31,7 @@ Database tables are created automatically on first startup. The first admin acco
 - User-owned chat history endpoint
 - Admin user suspension/activation for standard user accounts, with audit records
 - Per-user request usage dashboard and provider-wise request counts
-- Request logs track request status, provider/model labels, character counts and response duration (not billed tokens or cost)
+- Request logs track status, provider/model labels, character counts, response duration and provider-reported token counts when available (no cost calculation)
 - Admin MCP server registry: add, enable/disable, remove and discover remote tools
 - Admin role management with protection against self-role changes and demoting the last active administrator
 - Per-user MCP tool permissions, denied by default and rechecked at execution time
@@ -50,12 +50,11 @@ Database tables are created automatically on first startup. The first admin acco
 ## Not yet implemented
 - MCP OAuth / server credentials
 - Rich JSON Schema validation for MCP tool arguments
-- Provider health checks and per-provider retry tuning
-- Persistent token/cost analytics and subscription plans
+- Live provider API health probes and per-provider retry tuning
+- Subscription tiers, billing and payment integration
 - Email verification and password reset
-- Provider health checks and per-provider retry tuning
 - API key vault audit history and key rotation workflow
-- Advanced usage analytics, token/cost billing estimates and subscription plans
+- Token-based cost estimates (token counts are recorded when available, but prices and costs are not calculated)
 
 ## Hosting and security
-This is an early development build, not production-ready. Use HTTPS in production, keep `.env` private and out of Git, configure database backups, and add CSRF protections and monitoring before public launch. The chat limiter is in-memory and applies per user on a single Node process; use a shared Redis/database limiter when running multiple instances. Keep `API_KEY_ENCRYPTION_SECRET` stable and backed up: losing it makes stored user keys unreadable. Personal API keys are encrypted at rest and are now used by the provider router for the owning user; personal keys take priority over server-level keys. Only add MCP endpoints you trust. The tool server's read-only annotation is a declaration by that server, not an independent guarantee. Never send sensitive data to third-party MCP tools. If InfinityFree terms prohibit API/chat scripts, host only the static frontend there and run the Node.js API and MySQL on a separate supported host. Protected admin pages must be served by the backend, not copied to an unprotected static host.
+This is an early development build, not production-ready. Use HTTPS in production, keep `.env` private and out of Git, configure database backups, and add CSRF protections and monitoring before public launch. The chat limiter is in-memory and applies per user on a single Node process; use a shared Redis/database limiter when running multiple instances. The chat limiter is in-memory and applies per user on a single Node process; use a shared Redis/database limiter when running multiple instances. Keep `API_KEY_ENCRYPTION_SECRET` stable and backed up: losing it makes stored user keys unreadable. Personal API keys are encrypted at rest and are now used by the provider router for the owning user; personal keys take priority over server-level keys. Only add MCP endpoints you trust. The tool server's read-only annotation is a declaration by that server, not an independent guarantee. Never send sensitive data to third-party MCP tools. If InfinityFree terms prohibit API/chat scripts, host only the static frontend there and run the Node.js API and MySQL on a separate supported host. Protected admin pages must be served by the backend, not copied to an unprotected static host.
