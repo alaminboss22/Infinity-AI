@@ -1,0 +1,1 @@
+export function initNavigation(){const btn=document.querySelector("#mobileMenu");const sidebar=document.querySelector("#sidebar");btn?.addEventListener("click",()=>sidebar?.classList.toggle("open"));document.querySelector("#newChat")?.addEventListener("click",()=>{const messages=document.querySelector("#messages");if(messages)messages.innerHTML="";location.reload()})}
