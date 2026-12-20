@@ -2,6 +2,10 @@
 
 Modular multi-provider AI chat starter with separate User and Admin interfaces.
 
+## Verification
+
+Run `npm run check` to syntax-check JavaScript files across the repository. GitHub Actions runs this check on pushes and pull requests to `main`.
+
 ## Requirements
 - Node.js 20+
 - MySQL 8+ database
