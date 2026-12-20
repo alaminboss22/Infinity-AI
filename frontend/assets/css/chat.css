@@ -117,3 +117,5 @@
 .notification-item.unread{border-left:3px solid var(--primary);padding-left:8px}
 .notification-item button{margin-top:6px}
 #notificationStatus{color:var(--muted);font-size:10px}
+
+.model-select{max-width:min(48vw,260px);}
