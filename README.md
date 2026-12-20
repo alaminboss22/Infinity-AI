@@ -31,6 +31,9 @@ Database tables are created automatically on first startup. The first admin acco
 - Role-protected admin pages and admin API
 - MySQL users, conversations, messages, provider configuration and MCP server tables
 - OpenAI, Gemini, Anthropic Claude and DeepSeek provider adapters
+- Authenticated OpenAI image generation using the user's encrypted personal OpenAI key or the server OpenAI key
+- Image studio with square/portrait/landscape sizes, quality selection, in-session gallery preview and PNG download
+- Image generation endpoint limited to 3 requests per 10 minutes per Node process
 - Admin provider settings and automatic provider fallback
 - User-owned chat history endpoint
 - Admin user suspension/activation for standard user accounts, with audit records
@@ -56,6 +59,7 @@ Database tables are created automatically on first startup. The first admin acco
 - Tool arguments are stored with a SHA-256 integrity check; results are capped before returning to the user
 
 ## Not yet implemented
+- Persistent generated-image gallery and external object storage (generated images currently remain in the browser session only)
 - MCP OAuth / server credentials
 - Rich JSON Schema validation for MCP tool arguments
 - Live provider API health probes and per-provider retry tuning
@@ -65,4 +69,4 @@ Database tables are created automatically on first startup. The first admin acco
 - Token-based cost estimates (token counts are recorded when available, but prices and costs are not calculated)
 
 ## Hosting and security
-This is an early development build, not production-ready. Use HTTPS in production, keep `.env` private and out of Git, configure database backups, and add CSRF protections and monitoring before public launch. Existing accounts are marked verified by the migration to avoid locking out prior users; new registrations must verify their email. Password reset does not currently revoke already-issued JWT sessions, which remain valid until expiry. The chat limiter is in-memory and applies per user on a single Node process; use a shared Redis/database limiter when running multiple instances. Keep `API_KEY_ENCRYPTION_SECRET` stable and backed up: losing it makes stored user keys unreadable. Personal API keys are encrypted at rest and are now used by the provider router for the owning user; personal keys take priority over server-level keys. Default monthly successful-request quotas are Free 100, Plus 1,000 and Pro 5,000; Admin can edit quotas and message limits. These are internal admin-assigned tiers, not paid subscriptions. Only add MCP endpoints you trust. The tool server's read-only annotation is a declaration by that server, not an independent guarantee. Never send sensitive data to third-party MCP tools. If InfinityFree terms prohibit API/chat scripts, host only the static frontend there and run the Node.js API and MySQL on a separate supported host. Protected admin pages must be served by the backend, not copied to an unprotected static host.
+This is an early development build, not production-ready. Use HTTPS in production, keep `.env` private and out of Git, configure database backups, and add CSRF protections and monitoring before public launch. Existing accounts are marked verified by the migration to avoid locking out prior users; new registrations must verify their email. Password changes and password resets revoke existing sessions. The chat limiter is in-memory and applies per user on a single Node process; use a shared Redis/database limiter when running multiple instances. Keep `API_KEY_ENCRYPTION_SECRET` stable and backed up: losing it makes stored user keys unreadable. Personal API keys are encrypted at rest and are now used by the provider router for the owning user; personal keys take priority over server-level keys. Default monthly successful-request quotas are Free 100, Plus 1,000 and Pro 5,000; Admin can edit quotas and message limits. These are internal admin-assigned tiers, not paid subscriptions. Only add MCP endpoints you trust. The tool server's read-only annotation is a declaration by that server, not an independent guarantee. Never send sensitive data to third-party MCP tools. Image generation requires an OpenAI API key with image-generation access; image API usage may incur provider charges. Review provider pricing with the account owner before enabling it. Generated images are returned as PNG data URLs and kept only in the current browser session; they are not stored permanently on the server. If InfinityFree terms prohibit API/chat scripts, host only the static frontend there and run the Node.js API and MySQL on a separate supported host. Protected admin pages must be served by the backend, not copied to an unprotected static host.
