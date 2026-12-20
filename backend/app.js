@@ -24,6 +24,8 @@ app.use(helmet({contentSecurityPolicy:false}));
 app.use(express.json({limit:"12mb"}));
 app.use(rateLimit({windowMs:60_000,limit:30,standardHeaders:true,legacyHeaders:false}));
 app.use("/api/auth",authRoutes);
+const modelRoutes=require("./routes/model.routes");
+app.use("/api/models",requireAuth,modelRoutes);
 app.use("/api/chat",requireAuth,chatRoutes);
 app.use("/api/admin",adminRoutes);
 app.use("/api/admin/mcp",mcpRoutes);
