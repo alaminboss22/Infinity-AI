@@ -46,6 +46,7 @@ Database tables are created automatically on first startup. The first admin acco
 - Private chat folders with create, rename, delete, per-chat folder assignment, favorite toggle and conversation title rename; deleting a folder leaves its chats intact
 - Chat backup export to JSON and TXT, print-to-PDF export, and JSON restore with per-user ownership, role validation and bounded import size
 - Explicitly created read-only conversation share links: random 256-bit tokens stored only as SHA-256 hashes, expire after 7 days, and can be revoked by the owner; shared pages show text messages only
+- Persistent per-user notification inbox with unread counts, mark-read and mark-all-read controls; admins can broadcast bounded announcements to active standard accounts, with audit logging
 - Admin user suspension/activation for standard user accounts, with audit records
 - Per-user request usage dashboard and provider-wise request counts
 - Request logs track status, provider/model labels, character counts, response duration and provider-reported token counts when available (no cost calculation)
