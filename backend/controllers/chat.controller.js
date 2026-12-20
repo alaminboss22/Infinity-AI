@@ -58,7 +58,7 @@ async function chat(req,res){
    res.status(200);res.set({"Content-Type":"text/event-stream; charset=utf-8","Cache-Control":"no-cache, no-transform","Connection":"keep-alive","X-Accel-Buffering":"no"});res.flushHeaders?.();
    const abortController=new AbortController();let clientClosed=false;
    res.on("close",()=>{if(!res.writableEnded){clientClosed=true;abortController.abort();}});
-   const result=await routeChat({message:message+safeContext+webContext,model,userId:req.user.id,attachments:imageAttachments,onToken:(token)=>{if(!clientClosed&&!abortController.signal.aborted)res.write("data: "+JSON.stringify({type:"token",token})+"\\n\\n");}});
+   const result=await routeChat({message:message+safeContext+webContext,model,userId:req.user.id,attachments:imageAttachments,signal:abortController.signal,onToken:(token)=>{if(!clientClosed&&!abortController.signal.aborted)res.write("data: "+JSON.stringify({type:"token",token})+"\\n\\n");}});
    if(clientClosed||abortController.signal.aborted)return;
    const saved=await saveExchange(req.user.id,userText,result.reply,result.provider,{conversationId:req.body?.conversationId,regenerate:req.body?.regenerate===true,editMessageId:req.body?.editMessageId});
    const usage=result.usage||{};const inputTokens=tokenCount(usage,["prompt_tokens","input_tokens","promptTokenCount"]);const outputTokens=tokenCount(usage,["completion_tokens","output_tokens","candidatesTokenCount"]);
