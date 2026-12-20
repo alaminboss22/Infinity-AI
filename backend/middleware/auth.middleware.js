@@ -1,0 +1,5 @@
+const {verifyToken,getPublicUser}=require("../services/auth.service");
+function readToken(req){const cookie=req.headers.cookie||"";const match=cookie.match(/(?:^|;\\s*)infinity_session=([^;]+)/);if(match)return decodeURIComponent(match[1]);const header=req.headers.authorization||"";return header.startsWith("Bearer ")?header.slice(7):null;}
+async function requireAuth(req,res,next){try{const token=readToken(req);if(!token)return res.status(401).json({error:"Please sign in."});const payload=verifyToken(token);const user=await getPublicUser(payload.sub);if(!user)return res.status(401).json({error:"Session is no longer valid."});req.user=user;next();}catch(_){res.status(401).json({error:"Please sign in again."});}}
+function requireAdmin(req,res,next){if(req.user?.role!=="admin")return res.status(403).json({error:"Administrator access required."});next();}
+module.exports={requireAuth,requireAdmin,readToken};
