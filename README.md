@@ -26,16 +26,17 @@ Database tables are created automatically on first startup. The first admin acco
 - Role-protected admin pages and admin API
 - MySQL users, conversations, messages, provider configuration and MCP server tables
 - OpenAI, Gemini, Anthropic Claude and DeepSeek provider adapters
-- Admin provider settings: enable/disable, model and priority
-- Auto mode tries enabled providers with configured API keys in priority order and falls back after provider errors
+- Admin provider settings and automatic provider fallback
 - User-owned chat history endpoint
 - Admin MCP server registry: add, enable/disable, remove and discover remote tools
-- MCP endpoint validation requires HTTPS and rejects resolved private/local network addresses
-- Tool discovery metadata is displayed without executing tools
+- User MCP tools page with per-request approval records, five-minute expiry and one-time execution
+- MCP execution is restricted to discovered tools explicitly annotated read-only and non-destructive
+- Tool arguments are stored with a SHA-256 integrity check; results are capped before returning to the user
 
 ## Not yet implemented
-- MCP tool execution from chat and per-tool user approval
-- Authenticated MCP server credentials / OAuth
+- MCP OAuth / server credentials
+- Rich JSON Schema validation for MCP tool arguments
+- Per-tool admin permission policies and audit dashboard
 - Email verification and password reset
 - Admin user suspension/role editing
 - Provider health checks and per-provider timeout/retry tuning
@@ -43,4 +44,4 @@ Database tables are created automatically on first startup. The first admin acco
 - Complete usage analytics and subscription plans
 
 ## Hosting and security
-This is an early development build, not a production-ready hosted service. Use HTTPS in production, keep `.env` private and out of Git, configure database backups, and add CSRF protections and monitoring before public launch. If InfinityFree terms prohibit API/chat scripts, host only the static frontend there and run the Node.js API and MySQL on a separate supported host. The protected admin pages must be served by the backend, not copied to an unprotected static host. Only add MCP endpoints you trust; this build does not execute discovered tools.
+This is an early development build, not production-ready. Use HTTPS in production, keep `.env` private and out of Git, configure database backups, and add CSRF protections and monitoring before public launch. Only add MCP endpoints you trust. The tool server's read-only annotation is a declaration by that server, not an independent guarantee. Never send sensitive data to third-party MCP tools. If InfinityFree terms prohibit API/chat scripts, host only the static frontend there and run the Node.js API and MySQL on a separate supported host. Protected admin pages must be served by the backend, not copied to an unprotected static host.
