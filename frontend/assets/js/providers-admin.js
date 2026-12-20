@@ -5,8 +5,8 @@ async function request(path,options={}){const r=await fetch(API_BASE_URL+"/api/a
 function render(){rows.replaceChildren();for(const p of providers){const card=document.createElement("div");card.className="provider-setting";card.style.cssText="display:grid;grid-template-columns:1fr 100px 90px 1.2fr;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--border,#333)";
 const name=document.createElement("strong");name.textContent=p.provider.toUpperCase();
 const state=document.createElement("label");const toggle=document.createElement("input");toggle.type="checkbox";toggle.checked=p.enabled;toggle.dataset.field="enabled";state.append(toggle,document.createTextNode(" Enabled"));
-const priority=document.createElement("input");priority.type="number";priority.min="1";priority.max="999";priority.value=p.priority;priority.dataset-field="priority";priority.setAttribute("aria-label",p.provider+" priority");
-const model=document.createElement("input");model.type="text";model.value=p.model;model.dataset-field="model";model.setAttribute("aria-label",p.provider+" model");
+const priority=document.createElement("input");priority.type="number";priority.min="1";priority.max="999";priority.value=p.priority;priority.dataset.field="priority";priority.setAttribute("aria-label",p.provider+" priority");
+const model=document.createElement("input");model.type="text";model.value=p.model;model.dataset.field="model";model.setAttribute("aria-label",p.provider+" model");
 const availability=document.createElement("small");availability.textContent=p.configured?"API key configured":"API key missing in server .env";
 card.append(name,state,priority,model,availability);rows.append(card);
 } }
