@@ -19,5 +19,47 @@ async function listSessions(req,res){const rows=await query("SELECT session_id,u
 async function revokeSession(req,res){const result=await query("DELETE FROM user_sessions WHERE session_id=? AND user_id=? AND session_id<>?",[req.params.id,req.user.id,req.sessionId]);if(!result.affectedRows)return res.status(404).json({error:"Session not found or it is the current session."});res.json({ok:true});}
 async function revokeOtherSessions(req,res){await query("DELETE FROM user_sessions WHERE user_id=? AND session_id<>?",[req.user.id,req.sessionId]);res.json({ok:true});}
 async function changePassword(req,res){const current=String(req.body?.currentPassword||""),next=String(req.body?.newPassword||"");if(next.length<12||next.length>128)return res.status(400).json({error:"New password must be 12–128 characters."});const rows=await query("SELECT password_hash FROM users WHERE id=?",[req.user.id]);if(!rows.length||!(await bcrypt.compare(current,rows[0].password_hash)))return res.status(400).json({error:"Current password is incorrect."});const hash=await bcrypt.hash(next,12);await query("UPDATE users SET password_hash=? WHERE id=?",[hash,req.user.id]);await query("DELETE FROM user_sessions WHERE user_id=?",[req.user.id]);res.clearCookie("infinity_session",{...cookieOptions,maxAge:undefined});res.json({ok:true,message:"Password changed. Please sign in again on all devices."});}
-async function deleteAccount(req,res){const password=String(req.body?.password||"");if(req.body?.confirmation!=="DELETE")return res.status(400).json({error:"Type DELETE to confirm account deletion."});const rows=await query("SELECT password_hash FROM users WHERE id=? AND status='active'",[req.user.id]);if(!rows.length||!(await bcrypt.compare(password,rows[0].password_hash)))return res.status(400).json({error:"Password is incorrect."});const conn=require("../database/connection").getPool();const db=await conn.getConnection();try{await db.beginTransaction();await db.execute("DELETE FROM user_sessions WHERE user_id=?",[req.user.id]);await db.execute("DELETE FROM account_tokens WHERE user_id=?",[req.user.id]);await db.execute("DELETE FROM user_api_keys WHERE user_id=?",[req.user.id]);await db.execute("DELETE FROM user_mcp_permissions WHERE user_id=?",[req.user.id]);await db.execute("DELETE FROM mcp_tool_approvals WHERE user_id=?",[req.user.id]);await db.execute("DELETE FROM conversations WHERE user_id=?",[req.user.id]);await db.execute("UPDATE users SET name='Deleted account',email=?,password_hash=?,status='deleted',email_verified=0 WHERE id=?",[ "deleted-"+req.user.id+"@deleted.invalid",await bcrypt.hash(crypto.randomBytes(48).toString("hex"),12),req.user.id]);await db.commit();}catch(e){await db.rollback();throw e;}finally{db.release();}res.clearCookie("infinity_session",{...cookieOptions,maxAge:undefined});res.json({ok:true});}
+async function deleteAccount(req,res){
+ const userId=req.user.id;
+ const password=String(req.body?.password||"");
+ if(req.body?.confirmation!=="DELETE")return res.status(400).json({error:"Type DELETE to confirm account deletion."});
+ const rows=await query("SELECT password_hash FROM users WHERE id=? AND status='active'",[userId]);
+ if(!rows.length||!(await bcrypt.compare(password,rows[0].password_hash)))return res.status(400).json({error:"Password is incorrect."});
+ const db=await require("../database/connection").getPool().getConnection();
+ try{
+  await db.beginTransaction();
+  // Remove user-owned content before anonymizing the account. Dependent messages,
+  // embeddings, versions, index jobs, and share records are removed by their FKs.
+  const ownedDeletes=[
+   "DELETE FROM user_sessions WHERE user_id=?",
+   "DELETE FROM account_tokens WHERE user_id=?",
+   "DELETE FROM user_api_keys WHERE user_id=?",
+   "DELETE FROM user_mcp_permissions WHERE user_id=?",
+   "DELETE FROM mcp_tool_approvals WHERE user_id=?",
+   "DELETE FROM chat_shares WHERE user_id=?",
+   "DELETE FROM conversations WHERE user_id=?",
+   "DELETE FROM chat_folders WHERE user_id=?",
+   "DELETE FROM notifications WHERE user_id=?",
+   "DELETE FROM knowledge_document_access WHERE shared_user_id=?",
+   "DELETE FROM knowledge_document_activity WHERE actor_user_id=?",
+   "DELETE FROM knowledge_document_shares WHERE user_id=?",
+   "DELETE FROM knowledge_documents WHERE user_id=?",
+   "DELETE FROM knowledge_collections WHERE user_id=?",
+   "DELETE FROM knowledge_merge_suggestions WHERE user_id=?",
+   "DELETE FROM knowledge_update_suggestions WHERE user_id=? OR created_by_user_id=?",
+   "DELETE FROM knowledge_document_versions WHERE user_id=?",
+   "DELETE FROM ai_personas WHERE user_id=?",
+   "DELETE FROM prompt_library WHERE user_id=?",
+   "DELETE FROM usage_logs WHERE user_id=?"
+  ];
+  for(const sql of ownedDeletes){
+   if(sql.includes("user_id=? OR created_by_user_id=?"))await db.execute(sql,[userId,userId]);
+   else await db.execute(sql,[userId]);
+  }
+  await db.execute("UPDATE users SET name='Deleted account',email=?,password_hash=?,status='deleted',email_verified=0 WHERE id=?",[ "deleted-"+userId+"@deleted.invalid",await bcrypt.hash(crypto.randomBytes(48).toString("hex"),12),userId]);
+  await db.commit();
+ }catch(e){await db.rollback();throw e;}finally{db.release();}
+ res.clearCookie("infinity_session",{...cookieOptions,maxAge:undefined});
+ res.json({ok:true});
+}
 module.exports={register,login,me,logout,verifyEmail,resendVerification,forgotPassword,resetPassword,updateProfile,listSessions,revokeSession,revokeOtherSessions,changePassword,deleteAccount};
