@@ -1,0 +1,2 @@
+const providers=require("../providers/provider-manager");
+async function routeChat({message,model="auto"}){const order=model==="auto"?["openai","gemini","claude","deepseek"]:[model];let lastError;for(const name of order){try{return await providers.generate(name,message)}catch(error){lastError=error;if(model!=="auto")break}}throw lastError||new Error("No configured AI provider. Add a provider API key to the backend .env file.")}module.exports={routeChat};
