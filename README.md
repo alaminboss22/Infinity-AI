@@ -22,6 +22,8 @@ Modular multi-provider AI chat starter with separate User and Admin interfaces.
 Database tables are created automatically on first startup. The first admin account is seeded only if the configured admin email does not already exist.
 
 ## Implemented
+- AI Model Marketplace with a database-backed model catalog, admin add/enable/disable controls and a user-side model selector; selected model IDs are checked server-side against enabled catalog entries and provider status.
+
 - Modular user and admin frontends
 - Email/password registration and login with bcrypt password hashing
 - New registrations require email verification before login; verification tokens are stored as SHA-256 hashes and expire after 24 hours
