@@ -20,7 +20,8 @@ function isPrivateIPv6(ip){
   const hex=mapped.split(":");
   if(hex.length===2){const a=parseInt(hex[0],16),b=parseInt(hex[1],16);return isPrivateIPv4([a>>8,a&255,b>>8,b&255].join("."));}
  }
- return x==="::"||x==="::1"||/^f[cd]/.test(x)||/^fe[89ab]/.test(x)||x.startsWith("ff")||x.startsWith("2001:db8:");
+ const first=parseInt(x.split(":")[0]||"0",16);
+ return x==="::"||x==="::1"||/^f[cd]/.test(x)||/^fe[89ab]/.test(x)||x.startsWith("ff")||x.startsWith("2001:db8:")||x.startsWith("2001:0:")||x.startsWith("2002:")||x.startsWith("3fff:")||first<0x2000||first>=0x4000;
 }
 async function resolvePublicAddresses(host){
  const clean=host.startsWith("[")&&host.endsWith("]")?host.slice(1,-1):host;
