@@ -96,3 +96,7 @@ This is an early development build, not production-ready. Use HTTPS in productio
 
 ### Knowledge Base Activity Log
 Document-level audit history records account views, edits, version restores, access grants, role changes, access revocations. Owners can review the latest 100 events per document; authorized shared users can view the activity list. Event entries contain action metadata, not document content.
+
+
+### Knowledge Base AI Chat Selection
+In chat, enable My Knowledge to retrieve relevant excerpts from the user's own documents and documents shared with their account. Optionally select one or more collections and/or up to 20 specific documents. The backend checks ownership or active account-level access before retrieval and returns source references in the assistant response. Leave document selection empty to use all documents the account is permitted to access (subject to any collection filter).
