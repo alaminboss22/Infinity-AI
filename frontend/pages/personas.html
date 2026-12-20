@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI Personas · Infinity AI</title><link rel="stylesheet" href="../assets/css/variables.css"><link rel="stylesheet" href="../assets/css/user.css"><link rel="stylesheet" href="../assets/css/chat.css"></head>
+<body class="persona-page"><main class="persona-shell">
+<header class="persona-header"><a href="../index.html">← Back to chat</a><span>✦ INFINITY AI</span></header>
+<h1>AI Personas</h1><p class="persona-intro">Create reusable assistant styles. Select one in the chat header to use its preferences. Your personas are private to your account.</p>
+<section class="persona-editor"><h2 id="personaFormTitle">Create a persona</h2><form id="personaForm"><label for="personaName">Assistant name</label><input id="personaName" maxlength="60" required placeholder="e.g. Study Coach"><label for="personaDescription">Short description</label><input id="personaDescription" maxlength="180" placeholder="A patient assistant for learning"><label for="personaInstructions">Personality and instructions</label><textarea id="personaInstructions" rows="6" maxlength="2000" required placeholder="Explain concepts clearly, use examples, ask one question at a time..."></textarea><div class="persona-actions"><button type="submit" id="personaSave">Save persona</button><button type="button" id="personaCancel" hidden>Cancel edit</button></div><p id="personaStatus" role="status" aria-live="polite"></p></form></section>
+<section class="persona-list-section"><h2>Your personas</h2><div id="personaList" class="persona-list"></div></section>
+</main><script type="module" src="../assets/js/personas.js"></script></body></html>
