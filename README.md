@@ -22,7 +22,7 @@ Modular multi-provider AI chat starter with separate User and Admin interfaces.
 Database tables are created automatically on first startup. The first admin account is seeded only if the configured admin email does not already exist.
 
 ## Implemented
-- Private Knowledge Base: each user can save up to 20 text-extracted documents (PDF, DOCX, XLSX, TXT, MD, CSV, JSON), up to 60,000 characters each; select “My Knowledge” in chat to retrieve up to four relevant excerpts from only that user's documents. Uploaded source text is treated as untrusted reference material.
+- Private Knowledge Base: each user can save up to 20 text-extracted documents (PDF, DOCX, XLSX, TXT, MD, CSV, JSON), up to 60,000 characters each; organize them into up to 20 private collections and categories; select “My Knowledge” and optionally one or more collections in chat to retrieve up to six ranked excerpts from only that user's documents. Retrieval uses bilingual token matching, phrase bonuses and title/category weighting; this is improved lexical ranking, not vector/embedding semantic search. Uploaded source text is treated as untrusted reference material.
 - Private AI Personas: each account can save up to 50 named assistant styles, edit/delete them, and select one in the chat header; persona instructions are owner-checked on the server and applied as user-level preferences, not elevated system permissions.
 - Ready-made Chat Templates for Study, Writing, Coding, Business, Research and Planning; users can search/filter the catalog and load a selected template into the chat composer for editing.
 - Personal Prompt Library: users can create, search, edit, delete and reuse up to 200 private prompts; records are scoped to the signed-in account and inserted into the chat composer when selected.
@@ -78,7 +78,7 @@ Database tables are created automatically on first startup. The first admin acco
 ## Not yet implemented
 - Shared links are viewable by anyone who has the link until expiry or revocation; review the conversation before sharing and do not share sensitive content.\n- Conversation memory only uses earlier messages in the currently open conversation; it does not create a cross-chat user profile or independently store extracted memories. Turning it off stops sending earlier turns as context, but existing chat history remains saved until the conversation is deleted.\n- Web Search requires a TAVILY_API_KEY in backend .env; search requests may consume provider credits. The app does not perform web search when the toggle is off.
 - OCR for scanned/image-only PDFs (PDF extraction currently reads selectable text only)
-- Semantic/vector search for Knowledge Base (current retrieval uses basic keyword matching; uploaded files are converted to text and original file bytes are not retained). Knowledge source labels are shown in the chat Sources panel; they are not public URLs.
+- True semantic/vector embedding search for Knowledge Base is not implemented yet; current retrieval is bilingual lexical ranking with phrase/title/category weighting. Uploaded files are converted to text and original file bytes are not retained. Knowledge source labels are shown in the chat Sources panel; they are not public URLs.
 - Legacy XLS Excel files and legacy DOC Word files are not supported; use XLSX and DOCX
 - Persistent generated-image gallery and external object storage (generated images currently remain in the browser session only)
 - MCP OAuth / server credentials
