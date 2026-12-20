@@ -12,7 +12,7 @@ function walk(dir){
   else if(/\.(?:js|cjs|mjs)$/.test(entry.name))files.push(full);
  }
 }
-for(const dir of ["backend","frontend","scripts"])if(fs.existsSync(path.join(root,dir)))walk(path.join(root,dir));
+walk(root);
 let failed=0;
 for(const file of files){
  const relative=path.relative(root,file);
