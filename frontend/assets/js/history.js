@@ -1,0 +1,1 @@
+export async function loadHistory(){const r=await fetch("/api/history",{credentials:"same-origin"});if(!r.ok)throw new Error("History endpoint is not configured");return r.json()}
