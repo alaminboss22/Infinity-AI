@@ -2,7 +2,7 @@ const {routeChat}=require("../router/auto-router");
 const {saveExchange}=require("../services/history.service");
 const {query}=require("../database/connection");
 const {searchWeb}=require("../services/web-search.service");
-const {buildConversationContext}=require("../services/conversation-context.service");
+const {buildConversationContext}=require("../services/conversation-context.service");\nconst {retrieveKnowledge}=require("../services/knowledge.service");
 function tokenCount(usage,names){for(const name of names){const raw=usage?.[name];if(raw===null||raw===undefined)continue;const value=Number(raw);if(Number.isSafeInteger(value)&&value>=0)return value;}return null;}
 async function chat(req,res){
  const message=typeof req.body?.message==="string"?req.body.message.trim():"";
@@ -69,7 +69,7 @@ async function chat(req,res){
    res.status(200);res.set({"Content-Type":"text/event-stream; charset=utf-8","Cache-Control":"no-cache, no-transform","Connection":"keep-alive","X-Accel-Buffering":"no"});res.flushHeaders?.();
    const abortController=new AbortController();let clientClosed=false;
    res.on("close",()=>{if(!res.writableEnded){clientClosed=true;abortController.abort();}});
-   const result=await routeChat({message:personaContext+message+memoryContext+safeContext+webContext,model,modelId,userId:req.user.id,attachments:imageAttachments,signal:abortController.signal,onToken:(token)=>{if(!clientClosed&&!abortController.signal.aborted)res.write("data: "+JSON.stringify({type:"token",token})+"\n\n");}});
+   const result=await routeChat({message:personaContext+message+memoryContext+knowledgeContext+safeContext+webContext,model,modelId,userId:req.user.id,attachments:imageAttachments,signal:abortController.signal,onToken:(token)=>{if(!clientClosed&&!abortController.signal.aborted)res.write("data: "+JSON.stringify({type:"token",token})+"\n\n");}});
    if(clientClosed||abortController.signal.aborted)return;
    const saved=await saveExchange(req.user.id,userText,result.reply,result.provider,{conversationId:req.body?.conversationId,regenerate:req.body?.regenerate===true,editMessageId:req.body?.editMessageId});
    const usage=result.usage||{};const inputTokens=tokenCount(usage,["prompt_tokens","input_tokens","promptTokenCount"]);const outputTokens=tokenCount(usage,["completion_tokens","output_tokens","candidatesTokenCount"]);
