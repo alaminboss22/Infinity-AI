@@ -19,3 +19,16 @@ async function loadProviderHealth(){
  catch(e){root.textContent=e.message;}
 }
 loadOverview();loadUsers();loadAnalytics();loadProviderHealth();
+const announcementForm=document.querySelector("#announcementForm");
+announcementForm?.addEventListener("submit",async event=>{
+ event.preventDefault();
+ const status=document.querySelector("#announcementStatus");
+ const submit=announcementForm.querySelector('button[type="submit"]');
+ const form=new FormData(announcementForm);
+ const payload={title:String(form.get("title")||"").trim(),body:String(form.get("body")||"").trim(),type:String(form.get("type")||"info")};
+ if(!payload.title||!payload.body)return;
+ submit.disabled=true;if(status)status.textContent="Sending announcement…";
+ try{const result=await adminFetch("announcements",{method:"POST",body:JSON.stringify(payload)});if(status)status.textContent="Announcement sent to "+result.recipientCount+" active user accounts.";announcementForm.reset();}
+ catch(error){if(status)status.textContent=error.message;}
+ finally{submit.disabled=false;}
+});
