@@ -1,1 +1,15 @@
-const router=require("express").Router();const rateLimit=require("express-rate-limit");const c=require("../controllers/auth.controller");const {requireAuth}=require("../middleware/auth.middleware");const authLimit=rateLimit({windowMs:15*60*1000,limit:20,standardHeaders:true,legacyHeaders:false,message:{error:"Too many authentication attempts. Try again later."}});router.post("/register",authLimit,c.register);router.post("/login",authLimit,c.login);router.post("/logout",c.logout);router.get("/me",requireAuth,c.me);module.exports=router;
+const router=require("express").Router();
+const rateLimit=require("express-rate-limit");
+const c=require("../controllers/auth.controller");
+const {requireAuth}=require("../middleware/auth.middleware");
+const authLimit=rateLimit({windowMs:15*60*1000,limit:20,standardHeaders:true,legacyHeaders:false,message:{error:"Too many authentication attempts. Try again later."}});
+const recoveryLimit=rateLimit({windowMs:60*60*1000,limit:5,standardHeaders:true,legacyHeaders:false,message:{error:"Too many email requests. Try again later."}});
+router.post("/register",authLimit,c.register);
+router.post("/login",authLimit,c.login);
+router.post("/verify-email",recoveryLimit,c.verifyEmail);
+router.post("/resend-verification",recoveryLimit,c.resendVerification);
+router.post("/forgot-password",recoveryLimit,c.forgotPassword);
+router.post("/reset-password",recoveryLimit,c.resetPassword);
+router.post("/logout",c.logout);
+router.get("/me",requireAuth,c.me);
+module.exports=router;
