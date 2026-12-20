@@ -15,14 +15,18 @@ Modular multi-provider AI chat starter with separate User and Admin interfaces.
 5. Set `API_KEY_ENCRYPTION_SECRET` to a separate random secret of at least 32 characters. Back it up securely; losing it makes stored personal keys undecryptable.
 6. Set `ADMIN_EMAIL` and a unique `ADMIN_PASSWORD` (12+ characters).
 7. Add provider API keys to the backend `.env` file only.
-8. Run `npm install`, then `npm start`.
-9. Open `http://localhost:3000`.
+8. Configure SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS and MAIL_FROM for verification and password-reset emails. Set FRONTEND_URL to the public frontend URL used in email links.
+9. Run `npm install`, then `npm start`.
+10. Open `http://localhost:3000`.
 
 Database tables are created automatically on first startup. The first admin account is seeded only if the configured admin email does not already exist.
 
 ## Implemented
 - Modular user and admin frontends
 - Email/password registration and login with bcrypt password hashing
+- New registrations require email verification before login; verification tokens are stored as SHA-256 hashes and expire after 24 hours
+- Forgot-password and password-reset links with single-use hashed tokens and 30-minute expiry
+- Rate-limited verification resend and recovery endpoints; reset requests use a generic response to reduce account enumeration
 - Signed, HttpOnly session cookie
 - Role-protected admin pages and admin API
 - MySQL users, conversations, messages, provider configuration and MCP server tables
@@ -56,9 +60,9 @@ Database tables are created automatically on first startup. The first admin acco
 - Rich JSON Schema validation for MCP tool arguments
 - Live provider API health probes and per-provider retry tuning
 - Payment gateway integration, paid checkout and automatic subscription renewal
-- Email verification and password reset
+- Email delivery requires valid SMTP credentials; configure them before allowing new registrations
 - API key vault audit history and key rotation workflow
 - Token-based cost estimates (token counts are recorded when available, but prices and costs are not calculated)
 
 ## Hosting and security
-This is an early development build, not production-ready. Use HTTPS in production, keep `.env` private and out of Git, configure database backups, and add CSRF protections and monitoring before public launch. The chat limiter is in-memory and applies per user on a single Node process; use a shared Redis/database limiter when running multiple instances. Keep `API_KEY_ENCRYPTION_SECRET` stable and backed up: losing it makes stored user keys unreadable. Personal API keys are encrypted at rest and are now used by the provider router for the owning user; personal keys take priority over server-level keys. Default monthly successful-request quotas are Free 100, Plus 1,000 and Pro 5,000; Admin can edit quotas and message limits. These are internal admin-assigned tiers, not paid subscriptions. Only add MCP endpoints you trust. The tool server's read-only annotation is a declaration by that server, not an independent guarantee. Never send sensitive data to third-party MCP tools. If InfinityFree terms prohibit API/chat scripts, host only the static frontend there and run the Node.js API and MySQL on a separate supported host. Protected admin pages must be served by the backend, not copied to an unprotected static host.
+This is an early development build, not production-ready. Use HTTPS in production, keep `.env` private and out of Git, configure database backups, and add CSRF protections and monitoring before public launch. Existing accounts are marked verified by the migration to avoid locking out prior users; new registrations must verify their email. Password reset does not currently revoke already-issued JWT sessions, which remain valid until expiry. The chat limiter is in-memory and applies per user on a single Node process; use a shared Redis/database limiter when running multiple instances. Keep `API_KEY_ENCRYPTION_SECRET` stable and backed up: losing it makes stored user keys unreadable. Personal API keys are encrypted at rest and are now used by the provider router for the owning user; personal keys take priority over server-level keys. Default monthly successful-request quotas are Free 100, Plus 1,000 and Pro 5,000; Admin can edit quotas and message limits. These are internal admin-assigned tiers, not paid subscriptions. Only add MCP endpoints you trust. The tool server's read-only annotation is a declaration by that server, not an independent guarantee. Never send sensitive data to third-party MCP tools. If InfinityFree terms prohibit API/chat scripts, host only the static frontend there and run the Node.js API and MySQL on a separate supported host. Protected admin pages must be served by the backend, not copied to an unprotected static host.
