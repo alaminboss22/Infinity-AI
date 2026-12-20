@@ -153,3 +153,23 @@
 .prompt-card-text{max-height:150px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--muted);font-size:12px;line-height:1.55}
 .prompt-card-actions{margin-top:12px}
 @media(max-width:520px){.prompt-list-heading{align-items:stretch;flex-direction:column}.prompt-list-heading input{max-width:none}.prompt-editor{padding:12px}}
+
+
+/* Ready-made chat templates */
+.template-page{min-height:100vh;background:var(--bg);color:var(--text)}
+.template-shell{width:min(1050px,94%);margin:0 auto;padding:20px 0 48px}
+.template-header{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--border);font-size:13px}
+.template-header>a{color:var(--muted)}.template-header>span{font-weight:800;letter-spacing:.08em}
+.template-shell>h1{margin:26px 0 5px;font-size:clamp(25px,5vw,34px)}
+.template-intro{margin:0 0 20px;color:var(--muted);font-size:13px;line-height:1.6}
+.template-toolbar{display:flex;gap:10px;margin-bottom:16px}
+.template-toolbar input,.template-toolbar select{min-width:0;padding:10px 12px;border:1px solid var(--border);border-radius:9px;background:var(--surface);color:var(--text)}
+.template-toolbar input{flex:1}.template-toolbar select{width:min(190px,42%)}
+.template-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,285px),1fr));gap:12px}
+.template-card{display:flex;flex-direction:column;min-width:0;padding:16px;border:1px solid var(--border);border-radius:14px;background:var(--surface)}
+.template-tag{align-self:flex-start;padding:4px 8px;border-radius:20px;background:var(--surface2);color:var(--muted);font-size:10px}
+.template-card h2{margin:12px 0 5px;font-size:16px}
+.template-card>p{margin:5px 0;color:var(--muted);font-size:12px;line-height:1.55}
+.template-prompt-preview{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.template-card button{margin-top:auto;align-self:flex-start;padding:9px 12px;border:1px solid var(--primary);border-radius:8px;background:var(--primary);color:#fff;font-size:12px;cursor:pointer}
+@media(max-width:520px){.template-toolbar{flex-direction:column}.template-toolbar select{width:100%}}
