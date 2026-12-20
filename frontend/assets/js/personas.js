@@ -1,4 +1,4 @@
-import {API_BASE_URL} from "../assets/js/config.js";
+import {API_BASE_URL} from "./config.js";
 const form=document.querySelector("#personaForm"),nameInput=document.querySelector("#personaName"),descriptionInput=document.querySelector("#personaDescription"),instructionsInput=document.querySelector("#personaInstructions"),list=document.querySelector("#personaList"),status=document.querySelector("#personaStatus"),formTitle=document.querySelector("#personaFormTitle"),cancel=document.querySelector("#personaCancel");
 let editingId=null,personas=[];
 async function request(path,options={}){const response=await fetch(API_BASE_URL+"/api/personas"+path,{credentials:"include",...options,headers:{"Content-Type":"application/json",...(options.headers||{})}});const data=await response.json().catch(()=>({}));if(response.status===401){location.href="../login.html";throw new Error("Please sign in.");}if(!response.ok)throw new Error(data.error||"Request failed.");return data;}
