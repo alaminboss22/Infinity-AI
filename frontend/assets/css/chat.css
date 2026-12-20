@@ -93,3 +93,6 @@
 
 /* Chat folders and organization */
 .folder-controls{display:flex;gap:6px;margin:0 0 10px}.folder-controls button,.folder-controls select{min-width:0;flex:1;padding:8px 7px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);font-size:11px}.history-actions{display:flex;align-items:center;gap:2px}.history-actions button{border:0;background:transparent;color:var(--muted);padding:5px;cursor:pointer;border-radius:6px}.history-actions button:hover{background:var(--surface2);color:var(--text)}.history-row .history-item{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.history-row{margin:3px 0}
+
+/* Chat backup and restore */
+.backup-controls,.backup-toolbar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.backup-controls button,.backup-toolbar button{border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);padding:7px 9px;font-size:11px;cursor:pointer}.backup-controls button:hover,.backup-toolbar button:hover{background:var(--surface2)}.backup-status{min-height:16px;margin:4px 0 8px;color:var(--muted);font-size:11px}
