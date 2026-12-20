@@ -201,3 +201,28 @@
 .persona-card-actions{margin-top:12px}
 #personaSelect{max-width:min(38vw,190px)}
 @media(max-width:520px){.persona-editor{padding:12px}#personaSelect{max-width:34vw;font-size:11px}}
+
+
+/* Private knowledge base manager and composer toggle */
+.knowledge-page{min-height:100vh;background:var(--bg);color:var(--text)}
+.knowledge-shell{width:min(900px,94%);margin:0 auto;padding:20px 0 48px}
+.knowledge-header{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--border);font-size:13px}
+.knowledge-header>a{color:var(--muted)}.knowledge-header>span{font-weight:800;letter-spacing:.08em}
+.knowledge-shell>h1{margin:26px 0 5px;font-size:clamp(25px,5vw,34px)}
+.knowledge-intro,.knowledge-hint{color:var(--muted);font-size:12px;line-height:1.6}
+.knowledge-editor,.knowledge-card{padding:16px;border:1px solid var(--border);border-radius:14px;background:var(--surface)}
+.knowledge-editor h2,.knowledge-list-section h2{margin:0 0 14px;font-size:17px}
+.knowledge-editor{display:grid;gap:8px}
+.knowledge-editor label{font-size:12px;color:var(--muted)}
+.knowledge-editor input,.knowledge-editor textarea{box-sizing:border-box;width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--text)}
+.knowledge-editor textarea{resize:vertical;line-height:1.55}
+.knowledge-actions{display:flex;gap:8px;flex-wrap:wrap}
+.knowledge-actions button,.knowledge-card button{padding:9px 12px;border:1px solid var(--border);border-radius:8px;background:var(--surface2);color:var(--text);cursor:pointer}
+.knowledge-actions button:first-child{background:var(--primary);border-color:var(--primary);color:#fff}
+#knowledgeStatus{min-height:17px;margin:0;color:var(--muted);font-size:12px}
+.knowledge-list-section{margin-top:24px}
+.knowledge-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
+.knowledge-card h3{margin:0 0 6px;font-size:15px;overflow-wrap:anywhere}
+.knowledge-card p{color:var(--muted);font-size:11px}
+.knowledge-toggle{display:inline-flex;align-items:center;gap:4px;color:var(--muted);font-size:11px;white-space:nowrap}
+@media(max-width:520px){.knowledge-editor{padding:12px}.knowledge-toggle{font-size:10px}}
