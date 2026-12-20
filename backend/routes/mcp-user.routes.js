@@ -1,6 +1,6 @@
 const router=require("express").Router();
 const mcp=require("../services/mcp.service");
-router.get("/tools",async(_req,res)=>{try{res.json({tools:await mcp.listUserTools()});}catch(error){res.status(500).json({error:"Unable to list MCP tools."});}});
+router.get("/tools",async(_req,res)=>{try{res.json({tools:await mcp.listUserTools(_req.user.id)});}catch(error){res.status(500).json({error:"Unable to list MCP tools."});}});
 router.post("/approvals",async(req,res)=>{try{const serverId=Number(req.body?.serverId);const toolName=String(req.body?.toolName||"");if(!Number.isSafeInteger(serverId)||serverId<1||!toolName)return res.status(400).json({error:"Invalid tool selection."});const approvalId=await mcp.createApproval(req.user.id,serverId,toolName,req.body?.arguments||{});res.status(201).json({approvalId,expiresInSeconds:300,message:"Review the tool details, then confirm execution."});}catch(error){res.status(400).json({error:error.message||"Unable to create approval."});}});
 router.post("/execute",async(req,res)=>{try{const approvalId=Number(req.body?.approvalId);if(!Number.isSafeInteger(approvalId)||approvalId<1)return res.status(400).json({error:"Invalid approval."});const data=await mcp.executeApproved(req.user.id,approvalId);res.json({ok:true,...data});}catch(error){res.status(400).json({error:error.message||"Tool execution failed."});}});
 module.exports=router;
