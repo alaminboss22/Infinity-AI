@@ -78,7 +78,7 @@ Database tables are created automatically on first startup. The first admin acco
 ## Not yet implemented
 - Shared links are viewable by anyone who has the link until expiry or revocation; review the conversation before sharing and do not share sensitive content.\n- Conversation memory only uses earlier messages in the currently open conversation; it does not create a cross-chat user profile or independently store extracted memories. Turning it off stops sending earlier turns as context, but existing chat history remains saved until the conversation is deleted.\n- Web Search requires a TAVILY_API_KEY in backend .env; search requests may consume provider credits. The app does not perform web search when the toggle is off.
 - OCR for scanned/image-only PDFs (PDF extraction currently reads selectable text only)
-- Semantic/vector search for Knowledge Base (current retrieval uses basic keyword matching; uploaded files are converted to text and original file bytes are not retained)
+- Semantic/vector search for Knowledge Base (current retrieval uses basic keyword matching; uploaded files are converted to text and original file bytes are not retained). Knowledge source labels are shown in the chat Sources panel; they are not public URLs.
 - Legacy XLS Excel files and legacy DOC Word files are not supported; use XLSX and DOCX
 - Persistent generated-image gallery and external object storage (generated images currently remain in the browser session only)
 - MCP OAuth / server credentials
