@@ -52,3 +52,18 @@ router.patch("/users/:id/plan",async(req,res)=>{
  res.json({ok:true,planCode:code});
 });
 module.exports=router;
+router.post("/announcements",async(req,res)=>{
+ const title=typeof req.body?.title==="string"?req.body.title.trim():"";
+ const body=typeof req.body?.body==="string"?req.body.body.trim():"";
+ if(!title||title.length>120||!body||body.length>500)return res.status(400).json({error:"Title (1–120) and message (1–500 characters) are required."});
+ const type=["info","success","warning"].includes(req.body?.type)?req.body.type:"info";
+ const conn=await getPool().getConnection();let inserted=0;
+ try{
+  await conn.beginTransaction();
+  const [users]=await conn.execute("SELECT id FROM users WHERE status='active' AND role='user'");
+  for(const user of users){await conn.execute("INSERT INTO notifications(user_id,title,body,type) VALUES(?,?,?,?)",[user.id,title,body,type]);inserted++;}
+  await conn.execute("INSERT INTO admin_audit_logs(admin_user_id,action,details_json) VALUES(?,?,?)",[req.user.id,"announcement_sent",JSON.stringify({title,type,recipientCount:inserted})]);
+  await conn.commit();
+ }catch(error){await conn.rollback();throw error;}finally{conn.release();}
+ res.status(201).json({ok:true,recipientCount:inserted});
+});
