@@ -45,6 +45,7 @@ Database tables are created automatically on first startup. The first admin acco
 - User-owned chat history endpoint with private search across conversation titles and message text (up to 50 results)
 - Private chat folders with create, rename, delete, per-chat folder assignment, favorite toggle and conversation title rename; deleting a folder leaves its chats intact
 - Chat backup export to JSON and TXT, print-to-PDF export, and JSON restore with per-user ownership, role validation and bounded import size
+- Explicitly created read-only conversation share links: random 256-bit tokens stored only as SHA-256 hashes, expire after 7 days, and can be revoked by the owner; shared pages show text messages only
 - Admin user suspension/activation for standard user accounts, with audit records
 - Per-user request usage dashboard and provider-wise request counts
 - Request logs track status, provider/model labels, character counts, response duration and provider-reported token counts when available (no cost calculation)
@@ -68,7 +69,7 @@ Database tables are created automatically on first startup. The first admin acco
 - Tool arguments are stored with a SHA-256 integrity check; results are capped before returning to the user
 
 ## Not yet implemented
-- Conversation memory only uses earlier messages in the currently open conversation; it does not create a cross-chat user profile or independently store extracted memories. Turning it off stops sending earlier turns as context, but existing chat history remains saved until the conversation is deleted.\n- Web Search requires a TAVILY_API_KEY in backend .env; search requests may consume provider credits. The app does not perform web search when the toggle is off.
+- Shared links are viewable by anyone who has the link until expiry or revocation; review the conversation before sharing and do not share sensitive content.\n- Conversation memory only uses earlier messages in the currently open conversation; it does not create a cross-chat user profile or independently store extracted memories. Turning it off stops sending earlier turns as context, but existing chat history remains saved until the conversation is deleted.\n- Web Search requires a TAVILY_API_KEY in backend .env; search requests may consume provider credits. The app does not perform web search when the toggle is off.
 - OCR for scanned/image-only PDFs (PDF extraction currently reads selectable text only)
 - Legacy XLS Excel files and legacy DOC Word files are not supported; use XLSX and DOCX
 - Persistent generated-image gallery and external object storage (generated images currently remain in the browser session only)
