@@ -37,6 +37,7 @@ Database tables are created automatically on first startup. The first admin acco
 - PDF extraction is rate-limited to 5 requests per 10 minutes per Node process; extracted text is capped at 60,000 characters per PDF
 - Authenticated DOCX Word and XLSX Excel extraction with text preview; per-file upload limit 5 MB, up to 10 sheets / 300 rows per sheet for XLSX, and bounded extracted text
 - Optional Tavily Web Search with up to 5 HTTPS sources, source links and snippets; basic search depth
+- Live SSE response streaming for OpenAI, Gemini, Claude and DeepSeek, including a Stop Generation control that aborts the provider request
 - Existing CSV, TXT, MD and JSON text attachments continue to work
 - Image generation endpoint limited to 3 requests per 10 minutes per Node process
 - Admin provider settings and automatic provider fallback
