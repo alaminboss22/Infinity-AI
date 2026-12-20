@@ -1,0 +1,1 @@
+export function getSelectedModel(){return document.querySelector("#modelSelect")?.value||"auto"}export function setSelectedModel(model){const select=document.querySelector("#modelSelect");if(select)select.value=model}
