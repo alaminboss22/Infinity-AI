@@ -20,7 +20,7 @@ const documentRoutes=require("./routes/document.routes");
 const {startKnowledgeIndexWorker}=require("./services/knowledge-index.service");
 const app=express();
 startKnowledgeIndexWorker();
-const allowedOrigin=process.env.FRONTEND_ORIGIN;
+const allowedOrigin=process.env.FRONTEND_ORIGIN||process.env.FRONTEND_URL;
 app.use(cors({origin:allowedOrigin?allowedOrigin.split(",").map(x=>x.trim()):false,credentials:true}));
 app.use(helmet({contentSecurityPolicy:false}));
 app.use(express.json({limit:"12mb"}));
