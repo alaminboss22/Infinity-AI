@@ -44,6 +44,7 @@ Database tables are created automatically on first startup. The first admin acco
 - Admin provider settings and automatic provider fallback
 - User-owned chat history endpoint with private search across conversation titles and message text (up to 50 results)
 - Private chat folders with create, rename, delete, per-chat folder assignment, favorite toggle and conversation title rename; deleting a folder leaves its chats intact
+- Chat backup export to JSON and TXT, print-to-PDF export, and JSON restore with per-user ownership, role validation and bounded import size
 - Admin user suspension/activation for standard user accounts, with audit records
 - Per-user request usage dashboard and provider-wise request counts
 - Request logs track status, provider/model labels, character counts, response duration and provider-reported token counts when available (no cost calculation)
