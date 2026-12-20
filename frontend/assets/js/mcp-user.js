@@ -1,4 +1,4 @@
-import {API_BASE_URL} from "../assets/js/config.js";
+import {API_BASE_URL} from "./config.js";
 const select=document.querySelector("#toolSelect"),description=document.querySelector("#toolDescription"),argsInput=document.querySelector("#toolArgs"),status=document.querySelector("#toolStatus"),panel=document.querySelector("#approvalPanel"),summary=document.querySelector("#approvalSummary"),result=document.querySelector("#toolResult");
 let tools=[],approvalId=null;
 async function api(path,options={}){const r=await fetch(API_BASE_URL+"/api/mcp"+path,{credentials:"include",headers:{"Content-Type":"application/json"},...options});const data=await r.json();if(r.status===401){location.href="../login.html";throw new Error("Please sign in.");}if(!r.ok)throw new Error(data.error||"Request failed");return data;}
