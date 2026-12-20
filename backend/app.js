@@ -17,7 +17,7 @@ const app=express();
 const allowedOrigin=process.env.FRONTEND_ORIGIN;
 app.use(cors({origin:allowedOrigin?allowedOrigin.split(",").map(x=>x.trim()):false,credentials:true}));
 app.use(helmet({contentSecurityPolicy:false}));
-app.use(express.json({limit:"32kb"}));
+app.use(express.json({limit:"12mb"}));
 app.use(rateLimit({windowMs:60_000,limit:30,standardHeaders:true,legacyHeaders:false}));
 app.use("/api/auth",authRoutes);
 app.use("/api/chat",requireAuth,chatRoutes);
