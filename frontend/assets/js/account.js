@@ -1,0 +1,1 @@
+export function loadAccount(){return fetch("/api/account",{credentials:"same-origin"}).then(r=>{if(!r.ok)throw new Error("Account endpoint is not configured");return r.json()})}
