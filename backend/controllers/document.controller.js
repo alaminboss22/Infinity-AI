@@ -49,12 +49,13 @@ async function extractOffice(req,res){
    if(sheetCount>=10){truncated=true;break;}
    sheetCount++;
    sections.push("\n[Sheet: "+sheet.name+"]");
-   let rowCount=0;
-   sheet.eachRow({includeEmpty:false},row=>{
-    if(rowCount>=300||total>=40000){truncated=true;return;}
-    rowCount++;
+   const maxRow=Math.min(sheet.rowCount,300);
+   for(let rowNumber=1;rowNumber<=maxRow&&total<40000;rowNumber++){
+    const row=sheet.getRow(rowNumber);
+    if(!row.hasValues)continue;
     const cells=[];
-    row.eachCell({includeEmpty:false},cell=>{
+    row.eachCell({includeEmpty:false},(cell,colNumber)=>{
+     if(colNumber>30)return;
      let value=cell.value;
      if(value&&typeof value==="object"){
       if(Array.isArray(value.richText))value=value.richText.map(part=>part.text||"").join("");
@@ -67,7 +68,8 @@ async function extractOffice(req,res){
     });
     const line=cells.join("\t");
     if(line){sections.push(line);total+=line.length+1;}
-   });
+   }
+   if(sheet.rowCount>300||total>=40000)truncated=true;
    if(truncated)break;
   }
   const result=limitedText(sections.join("\n"),40000);
