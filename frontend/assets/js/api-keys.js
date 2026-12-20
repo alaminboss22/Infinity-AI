@@ -1,0 +1,2 @@
+// API credentials must be stored and used server-side. Never place provider secrets in localStorage or browser JavaScript.
+export const apiKeySettingsNotice="Personal key vault requires encrypted server-side storage and authentication.";
