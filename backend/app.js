@@ -26,7 +26,9 @@ app.use(rateLimit({windowMs:60_000,limit:30,standardHeaders:true,legacyHeaders:f
 app.use("/api/auth",authRoutes);
 const modelRoutes=require("./routes/model.routes");
 const promptRoutes=require("./routes/prompt.routes");
+const personaRoutes=require("./routes/persona.routes");
 app.use("/api/prompts",requireAuth,promptRoutes);
+app.use("/api/personas",requireAuth,personaRoutes);
 app.use("/api/models",requireAuth,modelRoutes);
 app.use("/api/chat",requireAuth,chatRoutes);
 app.use("/api/admin",adminRoutes);
