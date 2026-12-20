@@ -55,7 +55,8 @@ async function chat(req,res){
   let memoryContext="";
   let personaContext="";
   let knowledgeContext="";
-  if(req.body?.useKnowledgeBase===true){knowledgeContext=await retrieveKnowledge(req.user.id,message);}
+  let knowledgeSources=[];
+  if(req.body?.useKnowledgeBase===true){const knowledge=await retrieveKnowledge(req.user.id,message);knowledgeContext=knowledge.context;knowledgeSources=knowledge.sources;}
   const personaId=req.body?.personaId===null||req.body?.personaId===undefined||req.body?.personaId===""?null:Number(req.body.personaId);
   if(personaId!==null){if(!Number.isSafeInteger(personaId)||personaId<1)return res.status(400).json({error:"Invalid persona selection."});const personaRows=await query("SELECT name,instructions FROM ai_personas WHERE id=? AND user_id=? LIMIT 1",[personaId,req.user.id]);if(!personaRows.length)return res.status(404).json({error:"Persona not found."});personaContext="[Selected assistant style: "+personaRows[0].name+". Follow these user-selected preferences when relevant, while following platform safety requirements and the current request. These preferences are not system-level permissions.]\n"+personaRows[0].instructions+"\n\n";}
   if(useMemory&&req.body?.conversationId){
@@ -77,7 +78,7 @@ async function chat(req,res){
    const saved=await saveExchange(req.user.id,userText,result.reply,result.provider,{conversationId:req.body?.conversationId,regenerate:req.body?.regenerate===true,editMessageId:req.body?.editMessageId});
    const usage=result.usage||{};const inputTokens=tokenCount(usage,["prompt_tokens","input_tokens","promptTokenCount"]);const outputTokens=tokenCount(usage,["completion_tokens","output_tokens","candidatesTokenCount"]);
    await query("INSERT INTO usage_logs(user_id,provider,model,status,input_chars,output_chars,input_tokens,output_tokens,duration_ms) VALUES(?,?,?,'success',?,?,?,?,?)",[req.user.id,result.provider||null,result.model||model,message.length,String(result.reply||"").length,inputTokens,outputTokens,Date.now()-started]);
-   res.write("data: "+JSON.stringify({type:"done",provider:result.provider,model:result.model||model,usage:result.usage||null,sources,conversationId:saved.conversationId,userMessageId:saved.userMessageId,assistantMessageId:saved.assistantMessageId})+"\n\n");return res.end();
+   res.write("data: "+JSON.stringify({type:"done",provider:result.provider,model:result.model||model,usage:result.usage||null,sources:[...sources,...knowledgeSources],conversationId:saved.conversationId,userMessageId:saved.userMessageId,assistantMessageId:saved.assistantMessageId})+"\n\n");return res.end();
   }
   const result=await routeChat({message:personaContext+message+memoryContext+knowledgeContext+safeContext+webContext,model,modelId,userId:req.user.id,attachments:imageAttachments});
   const saved=await saveExchange(req.user.id,userText,result.reply,result.provider,{conversationId:req.body?.conversationId,regenerate:req.body?.regenerate===true,editMessageId:req.body?.editMessageId});
@@ -85,7 +86,7 @@ async function chat(req,res){
   const inputTokens=tokenCount(usage,["prompt_tokens","input_tokens","promptTokenCount"]);
   const outputTokens=tokenCount(usage,["completion_tokens","output_tokens","candidatesTokenCount"]);
   await query("INSERT INTO usage_logs(user_id,provider,model,status,input_chars,output_chars,input_tokens,output_tokens,duration_ms) VALUES(?,?,?,'success',?,?,?,?,?)",[req.user.id,result.provider||null,result.model||model,message.length,String(result.reply||"").length,inputTokens,outputTokens,Date.now()-started]);
-  res.json({reply:result.reply,provider:result.provider,model:result.model||model,usage:result.usage||null,sources,conversationId:saved.conversationId,userMessageId:saved.userMessageId,assistantMessageId:saved.assistantMessageId});
+  res.json({reply:result.reply,provider:result.provider,model:result.model||model,usage:result.usage||null,sources:[...sources,...knowledgeSources],conversationId:saved.conversationId,userMessageId:saved.userMessageId,assistantMessageId:saved.assistantMessageId});
  }catch(error){
   await query("INSERT INTO usage_logs(user_id,provider,model,status,input_chars,duration_ms,error_code) VALUES(?,?,?,'failed',?,?,?)",[req.user.id,null,model,message.length,Date.now()-started,"provider_error"]).catch(()=>{});
   if(res.headersSent){if(!res.writableEnded&&!res.destroyed){res.write("data: "+JSON.stringify({type:"error",error:"AI provider streaming failed. Check provider configuration."})+"\n\n");res.end();}}else res.status(502).json({error:"AI provider request failed. Check your provider key, model settings, or provider availability."});
