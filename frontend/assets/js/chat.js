@@ -101,7 +101,7 @@ async function send(text,{regenerate=false,editMessageId=null,target=null,userNo
  const stopButton=document.querySelector("#stopGeneration");if(stopButton)stopButton.hidden=false;
  let accumulated="",meta=null,buffer="";
  try{
-  const body={message:text,model:document.querySelector("#modelSelect")?.value||"auto",personaId:document.querySelector("#personaSelect")?.value||null,webSearch:!!document.querySelector("#webSearchToggle")?.checked,useMemory:document.querySelector("#memoryToggle")?.checked!==false,useKnowledgeBase:!!document.querySelector("#knowledgeToggle")?.checked,stream:true};
+  const body={message:text,model:document.querySelector("#modelSelect")?.value||"auto",personaId:document.querySelector("#personaSelect")?.value||null,webSearch:!!document.querySelector("#webSearchToggle")?.checked,useMemory:document.querySelector("#memoryToggle")?.checked!==false,useKnowledgeBase:!!document.querySelector("#knowledgeToggle")?.checked,knowledgeCollectionIds:Array.from(document.querySelector("#knowledgeCollectionFilter")?.selectedOptions||[]).map(option=>Number(option.value)).filter(Number.isSafeInteger),stream:true};
   if(currentConversationId)body.conversationId=currentConversationId;if(regenerate)body.regenerate=true;if(editMessageId)body.editMessageId=editMessageId;if(attachments.length)body.attachments=attachments;
   const response=await fetch(API_BASE_URL+"/api/chat",{method:"POST",credentials:"include",headers:{"Content-Type":"application/json"},body:JSON.stringify(body),signal:activeRequestController.signal});
   if(!response.ok){const errorData=await response.json().catch(()=>({}));if(response.status===401){location.href=window.location.origin+"/login.html";return;}throw new Error(errorData.error||"Request failed");}
@@ -130,5 +130,7 @@ function append(role,text,{id=null,canEdit=true}={}){messages.querySelector(".we
 }
 
 async function loadPersonaCatalog(){const select=document.querySelector("#personaSelect");if(!select)return;try{const response=await fetch(API_BASE_URL+"/api/personas",{credentials:"include"});if(!response.ok)return;const data=await response.json();const saved=localStorage.getItem("infinity_ai_active_persona")||"";select.replaceChildren(new Option("Default Assistant",""));for(const persona of data.personas||[])select.append(new Option(persona.name,persona.id));if(Array.from(select.options).some(option=>option.value===saved))select.value=saved;select.addEventListener("change",()=>{if(select.value)localStorage.setItem("infinity_ai_active_persona",select.value);else localStorage.removeItem("infinity_ai_active_persona");});}catch(error){console.warn("Persona list unavailable",error);}}
+async function loadKnowledgeCollections(){const select=document.querySelector("#knowledgeCollectionFilter");if(!select)return;try{const response=await fetch(API_BASE_URL+"/api/knowledge/collections",{credentials:"include"});if(!response.ok)return;const data=await response.json();select.replaceChildren();for(const collection of data.collections||[])select.add(new Option(collection.name+" ("+collection.document_count+")",String(collection.id)));select.title="Choose one or more collections. Leave all unselected to search all your documents.";}catch(error){console.warn("Knowledge collections unavailable",error);}}
 loadModelCatalog();
 loadPersonaCatalog();
+loadKnowledgeCollections();
