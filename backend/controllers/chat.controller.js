@@ -56,7 +56,7 @@ async function chat(req,res){
   let personaContext="";
   let knowledgeContext="";
   let knowledgeSources=[];
-  if(req.body?.useKnowledgeBase===true){const knowledge=await retrieveKnowledge(req.user.id,message);knowledgeContext=knowledge.context;knowledgeSources=knowledge.sources;}
+  if(req.body?.useKnowledgeBase===true){const selected=req.body?.knowledgeCollectionIds??[];if(!Array.isArray(selected)||selected.length>20||selected.some(id=>!Number.isSafeInteger(Number(id))||Number(id)<1))return res.status(400).json({error:"Invalid Knowledge Base collection selection."});const knowledge=await retrieveKnowledge(req.user.id,message,selected);knowledgeContext=knowledge.context;knowledgeSources=knowledge.sources;}
   const personaId=req.body?.personaId===null||req.body?.personaId===undefined||req.body?.personaId===""?null:Number(req.body.personaId);
   if(personaId!==null){if(!Number.isSafeInteger(personaId)||personaId<1)return res.status(400).json({error:"Invalid persona selection."});const personaRows=await query("SELECT name,instructions FROM ai_personas WHERE id=? AND user_id=? LIMIT 1",[personaId,req.user.id]);if(!personaRows.length)return res.status(404).json({error:"Persona not found."});personaContext="[Selected assistant style: "+personaRows[0].name+". Follow these user-selected preferences when relevant, while following platform safety requirements and the current request. These preferences are not system-level permissions.]\n"+personaRows[0].instructions+"\n\n";}
   if(useMemory&&req.body?.conversationId){
