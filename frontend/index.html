@@ -96,18 +96,28 @@
     <button class="sidebar-backdrop" id="sidebarBackdrop" type="button" aria-label="Close navigation" hidden></button>
 
     <main class="chat-main">
+      <section class="chat-card" aria-label="Infinity AI chat">
       <header class="topbar">
         <button class="icon-button mobile-menu" id="mobileMenu" type="button" aria-label="Open navigation" aria-expanded="false">
           <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
-        <select id="personaSelect" class="model-select" aria-label="Assistant persona"><option value="">Default Assistant</option></select>
-        <select id="modelSelect" class="model-select" aria-label="AI model"><option value="auto">Auto Select</option></select>
-        <button class="icon-button" id="moreMenu" type="button" aria-label="Open menu" aria-expanded="false">
-          <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>
+        <div class="chat-brand">
+          <span class="chat-brand-mark" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24"><path d="m12 2.8 2.3 6.9 6.9 2.3-6.9 2.3-2.3 6.9-2.3-6.9-6.9-2.3 6.9-2.3L12 2.8Z"/><path d="m19 2 .7 2.3L22 5l-2.3.7L19 8l-.7-2.3L16 5l2.3-.7L19 2Z"/></svg></span>
+          <span>Infinity AI</span>
+        </div>
+        <button class="icon-button overflow-button" id="moreMenu" type="button" aria-label="Open menu" aria-expanded="false">
+          <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>
         </button>
       </header>
 
       <div class="dropdown hidden" id="userMenu">
+        <div class="menu-model-controls">
+          <label for="personaSelect">Assistant</label>
+          <select id="personaSelect" class="model-select" aria-label="Assistant persona"><option value="">Default Assistant</option></select>
+          <label for="modelSelect">AI model</label>
+          <select id="modelSelect" class="model-select" aria-label="AI model"><option value="auto">Auto Select</option></select>
+        </div>
+        <button type="button" id="openImageStudio">✦ <span>Create image</span></button>
         <a href="pages/account.html">My Account</a>
         <a href="pages/history.html">Chat History</a>
         <a href="pages/prompts.html">Prompt Library</a>
@@ -144,8 +154,8 @@
       <section class="chat-content" id="messages">
         <div class="welcome">
           <div class="welcome-mark"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 2.3 6.9 6.9 2.3-6.9 2.3-2.3 6.9-2.3-6.9-6.9-2.3 6.9-2.3L12 2.8Z"/></svg></div>
-          <h1>What can I help with?</h1>
-          <p>Your intelligent AI workspace</p>
+          <h1>How can I help you today?</h1>
+          <p>Ask anything. Let's explore together.</p>
           <div class="prompt-suggestions" aria-label="Suggested prompts">
             <button type="button" class="prompt-suggestion" data-prompt="Help me write a clean, responsive website."><span aria-hidden="true">⌘</span><span><strong>Write code</strong><small>Build a website or app</small></span></button>
             <button type="button" class="prompt-suggestion" data-prompt="Give me creative ideas for a new project."><span aria-hidden="true">✦</span><span><strong>Get ideas</strong><small>Explore possibilities</small></span></button>
@@ -159,38 +169,40 @@
 
       <form class="composer" id="chatForm">
         <div id="attachmentPreview" class="attachment-preview" aria-live="polite"></div>
-        <textarea id="messageInput" rows="1" placeholder="Message Infinity AI..." aria-label="Message"></textarea>
-        <div class="composer-actions">
-          <div class="composer-primary-tools">
-            <details class="attachment-menu"><summary aria-label="Add attachment" title="Add attachment"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
-              <div class="attachment-menu-panel">
-                <button type="button" id="takePhoto">📷 <span>Camera</span></button>
-                <button type="button" id="choosePhotos">▧ <span>Photos</span></button>
-                <button type="button" id="chooseFiles">▤ <span>Files</span></button>
-                <button type="button" id="openImageStudio">✦ <span>Create image</span></button>
-              </div>
-            </details>
-            <input id="cameraInput" type="file" accept="image/*" capture="environment" hidden>
-            <input id="photoInput" type="file" accept="image/*" multiple hidden>
-            <input id="attachmentInput" type="file" accept="application/pdf,.pdf,.xlsx,.docx,.txt,.md,.csv,.json,text/plain,text/markdown,text/csv,application/json,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.openxmlformats-officedocument.wordprocessingml.document" multiple hidden>
-            <button class="voice-button" id="voiceInput" type="button" aria-label="Voice input" title="Voice input"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></svg></button>
-            <button class="send-button" id="sendButton" type="submit" aria-label="Send message" title="Send message"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
-          </div>
+        <div class="composer-input-row">
+          <details class="attachment-menu">
+            <summary aria-label="Add attachment" title="Add attachment">
+              <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </summary>
+            <div class="attachment-menu-panel">
+              <div class="attachment-panel-heading"><strong>Attachment options</strong><span class="expanded-badge">Expanded</span></div>
+              <button type="button" id="takePhoto"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l1.5-2h7L17 7h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span>Camera</span></button>
+              <button type="button" id="choosePhotos"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="m4 17 5-5 3 3 3-4 5 6"/></svg><span>Photos</span></button>
+              <button type="button" id="chooseFiles"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5M8 13h8M8 17h8"/></svg><span>Files</span></button>
+            </div>
+          </details>
+          <input id="cameraInput" type="file" accept="image/*" capture="environment" hidden>
+          <input id="photoInput" type="file" accept="image/*" multiple hidden>
+          <input id="attachmentInput" type="file" accept="application/pdf,.pdf,.xlsx,.docx,.txt,.md,.csv,.json,text/plain,text/markdown,text/csv,application/json,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.openxmlformats-officedocument.wordprocessingml.document" multiple hidden>
+          <textarea id="messageInput" rows="1" placeholder="Message Infinity AI..." aria-label="Message"></textarea>
+          <button class="voice-button" id="voiceInput" type="button" aria-label="Voice input" title="Voice input"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></svg></button>
+          <button class="send-button" id="sendButton" type="submit" aria-label="Send message" title="Send message"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+        </div>
+        <div class="chat-tool-toolbar" aria-label="Chat tools">
+          <details class="composer-advanced chat-tools-open" open>
+            <summary aria-label="Chat tools">Chat tools</summary>
+            <div class="composer-advanced-panel">
+              <label class="memory-toggle tool-chip" title="Use earlier messages from this conversation as context"><input id="memoryToggle" type="checkbox" checked><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5a3 3 0 0 0-5 2.2 3 3 0 0 0 0 5.6 3 3 0 0 0 5 2.2V4.5ZM15 4.5a3 3 0 0 1 5 2.2 3 3 0 0 1 0 5.6 3 3 0 0 1-5 2.2V4.5ZM9 8h6M9 12h6M12 4v16"/></svg><span>Memory</span></label>
+              <label class="knowledge-toggle tool-chip" title="Use relevant excerpts from your saved private documents"><input id="knowledgeToggle" type="checkbox"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H20v17H7.5A2.5 2.5 0 0 0 5 21.5v-17Z"/><path d="M5 4.5v17M9 7h7M9 11h7"/></svg><span>Knowledge</span></label>
+              <label class="web-search-toggle tool-chip" title="Search the web for current information"><input id="webSearchToggle" type="checkbox"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>Web</span></label>
+              <select id="knowledgeCollectionFilter" class="knowledge-collection-filter" multiple size="1" aria-label="Limit Knowledge Base to selected collections" title="No selection uses all collections"><option value="" disabled>All collections</option></select>
+              <select id="knowledgeDocumentFilter" class="knowledge-collection-filter" multiple size="1" aria-label="Choose specific Knowledge Base documents" title="Choose specific documents"><option value="" disabled>All permitted documents</option></select>
+            </div>
+          </details>
         </div>
       </form>
-
-      <div class="chat-tool-toolbar" aria-label="Chat tools">
-        <details class="composer-advanced chat-tools-open" open>
-          <summary aria-label="Chat tools">Chat tools</summary>
-          <div class="composer-advanced-panel">
-            <label class="memory-toggle tool-chip" title="Use earlier messages from this conversation as context"><input id="memoryToggle" type="checkbox" checked><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5a3 3 0 0 0-5 2.2 3 3 0 0 0 0 5.6 3 3 0 0 0 5 2.2V4.5ZM15 4.5a3 3 0 0 1 5 2.2 3 3 0 0 1 0 5.6 3 3 0 0 1-5 2.2V4.5ZM9 8h6M9 12h6M12 4v16"/></svg><span>Memory</span></label>
-            <label class="knowledge-toggle tool-chip" title="Use relevant excerpts from your saved private documents"><input id="knowledgeToggle" type="checkbox"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H20v17H7.5A2.5 2.5 0 0 0 5 21.5v-17Z"/><path d="M5 4.5v17M9 7h7M9 11h7"/></svg><span>Knowledge</span></label>
-            <label class="web-search-toggle tool-chip" title="Search the web for current information"><input id="webSearchToggle" type="checkbox"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>Web</span></label>
-            <select id="knowledgeCollectionFilter" class="knowledge-collection-filter" multiple size="1" aria-label="Limit Knowledge Base to selected collections" title="No selection uses all collections"><option value="" disabled>All collections</option></select>
-            <select id="knowledgeDocumentFilter" class="knowledge-collection-filter" multiple size="1" aria-label="Choose specific Knowledge Base documents" title="Choose specific documents"><option value="" disabled>All permitted documents</option></select>
-          </div>
-        </details>
-      </div>
+      </section>
+      <footer class="app-footer">Infinity AI <span>·</span> Powered by multiple AI models</footer>
     </main>
   </div>
   <script type="module" src="assets/js/branding.js"></script>
