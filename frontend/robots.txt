@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+Disallow: /pages/account.html
+Disallow: /pages/history.html
+Disallow: /pages/api-keys.html
+Sitemap: https://infinity-ai-on4d.onrender.com/sitemap.xml
