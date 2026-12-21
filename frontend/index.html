@@ -191,6 +191,16 @@
               <button type="button" id="chooseFiles"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5M8 13h8M8 17h8"/></svg><span>Files</span></button>
               <button type="button" id="recordVideo" disabled title="Video attachments are not supported by the current chat API yet"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3z"/></svg><span>Record video</span></button>
               <button type="button" id="attachmentWebSearch"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>Web search</span></button>
+            <details class="chat-tool-toolbar composer-tools-menu">
+            <summary aria-label="Open chat tools">Chat tools</summary>
+            <div class="composer-advanced-panel">
+              <label class="memory-toggle tool-chip" title="Use earlier messages from this conversation as context"><input id="memoryToggle" type="checkbox" checked><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5a3 3 0 0 0-5 2.2 3 3 0 0 0 0 5.6 3 3 0 0 0 5 2.2V4.5ZM15 4.5a3 3 0 0 1 5 2.2 3 3 0 0 1 0 5.6 3 3 0 0 1-5 2.2V4.5ZM9 8h6M9 12h6M12 4v16"/></svg><span>Memory</span></label>
+              <label class="knowledge-toggle tool-chip" title="Use relevant excerpts from your saved private documents"><input id="knowledgeToggle" type="checkbox"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H20v17H7.5A2.5 2.5 0 0 0 5 21.5v-17Z"/><path d="M5 4.5v17M9 7h7M9 11h7"/></svg><span>Knowledge</span></label>
+              <label class="web-search-toggle tool-chip" title="Search the web for current information"><input id="webSearchToggle" type="checkbox"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0-18"/></svg><span>Web</span></label>
+              <select id="knowledgeCollectionFilter" class="knowledge-collection-filter" multiple size="1" aria-label="Limit Knowledge Base to selected collections" title="No selection uses all collections"><option value="" disabled>All collections</option></select>
+              <select id="knowledgeDocumentFilter" class="knowledge-collection-filter" multiple size="1" aria-label="Choose specific Knowledge Base documents" title="Choose specific documents"><option value="" disabled>All permitted documents</option></select>
+            </div>
+          </details>
             </div>
           </details>
           <input id="cameraInput" type="file" accept="image/*" capture="environment" hidden>
@@ -203,18 +213,7 @@
           <button class="send-button" id="sendButton" type="submit" aria-label="Send message" title="Send message"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
           </div>
         </div>
-        <div class="chat-tool-toolbar" aria-label="Chat tools">
-          <details class="composer-advanced chat-tools-open" open>
-            <summary aria-label="Chat tools">Chat tools</summary>
-            <div class="composer-advanced-panel">
-              <label class="memory-toggle tool-chip" title="Use earlier messages from this conversation as context"><input id="memoryToggle" type="checkbox" checked><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5a3 3 0 0 0-5 2.2 3 3 0 0 0 0 5.6 3 3 0 0 0 5 2.2V4.5ZM15 4.5a3 3 0 0 1 5 2.2 3 3 0 0 1 0 5.6 3 3 0 0 1-5 2.2V4.5ZM9 8h6M9 12h6M12 4v16"/></svg><span>Memory</span></label>
-              <label class="knowledge-toggle tool-chip" title="Use relevant excerpts from your saved private documents"><input id="knowledgeToggle" type="checkbox"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H20v17H7.5A2.5 2.5 0 0 0 5 21.5v-17Z"/><path d="M5 4.5v17M9 7h7M9 11h7"/></svg><span>Knowledge</span></label>
-              <label class="web-search-toggle tool-chip" title="Search the web for current information"><input id="webSearchToggle" type="checkbox"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0-18"/></svg><span>Web</span></label>
-              <select id="knowledgeCollectionFilter" class="knowledge-collection-filter" multiple size="1" aria-label="Limit Knowledge Base to selected collections" title="No selection uses all collections"><option value="" disabled>All collections</option></select>
-              <select id="knowledgeDocumentFilter" class="knowledge-collection-filter" multiple size="1" aria-label="Choose specific Knowledge Base documents" title="Choose specific documents"><option value="" disabled>All permitted documents</option></select>
-            </div>
-          </details>
-        </div>
+        
       </form>
       </section>
       <footer class="app-footer">Infinity AI <span>·</span> Powered by multiple AI models</footer>
