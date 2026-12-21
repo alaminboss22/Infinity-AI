@@ -18,6 +18,7 @@ button,input,textarea,select{font:inherit}
 button,a{-webkit-tap-highlight-color:transparent}
 button{color:inherit}
 a{color:inherit;text-decoration:none}
+[hidden]{display:none!important}
 button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
 .ui-icon{width:18px;height:18px;display:block;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .app-shell{min-height:100dvh;display:grid;grid-template-columns:264px minmax(0,1fr);background:var(--bg)}
@@ -39,7 +40,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .notification-center{position:relative;margin:0}
 .notification-toggle{width:100%;min-height:38px;display:flex;align-items:center;gap:9px;padding:8px 10px;border:1px solid var(--border);border-radius:9px;background:transparent;color:var(--muted);text-align:left;cursor:pointer;font-size:12px}
 .notification-toggle:hover{background:var(--surface)}
-.notification-toggle span{margin-left:auto;min-width:18px;padding:2px 5px;border-radius:20px;background:var(--danger);color:#fff;text-align:center;font-size:10px}
+.notification-toggle .notification-label{margin-left:0;min-width:0;padding:0;border-radius:0;background:transparent;color:inherit;text-align:left;font-size:12px}.notification-toggle #notificationBadge{margin-left:auto;min-width:18px;padding:2px 5px;border-radius:20px;background:var(--danger);color:#fff;text-align:center;font-size:10px}.notification-panel[hidden]{display:none!important}
 .notification-panel{position:absolute;z-index:50;left:0;right:0;top:calc(100% + 7px);margin:0;padding:10px;border:1px solid var(--border);border-radius:12px;background:var(--surface);box-shadow:var(--shadow);max-height:300px;overflow:auto}
 .notification-panel-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px}
 .notification-panel-head button,.notification-item button{border:1px solid var(--border);border-radius:7px;background:var(--surface2);color:var(--text);padding:6px 8px;font-size:10px;cursor:pointer}
