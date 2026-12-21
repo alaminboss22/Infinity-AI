@@ -876,3 +876,132 @@ body{background:var(--carbon-bg)}
 }
 @media(max-width:340px){.composer-left-group>.model-pill{max-width:calc(100vw - 164px)!important}}
 @media(prefers-reduced-motion:reduce){.composer,.composer-right-group>*{transition:none!important}}
+
+
+/* Responsive safety layer — prevent oversized media, SVGs and flex overflow. */
+*,*::before,*::after{box-sizing:border-box}
+html{
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  height:100%;
+  overflow-x:clip;
+  -webkit-text-size-adjust:100%;
+}
+body{
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  min-height:100%;
+  height:100%;
+  margin:0;
+  overflow-x:clip;
+}
+img,picture,video,canvas,iframe,embed,object{
+  display:block;
+  max-width:100%;
+}
+img,video,canvas{
+  height:auto;
+}
+svg{
+  display:inline-block;
+  max-width:100%;
+  max-height:100%;
+  vertical-align:middle;
+}
+svg.ui-icon{
+  width:1.25rem;
+  height:1.25rem;
+  max-width:1.5rem;
+  max-height:1.5rem;
+  flex:0 0 auto;
+  overflow:visible;
+}
+.app-shell{
+  display:flex;
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  height:100vh;
+  height:100dvh;
+  min-height:0;
+  overflow:hidden;
+}
+.sidebar,.chat-main,.chat-card,.chat-content,
+.topbar,.composer,.composer-input-row,
+.composer-left-group,.composer-right-group,
+.message,.message-body,.attachment-preview{
+  min-width:0;
+  max-width:100%;
+}
+.chat-main{
+  flex:1 1 auto;
+  width:0;
+  min-height:0;
+  overflow:hidden;
+}
+.chat-card{
+  width:100%;
+  min-width:0;
+  max-width:100%;
+  min-height:0;
+}
+.chat-content{
+  width:min(820px,calc(100% - 42px));
+  overflow-x:hidden;
+  overflow-wrap:anywhere;
+}
+.message,.message-body,.message-content,
+.markdown-content,.markdown-body{
+  overflow-wrap:anywhere;
+  word-break:normal;
+}
+.message img,.message video,.message canvas,
+.markdown-content img,.markdown-body img{
+  max-width:min(100%,100%);
+  height:auto;
+  object-fit:contain;
+}
+.message pre,.message code,
+.markdown-content pre,.markdown-body pre{
+  max-width:100%;
+  overflow-x:auto;
+}
+button,input,textarea,select{max-width:100%;font:inherit}
+button{min-width:0}
+.composer textarea{max-width:100%;overflow-wrap:anywhere}
+.composer-input-row{max-width:100%;overflow:visible}
+.composer-left-group{flex:1 1 0;overflow:hidden}
+.composer-right-group{flex:0 0 auto}
+.attachment-preview{width:100%;overflow-x:auto;overflow-y:hidden}
+.attachment-chip{min-width:0;max-width:min(78vw,220px)}
+.model-sheet,.model-choice-list,.effort-choice-list{min-width:0;max-width:100%}
+@media(max-width:760px){
+  html,body{height:100%;min-height:100%;overflow:hidden}
+  .app-shell{height:100vh;height:100dvh;min-height:0}
+  .sidebar{max-width:min(86vw,320px)}
+  .chat-main{width:100%;min-width:0;max-width:100%;padding:0!important}
+  .chat-card{width:100%;height:100%;min-height:0;max-width:100%;border-radius:0!important}
+  .topbar{width:100%;min-width:0;padding-inline:12px}
+  .chat-content{width:100%;max-width:100%;min-width:0;padding-inline:14px}
+  .composer{width:100%;max-width:100%;min-width:0}
+  .composer-input-row{width:100%;min-width:0;gap:5px}
+  .composer-left-group{flex:1 1 0;min-width:0;overflow:hidden}
+  .composer-right-group{flex:0 0 auto;min-width:0}
+  .composer-left-group>.model-pill{min-width:0;max-width:100%;flex:0 1 auto}
+  .composer-left-group>.model-pill span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .chat-content img,.chat-content video,.chat-content iframe{max-width:100%}
+}
+@media(max-width:360px){
+  .chat-brand{gap:7px;font-size:14px}
+  .chat-brand-mark{width:32px;height:32px;flex:0 0 32px}
+  .topbar{padding-inline:9px}
+  .composer{padding-inline:7px}
+  .composer-left-group{gap:4px}
+  .composer-right-group{gap:4px}
+  .composer-left-group>.model-pill{max-width:calc(100vw - 158px);font-size:10px}
+}
+@supports(height:100dvh){
+  .app-shell{height:100dvh}
+}
