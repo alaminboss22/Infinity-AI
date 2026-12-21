@@ -529,3 +529,82 @@ html,body{background:var(--bg)!important;color:var(--text)}
 @media(max-width:380px){
   .composer-input-row{grid-template-columns:34px minmax(0,1fr) 33px 36px;gap:4px}
 }
+
+
+/* Attachment bottom sheet — overlays the page while keeping the composer row visible. */
+.chat-card{position:relative;isolation:isolate}
+.chat-card:has(.attachment-menu[open])::after{
+  content:"";position:fixed;inset:0;z-index:50;
+  background:rgba(0,0,0,.68);backdrop-filter:blur(2px);
+  -webkit-backdrop-filter:blur(2px);pointer-events:none;
+  animation:attachment-backdrop-in .18s ease-out;
+}
+.composer{position:relative;z-index:60}
+.composer-input-row{position:relative;z-index:62}
+.composer-input-row>.attachment-menu[open]{
+  display:contents;flex:initial;order:initial;
+}
+.composer-input-row>.attachment-menu[open] .attachment-menu-panel{
+  position:fixed!important;left:50%!important;right:auto!important;top:auto!important;
+  bottom:calc(118px + env(safe-area-inset-bottom))!important;
+  transform:translateX(-50%);
+  z-index:90!important;
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  width:min(560px,calc(100vw - 28px))!important;max-width:560px!important;
+  max-height:min(42dvh,340px);overflow-y:auto;
+  box-sizing:border-box;margin:0!important;padding:16px!important;gap:10px!important;
+  border:1px solid #292929!important;border-radius:22px!important;
+  background:#0d0d0d!important;color:#f7f7f8;
+  box-shadow:0 22px 70px rgba(0,0,0,.58)!important;
+  animation:attachment-sheet-in .22s cubic-bezier(.2,.8,.2,1) both;
+}
+.attachment-panel-heading{grid-column:1/-1;padding:0 2px 7px!important}
+.attachment-panel-heading strong{font-size:14px!important}
+.expanded-badge{background:rgba(37,99,235,.2)!important;color:#8db3ff!important}
+.composer-input-row>.attachment-menu[open] .attachment-menu-panel button{
+  min-height:88px!important;border:1px solid #252525!important;border-radius:16px!important;
+  background:#141414!important;color:#f4f4f5!important;
+}
+.composer-input-row>.attachment-menu[open] .attachment-menu-panel button:hover,
+.composer-input-row>.attachment-menu[open] .attachment-menu-panel button:focus-visible{
+  border-color:#2563eb!important;background:#171d2b!important;outline:none;
+}
+.composer-input-row>.attachment-menu[open] .attachment-menu-panel button .ui-icon{
+  width:23px!important;height:23px!important;color:#aebdD6!important;
+}
+.composer-input-row>.attachment-menu[open] .attachment-menu-panel button span{
+  color:#ededed!important;font-size:12px!important;font-weight:600;
+}
+:root[data-theme="light"] .chat-card:has(.attachment-menu[open])::after{background:rgba(0,0,0,.48)}
+:root[data-theme="light"] .composer-input-row>.attachment-menu[open] .attachment-menu-panel{
+  background:#fff!important;border-color:#dedfe3!important;color:#16181d;
+  box-shadow:0 22px 70px rgba(20,30,50,.24)!important;
+}
+:root[data-theme="light"] .composer-input-row>.attachment-menu[open] .attachment-menu-panel button{
+  background:#f5f6f8!important;border-color:#dedfe3!important;color:#16181d!important;
+}
+:root[data-theme="light"] .composer-input-row>.attachment-menu[open] .attachment-menu-panel button span{color:#252a33!important}
+@keyframes attachment-sheet-in{
+  from{opacity:0;transform:translate(-50%,16px)}
+  to{opacity:1;transform:translate(-50%,0)}
+}
+@keyframes attachment-backdrop-in{from{opacity:0}to{opacity:1}}
+@media(max-width:760px){
+  .composer-input-row>.attachment-menu[open] .attachment-menu-panel{
+    bottom:calc(112px + env(safe-area-inset-bottom))!important;
+    width:calc(100vw - 20px)!important;max-height:40dvh;
+    padding:13px!important;gap:8px!important;border-radius:19px!important;
+  }
+  .composer-input-row>.attachment-menu[open] .attachment-menu-panel button{
+    min-height:78px!important;padding:9px 4px!important;gap:7px!important;
+  }
+}
+@media(max-height:540px) and (max-width:760px){
+  .composer-input-row>.attachment-menu[open] .attachment-menu-panel{
+    bottom:calc(104px + env(safe-area-inset-bottom))!important;max-height:34dvh;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .chat-card:has(.attachment-menu[open])::after,
+  .composer-input-row>.attachment-menu[open] .attachment-menu-panel{animation:none!important}
+}
