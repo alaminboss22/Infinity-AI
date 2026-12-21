@@ -326,3 +326,30 @@ html,body{background:var(--bg)}
   .attachment-menu[open] .attachment-menu-panel{grid-template-columns:repeat(2,minmax(0,1fr));padding:7px}
   .attachment-menu[open] .attachment-menu-panel button{min-height:42px;padding:8px}
 }
+
+
+/* Composer-first layout: tool chips sit directly beneath the input in one card. */
+.composer{margin-bottom:0!important;border-radius:24px 24px 0 0;border-bottom:0}
+.chat-tool-toolbar{width:min(820px,calc(100% - 40px));margin:0 auto 9px}
+.chat-tools-open .composer-advanced-panel{
+  border-top:1px solid rgba(143,190,247,.12);border-radius:0 0 24px 24px;
+  margin-top:0;padding:7px 12px 9px;
+  background:linear-gradient(145deg,rgba(27,45,69,.88),rgba(16,29,48,.82));
+  box-shadow:0 18px 45px rgba(0,0,0,.20),inset 0 1px rgba(255,255,255,.04)
+}
+:root[data-theme="light"] .chat-tools-open .composer-advanced-panel{
+  background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(242,247,255,.88));
+  border-color:rgba(91,142,208,.22);box-shadow:0 16px 42px rgba(38,65,105,.10)
+}
+.chat-tools-open .composer-advanced-panel .tool-chip{background:transparent;border-color:transparent;min-height:34px}
+.chat-tools-open .composer-advanced-panel .tool-chip:has(input:checked){background:rgba(55,137,225,.16);border-color:rgba(103,177,255,.42)}
+@media(max-width:760px){
+  .composer{width:calc(100% - 18px);border-radius:21px 21px 0 0}
+  .chat-tool-toolbar{width:calc(100% - 18px);margin:0 auto max(8px,env(safe-area-inset-bottom))}
+  .chat-tools-open .composer-advanced-panel{border-radius:0 0 21px 21px;padding:6px 8px 8px}
+}
+@media(max-width:420px){
+  .composer{width:calc(100% - 12px);border-radius:20px 20px 0 0}
+  .chat-tool-toolbar{width:calc(100% - 12px)}
+  .chat-tools-open .composer-advanced-panel{border-radius:0 0 20px 20px}
+}
