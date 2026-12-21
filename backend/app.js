@@ -25,7 +25,23 @@ const app=express();
 startKnowledgeIndexWorker();
 const allowedOrigin=process.env.FRONTEND_ORIGIN||process.env.FRONTEND_URL;
 app.use(cors({origin:allowedOrigin?allowedOrigin.split(",").map(x=>x.trim()):false,credentials:true}));
-app.use(helmet({contentSecurityPolicy:false}));
+app.use(helmet({
+ contentSecurityPolicy:{
+  directives:{
+   defaultSrc:["'self'"],
+   baseUri:["'self'"],
+   formAction:["'self'"],
+   frameAncestors:["'none'"],
+   objectSrc:["'none'"],
+   scriptSrc:["'self'"],
+   scriptSrcAttr:["'none'"],
+   styleSrc:["'self'","'unsafe-inline'","https:"],
+   imgSrc:["'self'","data:","blob:","https:"],
+   fontSrc:["'self'","data:","https:"],
+   connectSrc:["'self'"]
+  }
+ }
+}));
 app.use(express.json({limit:"12mb"}));
 app.use(rateLimit({windowMs:60_000,limit:30,standardHeaders:true,legacyHeaders:false}));
 app.use("/api/auth",authRoutes);
