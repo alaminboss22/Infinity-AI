@@ -17,5 +17,27 @@ jobs:
       - name: Report production dependency audit
         run: |
           npm audit --omit=dev --json > npm-audit.json || true
-          node -e "const a=require('./npm-audit.json'); console.log(JSON.stringify({metadata:a.metadata?.vulnerabilities, advisories:Object.entries(a.vulnerabilities||{}).map(([name,v])=>({name,severity:v.severity,range:v.range,fixAvailable:v.fixAvailable}))},null,2))"
+          node <<'NODE'
+          const audit = require('./npm-audit.json');
+          const report = Object.entries(audit.vulnerabilities || {}).map(([name, item]) => ({
+            name,
+            severity: item.severity,
+            range: item.range,
+            direct: item.isDirect,
+            via: (item.via || []).map(entry => typeof entry === 'string' ? entry : {
+              name: entry.name,
+              title: entry.title,
+              url: entry.url,
+              range: entry.range,
+              severity: entry.severity
+            }),
+            effects: item.effects,
+            fixAvailable: item.fixAvailable
+          }));
+          console.log(JSON.stringify({
+            totals: audit.metadata && audit.metadata.vulnerabilities,
+            vulnerabilities: report
+          }, null, 2));
+          NODE
       - run: npm run check
+      - run: npm run test:security
