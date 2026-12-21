@@ -108,7 +108,7 @@ export function initChat(){initChatBackup();initNotifications();const searchInpu
   attachmentMenu?.addEventListener("toggle",syncAttachmentSheet);
   attachmentBackdrop?.addEventListener("click",closeAttachmentSheet);
   document.addEventListener("pointerdown",event=>{
-    if(!attachmentMenu?.open)return;
+    if(!attachmentMenu?.open||event.target===attachmentBackdrop)return;
     const panel=attachmentMenu.querySelector(".attachment-menu-panel");
     const summary=attachmentMenu.querySelector("summary");
     if(panel?.contains(event.target)||summary?.contains(event.target))return;
