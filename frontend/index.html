@@ -1,29 +1,175 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#080d18"><meta property="og:type" content="website"><meta property="og:site_name" content="__SITE_TITLE__"><meta property="og:title" content="__SITE_TITLE__"><meta property="og:description" content="__SITE_DESCRIPTION__"><meta property="og:url" content="__SITE_URL__"><meta property="og:image" content="__SOCIAL_IMAGE__"><meta property="og:image:alt" content="__SITE_TITLE__"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="__SITE_TITLE__"><meta name="twitter:description" content="__SITE_DESCRIPTION__"><meta name="twitter:image" content="__SOCIAL_IMAGE__"><meta name="description" content="__SITE_DESCRIPTION__"><link rel="canonical" href="__SITE_URL__"><link rel="icon" href="/assets/favicon.ico" type="image/x-icon">
-  <meta name="google-site-verification" content="7ry4Dau79YIqo3gLp9fhmBapykJp9COsms3vMlwaoxw"><title>__SITE_TITLE__</title>
-  <link rel="stylesheet" href="assets/css/variables.css"><link rel="stylesheet" href="assets/css/user.css"><link rel="stylesheet" href="assets/css/sidebar.css"><link rel="stylesheet" href="assets/css/chat.css"><link rel="stylesheet" href="assets/css/menu.css"><link rel="stylesheet" href="assets/css/responsive.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#11151c">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="__SITE_TITLE__">
+  <meta property="og:title" content="__SITE_TITLE__">
+  <meta property="og:description" content="__SITE_DESCRIPTION__">
+  <meta property="og:url" content="__SITE_URL__">
+  <meta property="og:image" content="__SOCIAL_IMAGE__">
+  <meta property="og:image:alt" content="__SITE_TITLE__">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="__SITE_TITLE__">
+  <meta name="twitter:description" content="__SITE_DESCRIPTION__">
+  <meta name="twitter:image" content="__SOCIAL_IMAGE__">
+  <meta name="description" content="__SITE_DESCRIPTION__">
+  <link rel="canonical" href="__SITE_URL__">
+  <link rel="icon" href="/assets/favicon.ico" type="image/x-icon">
+  <meta name="google-site-verification" content="7ry4Dau79YIqo3gLp9fhmBapykJp9COsms3vMlwaoxw">
+  <title>__SITE_TITLE__</title>
+  <link rel="stylesheet" href="assets/css/variables.css">
+  <link rel="stylesheet" href="assets/css/user.css">
+  <link rel="stylesheet" href="assets/css/sidebar.css">
+  <link rel="stylesheet" href="assets/css/chat.css">
+  <link rel="stylesheet" href="assets/css/menu.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="assets/css/minimal.css">
 </head>
 <body>
   <div class="app-shell">
-    <aside class="sidebar" id="sidebar">
-      <a class="brand" href="/">✦ INFINITY <span>AI</span></a>
-      <button class="new-chat" id="newChat">＋ New chat</button>
-      <div class="side-label">SEARCH CHATS</div><input id="chatSearchInput" class="chat-search-input" type="search" maxlength="100" placeholder="Search messages..." aria-label="Search chats"><div class="folder-controls"><button type="button" id="createChatFolder">＋ New folder</button><button type="button" id="manageChatFolders">Manage</button><select id="chatFolderFilter" aria-label="Filter chats"><option value="all">All chats</option><option value="favorites">★ Favorites</option><option value="unfiled">Unfiled</option></select></div><div class="backup-controls"><button type="button" id="exportChatsJson">Export JSON</button><button type="button" id="exportChatsTxt">TXT</button><button type="button" id="exportChatsPdf">PDF</button><button type="button" id="importChatsButton">Import</button><input type="file" id="importChatsFile" accept="application/json,.json" hidden></div><p id="backupStatus" class="backup-status" aria-live="polite"></p><section class="notification-center"><button type="button" id="notificationToggle" class="notification-toggle" aria-expanded="false">🔔 Notifications <span id="notificationBadge" hidden></span></button><div id="notificationPanel" class="notification-panel" hidden><div class="notification-panel-head"><strong>Activity Center</strong><button type="button" id="notificationReadAll">Mark all read</button></div><p id="notificationStatus" role="status"></p><div id="notificationItems"></div></div></section><nav id="historyList" class="history-list"></nav>
-      <div class="side-bottom"><a href="/features.html">Features</a><a href="/models-providers.html">Models &amp; Providers</a><a href="pages/prompts.html">Prompt Library</a><a href="pages/templates.html">Chat Templates</a><a href="pages/personas.html">AI Personas</a><a href="pages/account.html">My Account</a><a href="#" id="adminLink" hidden>Admin</a></div>
-    </aside>
-    <main class="chat-main">
-      <header class="topbar"><button class="icon-button mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button><select id="personaSelect" class="model-select" aria-label="Assistant persona"><option value="">Default Assistant</option></select><select id="modelSelect" class="model-select" aria-label="AI model"><option value="auto">Auto Select</option></select><button class="icon-button" id="moreMenu" aria-label="Open menu">⋮</button></header>
-      <div class="dropdown hidden" id="userMenu">
-        <a href="pages/account.html">My Account</a><a href="pages/history.html">Chat History</a><a href="pages/prompts.html">Prompt Library</a><a href="pages/templates.html">Chat Templates</a><a href="pages/personas.html">AI Personas</a><a href="pages/knowledge.html">Knowledge Base</a><a href="pages/models.html">AI Model Selection</a><a href="pages/api-keys.html">My API Keys</a><a href="pages/mcp.html">MCP Tools</a><a href="pages/usage.html">My Usage</a><a href="pages/appearance.html">Appearance</a><a href="pages/language.html">Language</a><a href="pages/settings.html">Settings</a><a href="pages/help.html">Help &amp; Support</a><button id="signOut">Sign Out</button>
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <a class="brand" href="/" aria-label="Infinity AI home">
+        <svg class="ui-icon brand-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 14.1 9.9 20.5 12l-6.4 2.1L12 20.5l-2.1-6.4L3.5 12l6.4-2.1L12 3.5Z"/><path d="m19 3 .7 2.3L22 6l-2.3.7L19 9l-.7-2.3L16 6l2.3-.7L19 3Z"/></svg>
+        <span class="brand-name">INFINITY <span>AI</span></span>
+      </a>
+
+      <button class="new-chat" id="newChat" type="button">
+        <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        <span>New chat</span>
+      </button>
+
+      <div class="side-label">YOUR CHATS</div>
+      <div class="search-wrap">
+        <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+        <input id="chatSearchInput" class="chat-search-input" type="search" maxlength="100" placeholder="Search chats" aria-label="Search chats">
       </div>
-      <section class="image-studio" id="imageStudio" hidden><div class="image-studio-head"><div><strong>Create an image</strong><p>Describe the image you want to generate.</p></div><button type="button" id="closeImageStudio" aria-label="Close image studio">×</button></div><textarea id="imagePrompt" maxlength="1800" rows="3" placeholder="A cinematic illustration of a peaceful futuristic city at sunset..."></textarea><div class="image-studio-controls"><select id="imageSize" aria-label="Image size"><option value="1024x1024">Square · 1:1</option><option value="1024x1536">Portrait · 2:3</option><option value="1536x1024">Landscape · 3:2</option></select><select id="imageQuality" aria-label="Image quality"><option value="medium">Medium quality</option><option value="low">Low quality</option><option value="high">High quality</option></select><button type="button" id="generateImageButton">Generate image</button></div><p class="image-studio-status" id="imageStudioStatus" aria-live="polite"></p><div class="image-gallery" id="imageGallery" aria-label="Generated images"></div><p class="image-studio-note">Images appear in this session only. Provider usage may be billable.</p></section><section class="chat-content" id="messages"><div class="welcome"><div class="welcome-mark">✦</div><h1>What can I help with?</h1><p>Your intelligent AI workspace</p></div></section>
-      <form class="composer" id="chatForm"><div id="attachmentPreview" class="attachment-preview" aria-live="polite"></div><textarea id="messageInput" rows="1" placeholder="Message Infinity AI..." aria-label="Message"></textarea><div class="composer-actions"><button class="image-tool-button" id="openImageStudio" type="button" aria-label="Create image" title="Create image">▧</button><button class="voice-button" id="voiceInput" type="button" aria-label="Voice input" title="Voice input" hidden>🎙</button><label class="attach-button" for="attachmentInput" title="Attach images or files" aria-label="Attach files">＋</label><input id="attachmentInput" type="file" accept="image/png,image/jpeg,image/webp,image/gif,application/pdf,.pdf,.xlsx,.docx,.txt,.md,.csv,.json,text/plain,text/markdown,text/csv,application/json,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.openxmlformats-officedocument.wordprocessingml.document" multiple hidden><label class="memory-toggle" title="Use earlier messages from this conversation as context"><input id="memoryToggle" type="checkbox" checked> <span>Chat memory</span></label><label class="knowledge-toggle" title="Use relevant excerpts from your saved private documents"><input id="knowledgeToggle" type="checkbox"> <span>My Knowledge</span></label><select id="knowledgeCollectionFilter" class="knowledge-collection-filter" multiple size="1" aria-label="Limit Knowledge Base to selected collections" title="No selection uses all collections"><option value="" disabled>All collections</option></select><select id="knowledgeDocumentFilter" class="knowledge-collection-filter" multiple size="1" aria-label="Choose specific Knowledge Base documents" title="Choose specific documents"><option value="" disabled>All permitted documents</option></select><label class="web-search-toggle" title="Search the web for current information"><input id="webSearchToggle" type="checkbox"> <span>Search web</span></label><span class="hint">Images, PDF, Excel, Word, CSV, TXT · Max 5 files</span><button class="stop-generation-button" id="stopGeneration" type="button" hidden>Stop</button><button class="send-button" type="submit" aria-label="Send message">↑</button></div></form>
+
+      <div class="folder-controls">
+        <button type="button" id="createChatFolder">+ Folder</button>
+        <button type="button" id="manageChatFolders">Manage</button>
+        <select id="chatFolderFilter" aria-label="Filter chats">
+          <option value="all">All chats</option>
+          <option value="favorites">Favorites</option>
+          <option value="unfiled">Unfiled</option>
+        </select>
+      </div>
+
+      <div class="backup-controls">
+        <button type="button" id="exportChatsJson">Export JSON</button>
+        <button type="button" id="exportChatsTxt">TXT</button>
+        <button type="button" id="exportChatsPdf">PDF</button>
+        <button type="button" id="importChatsButton">Import</button>
+        <input type="file" id="importChatsFile" accept="application/json,.json" hidden>
+      </div>
+      <p id="backupStatus" class="backup-status" aria-live="polite"></p>
+
+      <section class="notification-center">
+        <button type="button" id="notificationToggle" class="notification-toggle" aria-expanded="false">
+          <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+          <span class="notification-label">Notifications</span>
+          <span id="notificationBadge" hidden></span>
+        </button>
+        <div id="notificationPanel" class="notification-panel" hidden>
+          <div class="notification-panel-head"><strong>Notifications</strong><button type="button" id="notificationReadAll">Mark all read</button></div>
+          <p id="notificationStatus" role="status"></p>
+          <div id="notificationItems"></div>
+        </div>
+      </section>
+
+      <nav id="historyList" class="history-list" aria-label="Recent conversations"></nav>
+
+      <nav class="side-bottom" aria-label="Workspace">
+        <a href="/features.html"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Features</a>
+        <a href="/models-providers.html"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3.5 7.5 12 12l8.5-4.5L12 3Z"/><path d="m3.5 12 8.5 4.5 8.5-4.5M3.5 16.5 12 21l8.5-4.5"/></svg>Models &amp; Providers</a>
+        <a href="pages/prompts.html"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h8l4 4V20a1 1 0 0 1-1 1H7a2 2 0 0 1-2-2V5.5a2 2 0 0 1 2-2Z"/><path d="M14.5 3.5V8H19M8.5 12h7M8.5 16h7"/></svg>Prompt Library</a>
+        <a href="pages/templates.html"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 4v16M8 9h13"/></svg>Chat Templates</a>
+        <a href="pages/personas.html"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.3 3.1-5 7-5s6.2 1.7 7 5"/></svg>AI Personas</a>
+        <a href="pages/account.html"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.3 3.1-5 7-5s6.2 1.7 7 5"/></svg>My Account</a>
+        <a href="#" id="adminLink" hidden><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V9l8-5 8 5v11M9 20v-6h6v6"/></svg>Admin</a>
+      </nav>
+    </aside>
+
+    <button class="sidebar-backdrop" id="sidebarBackdrop" type="button" aria-label="Close navigation" hidden></button>
+
+    <main class="chat-main">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="mobileMenu" type="button" aria-label="Open navigation" aria-expanded="false">
+          <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <select id="personaSelect" class="model-select" aria-label="Assistant persona"><option value="">Default Assistant</option></select>
+        <select id="modelSelect" class="model-select" aria-label="AI model"><option value="auto">Auto Select</option></select>
+        <button class="icon-button" id="moreMenu" type="button" aria-label="Open menu" aria-expanded="false">
+          <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>
+        </button>
+      </header>
+
+      <div class="dropdown hidden" id="userMenu">
+        <a href="pages/account.html">My Account</a>
+        <a href="pages/history.html">Chat History</a>
+        <a href="pages/prompts.html">Prompt Library</a>
+        <a href="pages/templates.html">Chat Templates</a>
+        <a href="pages/personas.html">AI Personas</a>
+        <a href="pages/knowledge.html">Knowledge Base</a>
+        <a href="pages/models.html">AI Model Selection</a>
+        <a href="pages/api-keys.html">My API Keys</a>
+        <a href="pages/mcp.html">MCP Tools</a>
+        <a href="pages/usage.html">My Usage</a>
+        <a href="pages/appearance.html">Appearance</a>
+        <a href="pages/language.html">Language</a>
+        <a href="pages/settings.html">Settings</a>
+        <a href="pages/help.html">Help &amp; Support</a>
+        <button id="signOut" type="button">Sign Out</button>
+      </div>
+
+      <section class="image-studio" id="imageStudio" hidden>
+        <div class="image-studio-head">
+          <div><strong>Create an image</strong><p>Describe the image you want to generate.</p></div>
+          <button type="button" id="closeImageStudio" aria-label="Close image studio">×</button>
+        </div>
+        <textarea id="imagePrompt" maxlength="1800" rows="3" placeholder="Describe an image..."></textarea>
+        <div class="image-studio-controls">
+          <select id="imageSize" aria-label="Image size"><option value="1024x1024">Square · 1:1</option><option value="1024x1536">Portrait · 2:3</option><option value="1536x1024">Landscape · 3:2</option></select>
+          <select id="imageQuality" aria-label="Image quality"><option value="medium">Medium quality</option><option value="low">Low quality</option><option value="high">High quality</option></select>
+          <button type="button" id="generateImageButton">Generate image</button>
+        </div>
+        <p class="image-studio-status" id="imageStudioStatus" aria-live="polite"></p>
+        <div class="image-gallery" id="imageGallery" aria-label="Generated images"></div>
+        <p class="image-studio-note">Images appear in this session only. Provider usage may be billable.</p>
+      </section>
+
+      <section class="chat-content" id="messages">
+        <div class="welcome">
+          <div class="welcome-mark"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 2.3 6.9 6.9 2.3-6.9 2.3-2.3 6.9-2.3-6.9-6.9-2.3 6.9-2.3L12 2.8Z"/></svg></div>
+          <h1>What can I help with?</h1>
+          <p>Your intelligent AI workspace</p>
+        </div>
+      </section>
+
+      <form class="composer" id="chatForm">
+        <div id="attachmentPreview" class="attachment-preview" aria-live="polite"></div>
+        <textarea id="messageInput" rows="1" placeholder="Message Infinity AI..." aria-label="Message"></textarea>
+        <div class="composer-actions">
+          <button class="image-tool-button" id="openImageStudio" type="button" aria-label="Create image" title="Create image"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/></svg></button>
+          <button class="voice-button" id="voiceInput" type="button" aria-label="Voice input" title="Voice input" hidden><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></svg></button>
+          <label class="attach-button" for="attachmentInput" title="Attach images or files" aria-label="Attach files"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 12.5 7.8-7.8a4 4 0 0 1 5.7 5.7l-9.9 9.9a6 6 0 0 1-8.5-8.5l9.2-9.2"/></svg></label>
+          <input id="attachmentInput" type="file" accept="image/png,image/jpeg,image/webp,image/gif,application/pdf,.pdf,.xlsx,.docx,.txt,.md,.csv,.json,text/plain,text/markdown,text/csv,application/json,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.openxmlformats-officedocument.wordprocessingml.document" multiple hidden>
+          <label class="memory-toggle" title="Use earlier messages from this conversation as context"><input id="memoryToggle" type="checkbox" checked><span>Memory</span></label>
+          <label class="knowledge-toggle" title="Use relevant excerpts from your saved private documents"><input id="knowledgeToggle" type="checkbox"><span>Knowledge</span></label>
+          <select id="knowledgeCollectionFilter" class="knowledge-collection-filter" multiple size="1" aria-label="Limit Knowledge Base to selected collections" title="No selection uses all collections"><option value="" disabled>All collections</option></select>
+          <select id="knowledgeDocumentFilter" class="knowledge-collection-filter" multiple size="1" aria-label="Choose specific Knowledge Base documents" title="Choose specific documents"><option value="" disabled>All permitted documents</option></select>
+          <label class="web-search-toggle" title="Search the web for current information"><input id="webSearchToggle" type="checkbox"><span>Web</span></label>
+          <span class="hint">Images, PDF, Excel, Word, CSV, TXT · Max 5 files</span>
+          <button class="stop-generation-button" id="stopGeneration" type="button" hidden>Stop</button>
+          <button class="send-button" type="submit" aria-label="Send message"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+        </div>
+      </form>
     </main>
   </div>
   <script type="module" src="assets/js/branding.js"></script>
   <script type="module" src="assets/js/appearance.js"></script>
   <script type="module" src="assets/js/app.js"></script>
-</body></html>
+</body>
+</html>
