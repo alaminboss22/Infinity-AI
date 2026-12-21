@@ -807,3 +807,31 @@ html,body{height:100%;min-height:0;overflow:hidden;background:#0b0d0f}
 @media(max-width:340px){
  .composer-left-group>.model-pill{max-width:calc(100vw - 165px)!important}
 }
+
+
+/* Attachment sheet selectors follow the new left control cluster. */
+.composer-left-group{overflow:visible!important}
+.composer-left-group>.attachment-menu[open]{display:block!important;position:relative!important;z-index:121!important;flex:0 0 auto!important;order:0!important;width:auto!important}
+.composer-left-group>.attachment-menu[open] .attachment-menu-panel{
+ position:fixed!important;left:50%!important;right:auto!important;top:auto!important;
+ bottom:calc(var(--composer-height,156px) + 12px + env(safe-area-inset-bottom))!important;
+ transform:translateX(-50%)!important;z-index:121!important;
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ width:min(560px,calc(100vw - 28px))!important;max-width:560px!important;
+ max-height:min(42dvh,340px)!important;overflow-y:auto!important;
+ box-sizing:border-box!important;margin:0!important;padding:16px!important;gap:10px!important;
+ border:1px solid #292929!important;border-radius:22px!important;
+ background:#0d0d0d!important;color:#f7f7f8!important;
+ box-shadow:0 22px 70px rgba(0,0,0,.58)!important;
+}
+.composer-left-group>.attachment-menu[open] .attachment-menu-panel button{
+ min-height:78px!important;border:1px solid #252525!important;border-radius:15px!important;
+ background:#141414!important;color:#f4f4f5!important;
+}
+.composer-left-group>.attachment-menu[open] .attachment-menu-panel button .ui-icon{width:23px!important;height:23px!important}
+@media(max-width:760px){
+ .composer-left-group>.attachment-menu[open] .attachment-menu-panel{
+  bottom:calc(var(--composer-height,156px) + 10px + env(safe-area-inset-bottom))!important;
+  width:calc(100vw - 24px)!important;
+ }
+}
