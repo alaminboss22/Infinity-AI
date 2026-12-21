@@ -608,3 +608,17 @@ html,body{background:var(--bg)!important;color:var(--text)}
   .chat-card:has(.attachment-menu[open])::after,
   .composer-input-row>.attachment-menu[open] .attachment-menu-panel{animation:none!important}
 }
+
+
+/* Real, tappable backdrop layer for attachment sheet dismissal. */
+.chat-card:has(.attachment-menu[open])::after{display:none!important}
+.attachment-sheet-backdrop{
+  position:fixed!important;inset:0!important;z-index:55!important;
+  display:block;width:100%;height:100%;margin:0;padding:0;
+  border:0!important;border-radius:0!important;background:rgba(0,0,0,.68)!important;
+  backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);
+  cursor:default;opacity:1;animation:attachment-backdrop-in .18s ease-out both;
+}
+.attachment-sheet-backdrop[aria-hidden="true"]{display:none!important}
+:root[data-theme="light"] .attachment-sheet-backdrop{background:rgba(0,0,0,.48)!important}
+@media(prefers-reduced-motion:reduce){.attachment-sheet-backdrop{animation:none!important}}
