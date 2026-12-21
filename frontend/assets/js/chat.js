@@ -83,6 +83,44 @@ export async function loadConversationList(){const root=document.querySelector("
 export function initChat(){initChatBackup();initNotifications();const searchInput=document.querySelector("#chatSearchInput");let searchTimer=null;searchInput?.addEventListener("input",()=>{clearTimeout(searchTimer);const term=searchInput.value.trim();searchTimer=setTimeout(()=>searchConversationList(term),250);});const folderCreate=document.querySelector("#createChatFolder");folderCreate?.addEventListener("click",async()=>{const name=prompt("Folder name (max 60 characters):");if(!name?.trim())return;try{const response=await fetch(API_BASE_URL+"/api/history/folders",{method:"POST",credentials:"include",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:name.trim()})});const data=await response.json();if(!response.ok)throw new Error(data.error||"Could not create folder.");await loadConversationList();}catch(error){alert(error.message);}});document.querySelector("#manageChatFolders")?.addEventListener("click",async()=>{if(!chatFolders.length){alert("No folders yet.");return;}const choices=chatFolders.map(f=>f.id+" · "+f.name).join("\\n");const id=Number(prompt("Enter folder ID:\\n"+choices));if(!Number.isSafeInteger(id)||id<1)return;const folder=chatFolders.find(f=>Number(f.id)===id);if(!folder)return;const action=prompt("Type rename or delete","rename");try{if(action==="rename"){const name=prompt("New folder name",folder.name);if(!name?.trim())return;const response=await fetch(API_BASE_URL+"/api/history/folders/"+id,{method:"PATCH",credentials:"include",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:name.trim()})});const data=await response.json();if(!response.ok)throw new Error(data.error||"Could not rename folder.");}else if(action==="delete"&&confirm("Delete folder? Chats will remain and become unfiled.")){const response=await fetch(API_BASE_URL+"/api/history/folders/"+id,{method:"DELETE",credentials:"include"});const data=await response.json();if(!response.ok)throw new Error(data.error||"Could not delete folder.");}await loadConversationList();}catch(error){alert(error.message);}});document.querySelector("#chatFolderFilter")?.addEventListener("change",()=>loadConversationList());document.addEventListener("infinity:history-imported",()=>loadConversationList());const form=document.querySelector("#chatForm"),input=document.querySelector("#messageInput"),messages=document.querySelector("#messages"),model=document.querySelector("#modelSelect"),fileInput=document.querySelector("#attachmentInput"),preview=document.querySelector("#attachmentPreview");
  const selectedFiles=[];
   const attachmentMenu=document.querySelector(".attachment-menu");
+  // Accessible backdrop + outside-tap dismissal for the attachment sheet.
+  const chatCard=document.querySelector(".chat-card");
+  let attachmentBackdrop=document.querySelector("#attachmentSheetBackdrop");
+  if(!attachmentBackdrop&&chatCard){
+    attachmentBackdrop=document.createElement("button");
+    attachmentBackdrop.type="button";
+    attachmentBackdrop.id="attachmentSheetBackdrop";
+    attachmentBackdrop.className="attachment-sheet-backdrop";
+    attachmentBackdrop.setAttribute("aria-label","Close attachment options");
+    attachmentBackdrop.setAttribute("aria-hidden","true");
+    attachmentBackdrop.tabIndex=-1;
+    chatCard.insertBefore(attachmentBackdrop,form);
+  }
+  const closeAttachmentSheet=()=>{
+    if(attachmentMenu?.open)attachmentMenu.removeAttribute("open");
+    attachmentBackdrop?.setAttribute("aria-hidden","true");
+  };
+  const syncAttachmentSheet=()=>{
+    const isOpen=!!attachmentMenu?.open;
+    attachmentBackdrop?.setAttribute("aria-hidden",String(!isOpen));
+    if(attachmentBackdrop)attachmentBackdrop.tabIndex=isOpen?0:-1;
+  };
+  attachmentMenu?.addEventListener("toggle",syncAttachmentSheet);
+  attachmentBackdrop?.addEventListener("click",closeAttachmentSheet);
+  document.addEventListener("pointerdown",event=>{
+    if(!attachmentMenu?.open)return;
+    const panel=attachmentMenu.querySelector(".attachment-menu-panel");
+    const summary=attachmentMenu.querySelector("summary");
+    if(panel?.contains(event.target)||summary?.contains(event.target))return;
+    closeAttachmentSheet();
+  },true);
+  document.addEventListener("keydown",event=>{
+    if(event.key==="Escape"&&attachmentMenu?.open){
+      closeAttachmentSheet();
+      attachmentMenu.querySelector("summary")?.focus();
+    }
+  });
+
   const cameraInput=document.querySelector("#cameraInput"),photoInput=document.querySelector("#photoInput");
   document.querySelector("#takePhoto")?.addEventListener("click",()=>{attachmentMenu?.removeAttribute("open");cameraInput?.click();});
   document.querySelector("#choosePhotos")?.addEventListener("click",()=>{attachmentMenu?.removeAttribute("open");photoInput?.click();});
