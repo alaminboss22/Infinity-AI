@@ -14,7 +14,7 @@ async function initializeWithRetry(){
    lastError=error;
    const code=error.code||error.errno||"UNKNOWN";
    console.error("Database initialization attempt "+attempt+"/4 failed ("+code+"): "+error.message);
-   if(attempt<4)await wait(Math.min(3000*Math(2**(attempt-1)),20000));
+   if(attempt<4)await wait(Math.min(3000*(2**(attempt-1)),20000));
   }
  }
  throw lastError;
