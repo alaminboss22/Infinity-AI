@@ -1,1 +1,13 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Settings · Infinity AI Admin</title><link rel="stylesheet" href="../assets/css/variables.css"><link rel="stylesheet" href="../assets/css/admin.css"></head><body><main class="admin-main"><a href="index.html">← Dashboard</a><h1>Settings</h1><p>System-wide configuration, security options and admin access.</p><section class="admin-panel"><p>This module has its own page. Connect the protected backend endpoint before enabling live changes.</p></section></main></body></html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Site Branding · Infinity AI Admin</title><meta name="description" content="Manage Infinity AI site title, description and favicon."><link rel="icon" href="/assets/favicon.ico" type="image/x-icon">
+<link rel="stylesheet" href="../assets/css/variables.css"><link rel="stylesheet" href="../assets/css/admin.css"></head>
+<body><main class="admin-main"><a href="index.html">← Dashboard</a><header class="admin-header"><div><p class="eyebrow">SITE SETTINGS</p><h1>Site Branding</h1></div></header>
+<section class="admin-panel"><p>Change the title, search description and browser tab icon for the user site and admin pages.</p>
+<form id="brandingForm"><label>Website title<input name="siteTitle" maxlength="100" required placeholder="Infinity AI"></label>
+<label>Website description<textarea name="siteDescription" maxlength="300" rows="4" placeholder="Describe your AI workspace"></textarea></label>
+<label>Favicon URL<input name="faviconUrl" maxlength="500" required placeholder="/assets/favicon.ico or https://example.com/icon.png"></label>
+<button type="submit">Save branding</button></form>
+<div class="branding-preview"><img id="faviconPreview" src="/assets/favicon.ico" alt="Favicon preview"><div><strong id="titlePreview">Infinity AI</strong><small id="descriptionPreview">Your intelligent AI workspace.</small></div></div>
+<p id="brandingStatus" role="status" aria-live="polite"></p></section></main>
+<script type="module" src="../assets/js/branding.js"></script><script type="module" src="../assets/js/branding-settings.js"></script></body></html>
