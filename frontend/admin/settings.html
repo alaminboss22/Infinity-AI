@@ -7,7 +7,8 @@
 <form id="brandingForm"><label>Website title<input name="siteTitle" maxlength="100" required placeholder="Infinity AI"></label>
 <label>Website description<textarea name="siteDescription" maxlength="300" rows="4" placeholder="Describe your AI workspace"></textarea></label>
 <label>Favicon URL<input name="faviconUrl" maxlength="500" required placeholder="/assets/favicon.ico or https://example.com/icon.png"></label>
+<label>Social share image URL<input name="socialImageUrl" maxlength="500" required placeholder="/assets/social-preview.svg or HTTPS image URL"></label>
 <button type="submit">Save branding</button></form>
-<div class="branding-preview"><img id="faviconPreview" src="/assets/favicon.ico" alt="Favicon preview"><div><strong id="titlePreview">Infinity AI</strong><small id="descriptionPreview">Your intelligent AI workspace.</small></div></div>
+<p class="field-help">Social image appears when someone shares your website in messaging apps and social networks. Use a public image URL.</p><div class="branding-preview"><img id="faviconPreview" src="/assets/favicon.ico" alt="Favicon preview"><div><strong id="titlePreview">Infinity AI</strong><small id="descriptionPreview">Your intelligent AI workspace.</small></div></div>
 <p id="brandingStatus" role="status" aria-live="polite"></p></section></main>
 <script type="module" src="../assets/js/branding.js"></script><script type="module" src="../assets/js/branding-settings.js"></script></body></html>
