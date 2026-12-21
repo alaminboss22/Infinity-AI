@@ -3,6 +3,8 @@ const helmet=require("helmet");
 const cors=require("cors");
 const rateLimit=require("express-rate-limit");
 const path=require("path");
+const fs=require("fs");
+const {query}=require("./database/connection");
 const {requireAuth}=require("./middleware/auth.middleware");
 const {protectAdminPage}=require("./middleware/admin-page.middleware");
 const authRoutes=require("./routes/auth.routes");
@@ -51,6 +53,20 @@ app.use("/api/images",requireAuth,imageRoutes);
 app.use("/api/documents",requireAuth,documentRoutes);
 app.get("/api/health",(_req,res)=>res.json({ok:true,service:"infinity-ai"}));
 app.use("/admin",protectAdminPage,express.static(path.join(__dirname,"../frontend/admin")));
+app.get("/",async(_req,res,next)=>{
+ try{
+  const rows=await query("SELECT site_title AS siteTitle,site_description AS siteDescription,social_image_url AS socialImageUrl FROM site_settings WHERE id=1");
+  const s=rows[0]||{};
+  const esc=value=>String(value||"").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  const base=process.env.FRONTEND_URL||"https://infinity-ai-on4d.onrender.com";
+  const absolute=value=>new URL(value||"/assets/social-preview.svg",base).href;
+  let html=fs.readFileSync(path.join(__dirname,"../frontend/index.html"),"utf8");
+  const values={"__SITE_TITLE__":esc(s.siteTitle||"Infinity AI"),"__SITE_DESCRIPTION__":esc(s.siteDescription||"Your intelligent AI workspace."),"__SITE_URL__":esc(base+"/"),"__SOCIAL_IMAGE__":esc(absolute(s.socialImageUrl))};
+  for(const [key,value] of Object.entries(values))html=html.split(key).join(value);
+  res.set("Cache-Control","public, max-age=300");res.type("html").send(html);
+ }catch(error){next(error);}
+});
+
 app.use(express.static(path.join(__dirname,"../frontend")));
 app.use((err,_req,res,_next)=>{console.error(err);res.status(500).json({error:"Internal server error"});});
 module.exports=app;
