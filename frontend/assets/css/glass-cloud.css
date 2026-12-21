@@ -1,0 +1,209 @@
+/* Infinity AI — Glass Cloud composer
+   Additive overrides: preserves the existing chat, upload, voice and tool logic. */
+:root{
+  --bg:#09111f;
+  --sidebar:rgba(11,20,35,.96);
+  --surface:rgba(20,34,54,.82);
+  --surface2:rgba(31,49,73,.76);
+  --border:rgba(157,190,231,.18);
+  --primary:#72b8ff;
+  --text:#f2f7ff;
+  --muted:#a5b6cc;
+  --shadow:0 18px 52px rgba(0,0,0,.32);
+}
+:root[data-theme="light"]{
+  --bg:#f4f8ff;
+  --sidebar:rgba(255,255,255,.94);
+  --surface:rgba(255,255,255,.86);
+  --surface2:rgba(237,244,253,.92);
+  --border:rgba(105,132,169,.22);
+  --primary:#2878df;
+  --text:#15243a;
+  --muted:#64758d;
+  --shadow:0 18px 48px rgba(38,65,105,.12);
+}
+html,body{background:var(--bg)}
+.app-shell{
+  background:
+    radial-gradient(ellipse at 74% 5%,rgba(64,145,255,.15),transparent 34%),
+    radial-gradient(ellipse at 18% 92%,rgba(62,111,190,.08),transparent 34%),
+    var(--bg);
+}
+.topbar{
+  background:rgba(9,17,31,.48);
+  border-bottom-color:rgba(157,190,231,.11);
+  backdrop-filter:blur(22px) saturate(145%);
+  -webkit-backdrop-filter:blur(22px) saturate(145%);
+}
+:root[data-theme="light"] .topbar{background:rgba(247,250,255,.72)}
+.model-select,.icon-button{border-radius:12px}
+.model-select{background:rgba(25,42,65,.72);border-color:var(--border)}
+:root[data-theme="light"] .model-select{background:rgba(255,255,255,.82)}
+.chat-content{scrollbar-width:thin;scrollbar-color:rgba(132,166,207,.35) transparent}
+.welcome-mark{
+  width:58px;height:58px;border-radius:20px;
+  border:1px solid rgba(121,184,255,.3);
+  background:linear-gradient(145deg,rgba(83,157,255,.22),rgba(39,67,105,.2));
+  box-shadow:0 12px 38px rgba(48,126,225,.16),inset 0 1px rgba(255,255,255,.12);
+  backdrop-filter:blur(16px);
+}
+.welcome h1{letter-spacing:-1.35px}
+.prompt-suggestion{
+  border-color:rgba(151,184,226,.16);
+  background:rgba(20,35,56,.55);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+}
+:root[data-theme="light"] .prompt-suggestion{background:rgba(255,255,255,.7)}
+.prompt-suggestion:hover{transform:translateY(-2px);border-color:rgba(111,180,255,.55)}
+.composer{
+  position:relative;
+  isolation:isolate;
+  width:min(820px,calc(100% - 40px));
+  padding:12px 14px 11px;
+  border:1px solid rgba(143,190,247,.28);
+  border-radius:25px;
+  background:linear-gradient(145deg,rgba(27,45,69,.88),rgba(16,29,48,.82));
+  box-shadow:0 18px 55px rgba(0,0,0,.28),0 0 0 1px rgba(255,255,255,.025),inset 0 1px rgba(255,255,255,.075);
+  backdrop-filter:blur(26px) saturate(155%);
+  -webkit-backdrop-filter:blur(26px) saturate(155%);
+  transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease;
+}
+.composer:focus-within{
+  border-color:rgba(113,183,255,.62);
+  box-shadow:0 20px 58px rgba(0,0,0,.32),0 0 0 3px rgba(74,151,242,.11),inset 0 1px rgba(255,255,255,.09);
+}
+:root[data-theme="light"] .composer{
+  background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(242,247,255,.88));
+  border-color:rgba(91,142,208,.28);
+  box-shadow:0 16px 48px rgba(38,65,105,.14),inset 0 1px rgba(255,255,255,.9);
+}
+.composer textarea{
+  min-height:48px;
+  max-height:180px;
+  padding:10px 8px 8px;
+  resize:none;
+  font-size:15px;
+  line-height:1.55;
+  caret-color:var(--primary);
+}
+.composer textarea::placeholder{color:color-mix(in srgb,var(--muted) 82%,transparent)}
+.composer-actions{padding-top:8px}
+.composer-primary-tools{gap:9px}
+.attachment-menu>summary,
+.composer-primary-tools>.voice-button{
+  width:44px;height:44px;
+  border:1px solid rgba(153,188,231,.18);
+  border-radius:15px;
+  background:rgba(113,145,185,.10);
+  color:var(--muted);
+  transition:background .16s ease,border-color .16s ease,color .16s ease,transform .16s ease;
+}
+.attachment-menu>summary:hover,
+.composer-primary-tools>.voice-button:hover{
+  background:rgba(94,158,235,.17);
+  border-color:rgba(116,183,255,.4);
+  color:var(--text);
+  transform:translateY(-1px);
+}
+.attachment-menu[open]>summary{background:rgba(80,151,237,.18);color:var(--primary)}
+.attachment-menu-panel,.composer-advanced-panel{
+  border:1px solid rgba(150,187,231,.22);
+  border-radius:17px;
+  background:rgba(17,31,51,.94);
+  box-shadow:0 18px 50px rgba(0,0,0,.38),inset 0 1px rgba(255,255,255,.07);
+  backdrop-filter:blur(24px) saturate(150%);
+  -webkit-backdrop-filter:blur(24px) saturate(150%);
+}
+:root[data-theme="light"] .attachment-menu-panel,
+:root[data-theme="light"] .composer-advanced-panel{
+  background:rgba(255,255,255,.96);
+  box-shadow:0 16px 40px rgba(38,65,105,.16);
+}
+.attachment-menu-panel{width:208px;padding:8px}
+.attachment-menu-panel button{min-height:44px;border-radius:11px}
+.attachment-menu-panel button:hover{background:rgba(91,157,237,.13)}
+.composer-primary-tools>.composer-advanced{margin-left:auto}
+.composer-advanced summary{
+  min-height:44px;
+  padding:0 14px;
+  border:1px solid rgba(153,188,231,.18);
+  border-radius:14px;
+  background:rgba(113,145,185,.09);
+  color:var(--muted);
+  font-size:12px;
+  font-weight:550;
+}
+.composer-advanced summary:after{content:"⌄";margin-left:9px}
+.composer-advanced[open] summary{border-color:rgba(116,183,255,.45);background:rgba(80,151,237,.14);color:var(--text)}
+.composer-advanced-panel{
+  width:min(350px,calc(100vw - 28px));
+  gap:9px;
+  padding:13px;
+}
+.composer-advanced-panel label{
+  min-height:38px;
+  padding:0 9px;
+  border:1px solid rgba(153,188,231,.13);
+  border-radius:11px;
+  background:rgba(113,145,185,.07);
+  color:var(--text);
+  font-size:11px;
+}
+.composer-advanced-panel input{width:15px;height:15px;accent-color:var(--primary)}
+.composer-advanced-panel .knowledge-collection-filter{
+  min-height:38px;
+  border-radius:10px;
+  background:rgba(113,145,185,.10);
+  border-color:rgba(153,188,231,.17);
+  color:var(--text);
+}
+.composer-primary-tools>.send-button{
+  width:46px;height:46px;
+  border:1px solid rgba(255,255,255,.22);
+  border-radius:16px;
+  background:linear-gradient(145deg,#8dccff,#3989ee 75%);
+  color:#07172b;
+  box-shadow:0 8px 24px rgba(53,139,236,.30),inset 0 1px rgba(255,255,255,.42);
+  transition:transform .16s ease,filter .16s ease,box-shadow .16s ease;
+}
+.composer-primary-tools>.send-button:hover{transform:translateY(-1px);filter:brightness(1.06);box-shadow:0 10px 27px rgba(53,139,236,.38)}
+.composer-primary-tools>.send-button.is-stopping{
+  background:linear-gradient(145deg,#ff9c9c,#e14f62);
+  color:#fff;
+  box-shadow:0 8px 22px rgba(225,79,98,.24);
+}
+.composer-primary-tools>.send-button .ui-icon{width:20px;height:20px}
+.attachment-preview{padding:5px 4px 10px}
+.attachment-chip{border-color:rgba(153,188,231,.17);border-radius:12px;background:rgba(113,145,185,.10)}
+.stop-generation-button{min-height:42px;border-radius:12px}
+.message.user{border-radius:18px 18px 5px 18px}
+.message.assistant{padding-left:4px}
+@media(max-width:760px){
+  .topbar{background:rgba(9,17,31,.58)}
+  :root[data-theme="light"] .topbar{background:rgba(247,250,255,.78)}
+  .composer{
+    width:calc(100% - 18px);
+    margin:0 auto max(8px,env(safe-area-inset-bottom));
+    padding:10px 11px 9px;
+    border-radius:22px;
+  }
+  .composer textarea{min-height:46px;max-height:132px;padding:8px 5px;font-size:16px}
+  .composer-actions{padding-top:6px}
+  .composer-primary-tools{gap:7px}
+  .attachment-menu>summary,.composer-primary-tools>.voice-button{width:42px;height:42px;border-radius:14px}
+  .composer-primary-tools>.send-button{width:44px;height:44px;border-radius:15px}
+  .composer-advanced summary{min-height:42px;padding:0 11px}
+  .composer-advanced-panel{right:0;left:auto;bottom:calc(100% + 9px)}
+  .attachment-menu-panel{left:0;bottom:calc(100% + 9px)}
+}
+@media(max-width:420px){
+  .composer{width:calc(100% - 12px);padding:9px 9px 8px}
+  .composer-primary-tools{gap:6px}
+  .attachment-menu>summary,.composer-primary-tools>.voice-button{width:40px;height:40px}
+  .composer-primary-tools>.send-button{width:42px;height:42px}
+  .composer-advanced summary{min-height:40px;padding:0 9px;font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){
+  .composer,.composer-primary-tools>.send-button,.attachment-menu>summary,.composer-primary-tools>.voice-button{transition:none}
+}
