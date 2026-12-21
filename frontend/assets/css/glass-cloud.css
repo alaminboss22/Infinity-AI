@@ -765,3 +765,11 @@ html,body{height:100%;min-height:0;overflow:hidden;background:#0b0d0f}
 :root[data-theme="light"] .model-pill,:root[data-theme="light"] .composer-input-row>.voice-button,:root[data-theme="light"] .composer-input-row>.attachment-menu>summary{background:#f2f4f7;border-color:#d9dfe6;color:#252a33}
 :root[data-theme="light"] .model-sheet{background:#fff;color:#16181d;border-color:#d9dfe6}
 :root[data-theme="light"] .model-choice,:root[data-theme="light"] .effort-choice-list button{background:#f4f6f8;color:#252a33;border-color:#d9dfe6}
+
+
+/* Final dock geometry: keep the attachment sheet above the live composer height. */
+.composer-input-row>.attachment-menu[open] .attachment-menu-panel{
+  bottom:calc(var(--composer-height,156px) + 12px + env(safe-area-inset-bottom))!important;
+}
+.model-pill{font-family:inherit;font-size:12px;font-weight:600;line-height:1}
+@media(max-width:760px){.composer-input-row>.attachment-menu[open] .attachment-menu-panel{bottom:calc(var(--composer-height,156px) + 10px + env(safe-area-inset-bottom))!important}}
