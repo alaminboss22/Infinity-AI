@@ -510,3 +510,22 @@ html,body{background:var(--bg)!important;color:var(--text)}
   .chat-tools-open .composer-advanced-panel .tool-chip{font-size:9px;gap:4px}
 }
 @media(prefers-reduced-motion:reduce){.attachment-menu[open] .attachment-menu-panel{animation:none}}
+
+
+/* Attachment panel expands beneath the pill row without covering it. */
+.composer-input-row{display:grid;grid-template-columns:40px minmax(0,1fr) 38px 40px;grid-template-rows:auto auto;align-items:center;gap:5px 8px;flex-wrap:initial}
+.composer-input-row>.attachment-menu{display:contents}
+.composer-input-row>.attachment-menu>summary{grid-column:1;grid-row:1}
+.composer-input-row>#messageInput{grid-column:2;grid-row:1}
+.composer-input-row>#voiceInput{grid-column:3;grid-row:1}
+.composer-input-row>#sendButton{grid-column:4;grid-row:1}
+.composer-input-row>.attachment-menu[open] .attachment-menu-panel{
+  grid-column:1/-1;grid-row:2;position:static;width:100%;max-width:100%;margin:3px 0 2px;
+}
+.composer-input-row>.attachment-menu:not([open]) .attachment-menu-panel{display:none}
+@media(max-width:760px){
+  .composer-input-row{grid-template-columns:36px minmax(0,1fr) 35px 38px;gap:4px 6px}
+}
+@media(max-width:380px){
+  .composer-input-row{grid-template-columns:34px minmax(0,1fr) 33px 36px;gap:4px}
+}
