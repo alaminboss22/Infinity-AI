@@ -5,7 +5,31 @@ import { initNotifications } from "./notifications.js";
 let currentConversationId=null,busy=false,lastUserText="",activeRequestController=null;
 async function loadModelCatalog(){const select=document.querySelector("#modelSelect");if(!select)return;try{const response=await fetch(API_BASE_URL+"/api/models",{credentials:"include"});if(!response.ok)return;const data=await response.json();const current=select.value;select.replaceChildren(new Option("Auto Select","auto"));for(const item of data.models||[]){const option=new Option(item.display_name+" · "+item.provider,item.value);option.title=item.description||item.model_id;select.append(option);}if(Array.from(select.options).some(option=>option.value===current))select.value=current;}catch(error){console.warn("Model catalog unavailable",error);}}
 
-export function resetChat(){currentConversationId=null;lastUserText="";const root=document.querySelector("#messages");if(root)root.innerHTML='<div class="welcome"><div class="welcome-mark">✦</div><h1>What can I help with?</h1><p>Your intelligent AI workspace</p></div>';}
+export function resetChat(){
+  currentConversationId=null;
+  lastUserText="";
+  const root=document.querySelector("#messages");
+  if(!root)return;
+  root.replaceChildren();
+  const welcome=document.createElement("div");
+  welcome.className="welcome";
+  const mark=document.createElement("div");
+  mark.className="welcome-mark";
+  const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+  svg.setAttribute("class","ui-icon");
+  svg.setAttribute("viewBox","0 0 24 24");
+  svg.setAttribute("aria-hidden","true");
+  const path=document.createElementNS("http://www.w3.org/2000/svg","path");
+  path.setAttribute("d","m12 2.8 2.3 6.9 6.9 2.3-6.9 2.3-2.3 6.9-2.3-6.9-6.9-2.3 6.9-2.3L12 2.8Z");
+  svg.append(path);
+  mark.append(svg);
+  const heading=document.createElement("h1");
+  heading.textContent="What can I help with?";
+  const description=document.createElement("p");
+  description.textContent="Your intelligent AI workspace";
+  welcome.append(mark,heading,description);
+  root.append(welcome);
+}
 export async function openConversation(id){const response=await fetch(API_BASE_URL+"/api/history/"+id+"/messages",{credentials:"include"});const data=await response.json();if(!response.ok)throw new Error(data.error||"Could not open conversation.");currentConversationId=Number(id);lastUserText="";const root=document.querySelector("#messages");root.replaceChildren();const items=data.messages||[];const lastUserId=[...items].reverse().find(x=>x.role==="user")?.id;const lastAssistantId=[...items].reverse().find(x=>x.role==="assistant")?.id;let previousPrompt="";for(const item of items){if(item.role==="user"){previousPrompt=item.content;append("user",item.content,{id:item.id,canEdit:item.id===lastUserId});}else{const node=append("assistant",item.content);addAssistantActions(node,previousPrompt,{canRegenerate:item.id===lastAssistantId});}}root.scrollTop=root.scrollHeight;document.querySelector("#sidebar")?.classList.remove("open");}
 export async function searchConversationList(term){
  const root=document.querySelector("#historyList");if(!root)return;
