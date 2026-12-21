@@ -200,7 +200,9 @@ export function initChat(){initChatBackup();initNotifications();const searchInpu
  const speechSupported=!!(window.SpeechRecognition||window.webkitSpeechRecognition);
  let recognition=null,recording=false;
  if(micButton){
-  micButton.hidden=!speechSupported;
+  micButton.hidden=false;
+  micButton.disabled=!speechSupported;
+  if(!speechSupported){micButton.title="Voice input is not supported in this browser";micButton.setAttribute("aria-label","Voice input unavailable");}
   if(speechSupported){
    const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
    recognition=new SpeechRecognition();recognition.lang="bn-BD";recognition.continuous=true;recognition.interimResults=true;
