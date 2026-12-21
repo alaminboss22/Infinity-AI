@@ -212,7 +212,38 @@ export function initChat(){initChatBackup();initNotifications();const searchInpu
    micButton.addEventListener("click",()=>{if(recording){recognition.stop();recording=false;return;}try{recognition.start();recording=true;micButton.classList.add("recording");micButton.setAttribute("aria-label","Stop voice input");micButton.title="Stop voice input";}catch(_){alert("Voice input could not start. Please try again.");}});
   }
  }
- function renderAttachments(){if(!preview)return;preview.replaceChildren();selectedFiles.forEach((item,index)=>{const chip=document.createElement("div");chip.className="attachment-chip";if(item.type.startsWith("image/")){const img=document.createElement("img");img.src=item.previewUrl;img.alt=item.name;chip.append(img);}else if(item.type==="application/pdf"){const pdf=document.createElement("span");pdf.textContent="PDF";pdf.className="attachment-type";const open=document.createElement("button");open.type="button";open.textContent="Preview";open.title="Open PDF preview";open.addEventListener("click",()=>window.open(item.previewUrl,"_blank","noopener"));chip.append(pdf,open);}else if(item.type==="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"||item.type==="application/vnd.openxmlformats-officedocument.wordprocessingml.document"){const tag=document.createElement("span");tag.textContent=item.type.includes("spreadsheet")?"XLSX":"DOCX";tag.className="attachment-type";const open=document.createElement("button");open.type="button";open.textContent="Preview";open.addEventListener("click",async()=>{const tab=window.open("about:blank","_blank");if(!tab){alert("Allow pop-ups to preview this document.");return;}tab.opener=null;try{const extracted=await extractOfficeFile(item);const url=URL.createObjectURL(new Blob([extracted.text],{type:"text/plain;charset=utf-8"}));tab.location.href=url;setTimeout(()=>URL.revokeObjectURL(url),60000);}catch(error){tab.close();alert(error.message);}});chip.append(tag,open);}const name=document.createElement("span");name.textContent=item.name;const remove=document.createElement("button");remove.type="button";remove.textContent="×";remove.setAttribute("aria-label","Remove "+item.name);remove.addEventListener("click",()=>{URL.revokeObjectURL(item.previewUrl);selectedFiles.splice(index,1);renderAttachments();});chip.append(name,remove);preview.append(chip);});updateSendState();requestAnimationFrame(updateViewport);}
+ function renderAttachments(){
+  if(!preview)return;
+  preview.replaceChildren();
+  selectedFiles.forEach((item,index)=>{
+    const chip=document.createElement("div");
+    chip.className="attachment-chip";
+    if(item.type.startsWith("image/")){
+      const img=document.createElement("img");img.src=item.previewUrl;img.alt=item.name;chip.append(img);
+    }else if(item.type.startsWith("video/")){
+      const video=document.createElement("video");video.src=item.previewUrl;video.muted=true;video.playsInline=true;video.preload="metadata";chip.append(video);
+    }else{
+      const extension=(item.name.split(".").pop()||"FILE").toUpperCase().slice(0,6);
+      const tag=document.createElement("span");tag.textContent=extension;tag.className="attachment-type";chip.append(tag);
+      if(item.type==="application/pdf"){
+        const open=document.createElement("button");open.type="button";open.textContent="Preview";open.title="Open PDF preview";open.addEventListener("click",()=>window.open(item.previewUrl,"_blank","noopener"));chip.append(open);
+      }else if(item.type==="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"||item.type==="application/vnd.openxmlformats-officedocument.wordprocessingml.document"){
+        const open=document.createElement("button");open.type="button";open.textContent="Preview";open.addEventListener("click",async()=>{
+          const tab=window.open("about:blank","_blank");if(!tab){alert("Allow pop-ups to preview this document.");return;}tab.opener=null;
+          try{const extracted=await extractOfficeFile(item);const url=URL.createObjectURL(new Blob([extracted.text],{type:"text/plain;charset=utf-8"}));tab.location.href=url;setTimeout(()=>URL.revokeObjectURL(url),60000);}
+          catch(error){tab.close();alert(error.message);}
+        });chip.append(open);
+      }
+    }
+    const name=document.createElement("span");name.className="attachment-name";name.textContent=item.name;name.title=item.name;
+    const remove=document.createElement("button");remove.type="button";remove.className="attachment-remove";remove.textContent="×";remove.setAttribute("aria-label","Remove "+item.name);
+    remove.addEventListener("click",()=>{URL.revokeObjectURL(item.previewUrl);selectedFiles.splice(index,1);renderAttachments();});
+    chip.append(name,remove);preview.append(chip);
+  });
+  preview.hidden=selectedFiles.length===0;
+  updateSendState();
+  requestAnimationFrame(updateViewport);
+}
  function addFilesFromPicker(picker){const files=Array.from(picker?.files||[]);for(const file of files){if(selectedFiles.length>=5){alert("Maximum 5 attachments.");break;}if(file.size>5*1024*1024){alert(file.name+" is larger than 5 MB.");continue;}const extension=file.name.split(".").pop().toLowerCase();const extensionTypes={xlsx:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",docx:"application/vnd.openxmlformats-officedocument.wordprocessingml.document",pdf:"application/pdf",csv:"text/csv",md:"text/markdown",txt:"text/plain",json:"application/json",png:"image/png",jpg:"image/jpeg",jpeg:"image/jpeg",webp:"image/webp",gif:"image/gif"};const type=extensionTypes[extension]||file.type||"";const allowed=["image/png","image/jpeg","image/webp","image/gif","application/pdf","application/vnd.openxmlformats-officedocument.spreadsheetml.sheet","application/vnd.openxmlformats-officedocument.wordprocessingml.document","text/plain","text/markdown","text/csv","application/json"];if(!allowed.includes(type)){alert("Unsupported file: "+file.name);continue;}if(selectedFiles.some(x=>x.name===file.name&&x.size===file.size))continue;selectedFiles.push({file,name:file.name,type,size:file.size,previewUrl:URL.createObjectURL(file),extractedText:null});}if(picker)picker.value="";renderAttachments();}
   [fileInput,photoInput,cameraInput].filter(Boolean).forEach(picker=>picker.addEventListener("change",()=>addFilesFromPicker(picker)));
   updateSendState();
