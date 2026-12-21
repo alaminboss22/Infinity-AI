@@ -82,6 +82,12 @@ function renderConversationItems(items){const root=document.querySelector("#hist
 export async function loadConversationList(){const root=document.querySelector("#historyList");if(!root)return;try{await loadChatFolders();const response=await fetch(API_BASE_URL+"/api/history",{credentials:"include"});if(!response.ok)return;const data=await response.json();renderConversationItems(data.conversations||[]);}catch(_){root.textContent="Could not load history.";}}
 export function initChat(){initChatBackup();initNotifications();const searchInput=document.querySelector("#chatSearchInput");let searchTimer=null;searchInput?.addEventListener("input",()=>{clearTimeout(searchTimer);const term=searchInput.value.trim();searchTimer=setTimeout(()=>searchConversationList(term),250);});const folderCreate=document.querySelector("#createChatFolder");folderCreate?.addEventListener("click",async()=>{const name=prompt("Folder name (max 60 characters):");if(!name?.trim())return;try{const response=await fetch(API_BASE_URL+"/api/history/folders",{method:"POST",credentials:"include",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:name.trim()})});const data=await response.json();if(!response.ok)throw new Error(data.error||"Could not create folder.");await loadConversationList();}catch(error){alert(error.message);}});document.querySelector("#manageChatFolders")?.addEventListener("click",async()=>{if(!chatFolders.length){alert("No folders yet.");return;}const choices=chatFolders.map(f=>f.id+" · "+f.name).join("\\n");const id=Number(prompt("Enter folder ID:\\n"+choices));if(!Number.isSafeInteger(id)||id<1)return;const folder=chatFolders.find(f=>Number(f.id)===id);if(!folder)return;const action=prompt("Type rename or delete","rename");try{if(action==="rename"){const name=prompt("New folder name",folder.name);if(!name?.trim())return;const response=await fetch(API_BASE_URL+"/api/history/folders/"+id,{method:"PATCH",credentials:"include",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:name.trim()})});const data=await response.json();if(!response.ok)throw new Error(data.error||"Could not rename folder.");}else if(action==="delete"&&confirm("Delete folder? Chats will remain and become unfiled.")){const response=await fetch(API_BASE_URL+"/api/history/folders/"+id,{method:"DELETE",credentials:"include"});const data=await response.json();if(!response.ok)throw new Error(data.error||"Could not delete folder.");}await loadConversationList();}catch(error){alert(error.message);}});document.querySelector("#chatFolderFilter")?.addEventListener("change",()=>loadConversationList());document.addEventListener("infinity:history-imported",()=>loadConversationList());const form=document.querySelector("#chatForm"),input=document.querySelector("#messageInput"),messages=document.querySelector("#messages"),model=document.querySelector("#modelSelect"),fileInput=document.querySelector("#attachmentInput"),preview=document.querySelector("#attachmentPreview");
  const selectedFiles=[];
+ const effortSelect=document.querySelector("#effortSelect");
+ if(effortSelect){
+   const savedEffort=localStorage.getItem("infinity_ai_effort")||"medium";
+   if(Array.from(effortSelect.options).some(option=>option.value===savedEffort))effortSelect.value=savedEffort;
+   effortSelect.addEventListener("change",()=>localStorage.setItem("infinity_ai_effort",effortSelect.value));
+ }
   const attachmentMenu=document.querySelector(".attachment-menu");
   // Accessible backdrop + outside-tap dismissal for the attachment sheet.
   const chatCard=document.querySelector(".chat-card");
@@ -125,6 +131,20 @@ export function initChat(){initChatBackup();initNotifications();const searchInpu
   document.querySelector("#takePhoto")?.addEventListener("click",()=>{attachmentMenu?.removeAttribute("open");cameraInput?.click();});
   document.querySelector("#choosePhotos")?.addEventListener("click",()=>{attachmentMenu?.removeAttribute("open");photoInput?.click();});
   document.querySelector("#chooseFiles")?.addEventListener("click",()=>{attachmentMenu?.removeAttribute("open");fileInput?.click();});
+  const videoInput=document.querySelector("#videoInput");
+  document.querySelector("#recordVideo")?.addEventListener("click",()=>{attachmentMenu?.removeAttribute("open");videoInput?.click();});
+  document.querySelector("#attachmentWebSearch")?.addEventListener("click",()=>{
+    const toggle=document.querySelector("#webSearchToggle");
+    if(toggle){toggle.checked=true;toggle.dispatchEvent(new Event("change",{bubbles:true}));}
+    attachmentMenu?.removeAttribute("open");
+  });
+  videoInput?.addEventListener("change",()=>{
+    if(!videoInput.files?.length)return;
+    const transfer=new DataTransfer();
+    for(const file of videoInput.files)transfer.items.add(file);
+    if(fileInput){fileInput.files=transfer.files;fileInput.dispatchEvent(new Event("change",{bubbles:true}));}
+    videoInput.value="";
+  });
 
  messages.addEventListener("click",event=>{
   const suggestion=event.target.closest(".prompt-suggestion");
@@ -210,7 +230,7 @@ async function send(text,{regenerate=false,editMessageId=null,target=null,userNo
  const stopButton=document.querySelector("#stopGeneration");if(stopButton)stopButton.hidden=false;
  let accumulated="",meta=null,buffer="";
  try{
-  const body={message:text,model:document.querySelector("#modelSelect")?.value||"auto",personaId:document.querySelector("#personaSelect")?.value||null,webSearch:!!document.querySelector("#webSearchToggle")?.checked,useMemory:document.querySelector("#memoryToggle")?.checked!==false,useKnowledgeBase:!!document.querySelector("#knowledgeToggle")?.checked,knowledgeCollectionIds:Array.from(document.querySelector("#knowledgeCollectionFilter")?.selectedOptions||[]).map(option=>Number(option.value)).filter(Number.isSafeInteger),knowledgeDocumentIds:Array.from(document.querySelector("#knowledgeDocumentFilter")?.selectedOptions||[]).map(option=>Number(option.value)).filter(Number.isSafeInteger),stream:true};
+  const body={message:text,model:document.querySelector("#modelSelect")?.value||"auto",effort:document.querySelector("#effortSelect")?.value||"medium",personaId:document.querySelector("#personaSelect")?.value||null,webSearch:!!document.querySelector("#webSearchToggle")?.checked,useMemory:document.querySelector("#memoryToggle")?.checked!==false,useKnowledgeBase:!!document.querySelector("#knowledgeToggle")?.checked,knowledgeCollectionIds:Array.from(document.querySelector("#knowledgeCollectionFilter")?.selectedOptions||[]).map(option=>Number(option.value)).filter(Number.isSafeInteger),knowledgeDocumentIds:Array.from(document.querySelector("#knowledgeDocumentFilter")?.selectedOptions||[]).map(option=>Number(option.value)).filter(Number.isSafeInteger),stream:true};
   if(currentConversationId)body.conversationId=currentConversationId;if(regenerate)body.regenerate=true;if(editMessageId)body.editMessageId=editMessageId;if(attachments.length)body.attachments=attachments;
   const response=await fetch(API_BASE_URL+"/api/chat",{method:"POST",credentials:"include",headers:{"Content-Type":"application/json"},body:JSON.stringify(body),signal:activeRequestController.signal});
   if(!response.ok){const errorData=await response.json().catch(()=>({}));if(response.status===401){location.href=window.location.origin+"/login.html";return;}throw new Error(errorData.error||"Request failed");}
