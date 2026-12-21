@@ -1,5 +1,5 @@
 const pdfParse=require("pdf-parse");
-const ExcelJS=require("exceljs");
+const ExcelJS=require("exceljs-hardened");
 const mammoth=require("mammoth");
 
 function decodeUpload(data,expectedType){
@@ -42,7 +42,7 @@ async function extractOffice(req,res){
    return res.json({text:bounded.text,characters:bounded.text.length,truncated:bounded.truncated,kind:"docx"});
   }
   const workbook=new ExcelJS.Workbook();
-  await workbook.xlsx.load(buffer);
+  await workbook.xlsx.load(buffer,{maxEntryUncompressedSize:16*1024*1024,maxTotalUncompressedSize:64*1024*1024});
   const sections=[];
   let total=0,truncated=false,sheetCount=0;
   for(const sheet of workbook.worksheets){
