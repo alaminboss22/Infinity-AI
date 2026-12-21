@@ -27,7 +27,33 @@ export function resetChat(){
   heading.textContent="What can I help with?";
   const description=document.createElement("p");
   description.textContent="Your intelligent AI workspace";
-  welcome.append(mark,heading,description);
+  const suggestions=document.createElement("div");
+  suggestions.className="prompt-suggestions";
+  suggestions.setAttribute("aria-label","Suggested prompts");
+  const prompts=[
+    ["⌘","Write code","Build a website or app","Help me write a clean, responsive website."],
+    ["✦","Get ideas","Explore possibilities","Give me creative ideas for a new project."],
+    ["✎","Write content","Draft and improve text","Help me write and improve this content: "],
+    ["◎","Learn something","Understand a topic","Explain this topic step by step: "]
+  ];
+  for(const [symbol,title,subtitle,prompt] of prompts){
+    const button=document.createElement("button");
+    button.type="button";
+    button.className="prompt-suggestion";
+    button.dataset.prompt=prompt;
+    const icon=document.createElement("span");
+    icon.setAttribute("aria-hidden","true");
+    icon.textContent=symbol;
+    const content=document.createElement("span");
+    const strong=document.createElement("strong");
+    strong.textContent=title;
+    const small=document.createElement("small");
+    small.textContent=subtitle;
+    content.append(strong,small);
+    button.append(icon,content);
+    suggestions.append(button);
+  }
+  welcome.append(mark,heading,description,suggestions);
   root.append(welcome);
 }
 export async function openConversation(id){const response=await fetch(API_BASE_URL+"/api/history/"+id+"/messages",{credentials:"include"});const data=await response.json();if(!response.ok)throw new Error(data.error||"Could not open conversation.");currentConversationId=Number(id);lastUserText="";const root=document.querySelector("#messages");root.replaceChildren();const items=data.messages||[];const lastUserId=[...items].reverse().find(x=>x.role==="user")?.id;const lastAssistantId=[...items].reverse().find(x=>x.role==="assistant")?.id;let previousPrompt="";for(const item of items){if(item.role==="user"){previousPrompt=item.content;append("user",item.content,{id:item.id,canEdit:item.id===lastUserId});}else{const node=append("assistant",item.content);addAssistantActions(node,previousPrompt,{canRegenerate:item.id===lastAssistantId});}}root.scrollTop=root.scrollHeight;document.querySelector("#sidebar")?.classList.remove("open");}
@@ -56,6 +82,13 @@ function renderConversationItems(items){const root=document.querySelector("#hist
 export async function loadConversationList(){const root=document.querySelector("#historyList");if(!root)return;try{await loadChatFolders();const response=await fetch(API_BASE_URL+"/api/history",{credentials:"include"});if(!response.ok)return;const data=await response.json();renderConversationItems(data.conversations||[]);}catch(_){root.textContent="Could not load history.";}}
 export function initChat(){initChatBackup();initNotifications();const searchInput=document.querySelector("#chatSearchInput");let searchTimer=null;searchInput?.addEventListener("input",()=>{clearTimeout(searchTimer);const term=searchInput.value.trim();searchTimer=setTimeout(()=>searchConversationList(term),250);});const folderCreate=document.querySelector("#createChatFolder");folderCreate?.addEventListener("click",async()=>{const name=prompt("Folder name (max 60 characters):");if(!name?.trim())return;try{const response=await fetch(API_BASE_URL+"/api/history/folders",{method:"POST",credentials:"include",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:name.trim()})});const data=await response.json();if(!response.ok)throw new Error(data.error||"Could not create folder.");await loadConversationList();}catch(error){alert(error.message);}});document.querySelector("#manageChatFolders")?.addEventListener("click",async()=>{if(!chatFolders.length){alert("No folders yet.");return;}const choices=chatFolders.map(f=>f.id+" · "+f.name).join("\\n");const id=Number(prompt("Enter folder ID:\\n"+choices));if(!Number.isSafeInteger(id)||id<1)return;const folder=chatFolders.find(f=>Number(f.id)===id);if(!folder)return;const action=prompt("Type rename or delete","rename");try{if(action==="rename"){const name=prompt("New folder name",folder.name);if(!name?.trim())return;const response=await fetch(API_BASE_URL+"/api/history/folders/"+id,{method:"PATCH",credentials:"include",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:name.trim()})});const data=await response.json();if(!response.ok)throw new Error(data.error||"Could not rename folder.");}else if(action==="delete"&&confirm("Delete folder? Chats will remain and become unfiled.")){const response=await fetch(API_BASE_URL+"/api/history/folders/"+id,{method:"DELETE",credentials:"include"});const data=await response.json();if(!response.ok)throw new Error(data.error||"Could not delete folder.");}await loadConversationList();}catch(error){alert(error.message);}});document.querySelector("#chatFolderFilter")?.addEventListener("change",()=>loadConversationList());document.addEventListener("infinity:history-imported",()=>loadConversationList());const form=document.querySelector("#chatForm"),input=document.querySelector("#messageInput"),messages=document.querySelector("#messages"),model=document.querySelector("#modelSelect"),fileInput=document.querySelector("#attachmentInput"),preview=document.querySelector("#attachmentPreview");
  const selectedFiles=[];
+ messages.addEventListener("click",event=>{
+  const suggestion=event.target.closest(".prompt-suggestion");
+  if(!suggestion)return;
+  input.value=suggestion.dataset.prompt||"";
+  input.dispatchEvent(new Event("input",{bubbles:true}));
+  input.focus();
+ });
  const savedPrompt=sessionStorage.getItem("infinity_ai_prompt_draft");if(savedPrompt){input.value=savedPrompt;sessionStorage.removeItem("infinity_ai_prompt_draft");input.dispatchEvent(new Event("input",{bubbles:true}));input.focus();}
  const savedTemplate=sessionStorage.getItem("infinity_ai_template_draft");if(savedTemplate){input.value=savedTemplate;sessionStorage.removeItem("infinity_ai_template_draft");input.dispatchEvent(new Event("input",{bubbles:true}));input.focus();}
 
