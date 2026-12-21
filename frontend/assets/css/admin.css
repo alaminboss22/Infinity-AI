@@ -56,3 +56,5 @@
  .stats{grid-template-columns:1fr}
  .admin-main{padding-inline:10px}
 }
+
+.branding-preview{display:flex;align-items:center;gap:14px;padding:14px;border:1px solid var(--border);border-radius:12px;background:#0d1727;margin-top:16px}.branding-preview img{width:40px;height:40px;object-fit:contain;border-radius:8px}.branding-preview strong{display:block;color:var(--text)}.branding-preview small{color:var(--muted)}
