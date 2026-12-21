@@ -191,13 +191,12 @@
               <button type="button" id="takePhoto"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l1.5-2h7L17 7h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span>Camera</span></button>
               <button type="button" id="choosePhotos"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="m4 17 5-5 3 3 3-4 5 6"/></svg><span>Photos</span></button>
               <button type="button" id="chooseFiles"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5M8 13h8M8 17h8"/></svg><span>Files</span></button>
-              <button type="button" id="recordVideo"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3z"/></svg><span>Record video</span></button>
+              <button type="button" id="recordVideo" disabled title="Video attachments are not supported by the current chat API yet"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3z"/></svg><span>Record video</span></button>
               <button type="button" id="attachmentWebSearch"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>Web search</span></button>
             </div>
           </details>
           <input id="cameraInput" type="file" accept="image/*" capture="environment" hidden>
           <input id="photoInput" type="file" accept="image/*" multiple hidden>
-          <input id="videoInput" type="file" accept="video/*" capture="environment" hidden>
           <input id="attachmentInput" type="file" accept="application/pdf,.pdf,.xlsx,.docx,.txt,.md,.csv,.json,text/plain,text/markdown,text/csv,application/json,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.openxmlformats-officedocument.wordprocessingml.document" multiple hidden>
           <textarea id="messageInput" rows="1" placeholder="Message Infinity AI..." aria-label="Message"></textarea>
           <button class="voice-button" id="voiceInput" type="button" aria-label="Voice input" title="Voice input"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></svg></button>
