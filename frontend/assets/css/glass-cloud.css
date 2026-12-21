@@ -662,3 +662,7 @@ html,body{background:var(--bg)!important;color:var(--text)}
   .effort-picker select{max-width:82px}
   .more-models-link{padding:8px 6px;font-size:9px}
 }
+
+/* Clear disabled state for options unsupported by the current API. */
+.attachment-menu-panel button:disabled{opacity:.42;cursor:not-allowed;filter:saturate(.35)}
+.attachment-menu-panel button:disabled:hover{border-color:#252525!important;background:#141414!important}
