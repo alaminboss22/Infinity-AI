@@ -773,3 +773,37 @@ html,body{height:100%;min-height:0;overflow:hidden;background:#0b0d0f}
 }
 .model-pill{font-family:inherit;font-size:12px;font-weight:600;line-height:1}
 @media(max-width:760px){.composer-input-row>.attachment-menu[open] .attachment-menu-panel{bottom:calc(var(--composer-height,156px) + 10px + env(safe-area-inset-bottom))!important}}
+
+
+/* Composer rebuild: the input is row one; the controls stay in two fixed clusters on row two. */
+.chat-card{display:flex!important;flex-direction:column!important;min-height:0!important;height:100%!important;overflow:hidden!important}
+.chat-content{flex:1 1 auto!important;min-height:0!important;max-height:none!important;overflow-y:auto!important;overscroll-behavior:contain}
+.composer{display:flex!important;flex:0 0 auto!important;flex-direction:column!important;flex-wrap:nowrap!important;position:sticky!important;bottom:0!important;z-index:30!important;gap:9px!important;min-width:0!important}
+.attachment-preview{order:0;flex:0 0 auto;min-width:0}
+.composer-textarea-row{order:1;display:block!important;flex:0 0 auto!important;width:100%!important;min-width:0!important}
+.composer textarea#messageInput{width:100%!important;min-width:0!important;min-height:38px!important;max-height:132px!important;box-sizing:border-box!important;overflow-y:auto!important;white-space:pre-wrap!important;overflow-wrap:anywhere!important}
+.composer-input-row{order:2!important;display:flex!important;flex:0 0 auto!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:space-between!important;width:100%!important;min-width:0!important;gap:8px!important}
+.composer-left-group{display:flex!important;flex:1 1 auto!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important;min-width:0!important;overflow:hidden}
+.composer-left-group>.attachment-menu{display:block!important;flex:0 0 auto!important;min-width:0}
+.composer-left-group>.attachment-menu>summary{display:flex!important;align-items:center!important;justify-content:center!important;flex:0 0 38px!important;width:38px!important;height:38px!important;box-sizing:border-box!important}
+.composer-left-group>.model-pill{display:inline-flex!important;flex:0 1 auto!important;min-width:0!important;max-width:min(48vw,230px)!important;overflow:hidden!important;white-space:nowrap!important}
+.composer-right-group{display:flex!important;flex:0 0 auto!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-end!important;gap:7px!important;min-width:max-content!important}
+.composer-right-group>.voice-button,.composer-right-group>.send-button{display:flex!important;flex:0 0 38px!important;align-items:center!important;justify-content:center!important;width:38px!important;height:38px!important;box-sizing:border-box!important}
+.composer-right-group>.send-button{flex-basis:40px!important;width:40px!important;height:40px!important}
+.composer-right-group>.voice-button[hidden]{display:flex!important}
+.composer-input-row input[type=file]{display:none!important}
+.chat-tool-toolbar{order:3!important;flex:0 0 auto!important}
+.composer:focus-within{border-color:rgba(65,133,255,.78)!important;box-shadow:0 -8px 36px rgba(0,0,0,.25),0 0 0 1px rgba(37,99,235,.2),0 0 24px rgba(37,99,235,.13)!important}
+@media(max-width:420px){
+ .composer{gap:7px!important}
+ .composer-input-row{gap:5px!important}
+ .composer-left-group{gap:5px!important}
+ .composer-left-group>.attachment-menu>summary{flex-basis:35px!important;width:35px!important;height:35px!important}
+ .composer-left-group>.model-pill{max-width:calc(100vw - 176px)!important;padding-left:8px!important;padding-right:8px!important;font-size:10px!important}
+ .composer-right-group{gap:5px!important}
+ .composer-right-group>.voice-button{flex-basis:35px!important;width:35px!important;height:35px!important}
+ .composer-right-group>.send-button{flex-basis:38px!important;width:38px!important;height:38px!important}
+}
+@media(max-width:340px){
+ .composer-left-group>.model-pill{max-width:calc(100vw - 165px)!important}
+}
