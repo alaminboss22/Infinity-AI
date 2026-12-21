@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#080d18">
+  <meta name="theme-color" content="#080d18"><meta name="description" content="Your intelligent AI workspace."><link rel="icon" href="/assets/favicon.ico" type="image/x-icon">
   <meta name="google-site-verification" content="7ry4Dau79YIqo3gLp9fhmBapykJp9COsms3vMlwaoxw"><title>Infinity AI</title>
   <link rel="stylesheet" href="assets/css/variables.css"><link rel="stylesheet" href="assets/css/user.css"><link rel="stylesheet" href="assets/css/sidebar.css"><link rel="stylesheet" href="assets/css/chat.css"><link rel="stylesheet" href="assets/css/menu.css"><link rel="stylesheet" href="assets/css/responsive.css">
 </head>
@@ -23,6 +23,7 @@
       <form class="composer" id="chatForm"><div id="attachmentPreview" class="attachment-preview" aria-live="polite"></div><textarea id="messageInput" rows="1" placeholder="Message Infinity AI..." aria-label="Message"></textarea><div class="composer-actions"><button class="image-tool-button" id="openImageStudio" type="button" aria-label="Create image" title="Create image">▧</button><button class="voice-button" id="voiceInput" type="button" aria-label="Voice input" title="Voice input" hidden>🎙</button><label class="attach-button" for="attachmentInput" title="Attach images or files" aria-label="Attach files">＋</label><input id="attachmentInput" type="file" accept="image/png,image/jpeg,image/webp,image/gif,application/pdf,.pdf,.xlsx,.docx,.txt,.md,.csv,.json,text/plain,text/markdown,text/csv,application/json,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.openxmlformats-officedocument.wordprocessingml.document" multiple hidden><label class="memory-toggle" title="Use earlier messages from this conversation as context"><input id="memoryToggle" type="checkbox" checked> <span>Chat memory</span></label><label class="knowledge-toggle" title="Use relevant excerpts from your saved private documents"><input id="knowledgeToggle" type="checkbox"> <span>My Knowledge</span></label><select id="knowledgeCollectionFilter" class="knowledge-collection-filter" multiple size="1" aria-label="Limit Knowledge Base to selected collections" title="No selection uses all collections"><option value="" disabled>All collections</option></select><select id="knowledgeDocumentFilter" class="knowledge-collection-filter" multiple size="1" aria-label="Choose specific Knowledge Base documents" title="Choose specific documents"><option value="" disabled>All permitted documents</option></select><label class="web-search-toggle" title="Search the web for current information"><input id="webSearchToggle" type="checkbox"> <span>Search web</span></label><span class="hint">Images, PDF, Excel, Word, CSV, TXT · Max 5 files</span><button class="stop-generation-button" id="stopGeneration" type="button" hidden>Stop</button><button class="send-button" type="submit" aria-label="Send message">↑</button></div></form>
     </main>
   </div>
+  <script type="module" src="assets/js/branding.js"></script>
   <script type="module" src="assets/js/appearance.js"></script>
   <script type="module" src="assets/js/app.js"></script>
 </body></html>
