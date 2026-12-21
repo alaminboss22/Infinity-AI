@@ -73,18 +73,20 @@ router.post("/models",async(req,res)=>{const provider=String(req.body?.provider|
 router.patch("/models/:id",async(req,res)=>{const id=Number(req.params.id),enabled=req.body?.enabled;if(!Number.isSafeInteger(id)||id<1||typeof enabled!=="boolean")return res.status(400).json({error:"Invalid model update."});const result=await query("UPDATE model_catalog SET enabled=? WHERE id=?",[enabled?1:0,id]);if(!result.affectedRows)return res.status(404).json({error:"Model not found."});await query("INSERT INTO admin_audit_logs(admin_user_id,action,details_json) VALUES(?,?,?)",[req.user.id,"model_catalog_status_changed",JSON.stringify({id,enabled})]);res.json({ok:true,enabled});});
 
 router.get("/site-settings",async(_req,res)=>{
- const rows=await query("SELECT site_title AS siteTitle,site_description AS siteDescription,favicon_url AS faviconUrl FROM site_settings WHERE id=1");
- res.json({settings:rows[0]||{siteTitle:"Infinity AI",siteDescription:"Your intelligent AI workspace.",faviconUrl:"/assets/favicon.ico"}});
+ const rows=await query("SELECT site_title AS siteTitle,site_description AS siteDescription,favicon_url AS faviconUrl,social_image_url AS socialImageUrl FROM site_settings WHERE id=1");
+ res.json({settings:rows[0]||{siteTitle:"Infinity AI",siteDescription:"Your intelligent AI workspace.",faviconUrl:"/assets/favicon.ico",socialImageUrl:"/assets/social-preview.svg"}});
 });
 router.put("/site-settings",async(req,res)=>{
  const siteTitle=typeof req.body?.siteTitle==="string"?req.body.siteTitle.trim():"";
  const siteDescription=typeof req.body?.siteDescription==="string"?req.body.siteDescription.trim():"";
  const faviconUrl=typeof req.body?.faviconUrl==="string"?req.body.faviconUrl.trim():"";
+ const socialImageUrl=typeof req.body?.socialImageUrl==="string"?req.body.socialImageUrl.trim():"";
  const safeFavicon=(faviconUrl.startsWith("/")&&!faviconUrl.startsWith("//"))||/^https:\/\//i.test(faviconUrl);
- if(!siteTitle||siteTitle.length>100||siteDescription.length>300||!safeFavicon||faviconUrl.length>500){
+ const safeSocialImage=(socialImageUrl.startsWith("/")&&!socialImageUrl.startsWith("//"))||/^https:\/\//i.test(socialImageUrl);
+ if(!siteTitle||siteTitle.length>100||siteDescription.length>300||!safeFavicon||faviconUrl.length>500||!safeSocialImage||socialImageUrl.length>500){
   return res.status(400).json({error:"Enter a title (1–100), description (up to 300) and a valid HTTPS or site-relative favicon URL."});
  }
- await query("INSERT INTO site_settings(id,site_title,site_description,favicon_url) VALUES(1,?,?,?) ON DUPLICATE KEY UPDATE site_title=VALUES(site_title),site_description=VALUES(site_description),favicon_url=VALUES(favicon_url)",[siteTitle,siteDescription,faviconUrl]);
- await query("INSERT INTO admin_audit_logs(admin_user_id,action,details_json) VALUES(?,?,?)",[req.user.id,"site_branding_updated",JSON.stringify({siteTitle,siteDescription,faviconUrl})]);
- res.json({ok:true,settings:{siteTitle,siteDescription,faviconUrl}});
+ await query("INSERT INTO site_settings(id,site_title,site_description,favicon_url,social_image_url) VALUES(1,?,?,?,?) ON DUPLICATE KEY UPDATE site_title=VALUES(site_title),site_description=VALUES(site_description),favicon_url=VALUES(favicon_url),social_image_url=VALUES(social_image_url)",[siteTitle,siteDescription,faviconUrl,socialImageUrl]);
+ await query("INSERT INTO admin_audit_logs(admin_user_id,action,details_json) VALUES(?,?,?)",[req.user.id,"site_branding_updated",JSON.stringify({siteTitle,siteDescription,faviconUrl,socialImageUrl})]);
+ res.json({ok:true,settings:{siteTitle,siteDescription,faviconUrl,socialImageUrl}});
 });
