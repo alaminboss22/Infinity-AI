@@ -219,7 +219,7 @@ export function initChat(){initChatBackup();initNotifications();const searchInpu
   const sendIcon='<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>';
   const stopIcon='<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>';
   sendButton?.addEventListener("click",event=>{if(busy){event.preventDefault();activeRequestController?.abort();}});
-  form.addEventListener("submit",async e=>{e.preventDefault();const text=input.value.trim();if(!text&&!selectedFiles.length)return;const files=selectedFiles.slice();input.value="";try{let attachments=await Promise.all(files.map(fileToPayload));
+  form.addEventListener("submit",async e=>{e.preventDefault();const text=input.value.trim();if(!text&&!selectedFiles.length)return;const files=selectedFiles.slice();input.value="";resizeMessageInput();try{let attachments=await Promise.all(files.map(fileToPayload));
    attachments=await Promise.all(attachments.map(async attachment=>{
     if(attachment.type==="application/pdf"){const result=await extractDocumentPayload(attachment,"pdf");return textPayload(attachment.name+" (PDF text"+(result.truncated?", truncated":"")+")",result.text);}
     if(attachment.type==="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"){const selected=files.find(file=>file.name===attachment.name&&file.type===attachment.type&&file.size===attachment.size);const result=selected?.extractedText?{text:selected.extractedText,truncated:false}:await extractDocumentPayload(attachment,"xlsx");if(selected)selected.extractedText=result.text;return textPayload(attachment.name+" (spreadsheet text"+(result.truncated?", truncated":"")+")",result.text);}
