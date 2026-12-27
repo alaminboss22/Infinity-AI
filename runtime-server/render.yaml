@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: infinity-ai-cloud-runtime
+    runtime: node
+    plan: free
+    region: singapore
+    rootDir: runtime-server
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: RUNTIME_SHARED_SECRET
+        generateValue: true
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: WORKSPACES_DIR
+        value: /tmp/infinity-ai-workspaces
+      - key: MAX_FILE_BYTES
+        value: "1048576"
+      - key: MAX_WORKSPACE_BYTES
+        value: "10485760"
+      - key: MAX_FILES
+        value: "200"
