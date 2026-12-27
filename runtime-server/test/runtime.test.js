@@ -15,7 +15,7 @@ const projectId = 'test-project';
 let runtimeToken;
 
 test.before(async () => {
-  await new Promise(resolve => server.once('listening', resolve));
+  if (!server.listening) await new Promise(resolve => server.once('listening', resolve));
   baseUrl = 'http://127.0.0.1:' + server.address().port;
   runtimeToken = jwt.sign(
     { sub: 'test-user', projectId, scope: 'runtime' },
