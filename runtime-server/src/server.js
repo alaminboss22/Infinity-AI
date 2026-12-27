@@ -19,6 +19,9 @@ const ORIGINS = (process.env.ALLOWED_ORIGINS || '').split(',').map(x => x.trim()
 if (process.env.NODE_ENV === 'production' && SECRET.length < 32) {
   throw new Error('RUNTIME_SHARED_SECRET must be at least 32 characters in production.');
 }
+if (process.env.NODE_ENV === 'production' && ORIGINS.length === 0) {
+  throw new Error('ALLOWED_ORIGINS must contain at least one trusted HTTPS origin in production.');
+}
 fs.mkdirSync(ROOT, { recursive: true });
 app.disable('x-powered-by');
 app.set('trust proxy', 1);
