@@ -126,7 +126,7 @@ app.post('/api/workspaces/:projectId/preview-token', authenticate, ownProject, (
     const token = makePreviewToken(req.runtime.userId, req.params.projectId);
     return res.json({
       ok: true,
-      previewUrl: '/preview/' + encodeURIComponent(req.params.projectId) + '/?token=' + encodeURIComponent(token),
+      previewUrl: '/preview/' + encodeURIComponent(req.params.projectId) + '/index.html?token=' + encodeURIComponent(token),
       expiresInSeconds: 600
     });
   } catch (_) {
